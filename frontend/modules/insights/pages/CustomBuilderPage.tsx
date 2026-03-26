@@ -1,6 +1,7 @@
 // FILE: frontend/modules/insights/pages/CustomBuilderPage.tsx
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+
+import { useEffect, useMemo, useState } from "react";
 import dayjs from "dayjs";
 
 import MainLayout from "@/shared/layout/MainLayout";
@@ -26,8 +27,7 @@ interface StreamMessage {
 }
 
 export default function CustomBuilderPage() {
-  // Keep the hook wired so it can evolve to manage the stream internally.
-  useReportStream();
+  const stream = useReportStream();
 
   const [builder, setBuilder] = useState<BuilderState>({
     metric: "smart-vote",
@@ -36,69 +36,27 @@ export default function CustomBuilderPage() {
     range: [dayjs().subtract(7, "day"), dayjs()],
   });
 
-  const [connectionStatus, setConnectionStatus] = useState<
-    "idle" | "connecting" | "open" | "closed" | "error"
-  >("idle");
   const [messages, setMessages] = useState<StreamMessage[]>([]);
-  const [lastError, setLastError] = useState<string | null>(null);
-
-  const wsRef = useRef<WebSocket | null>(null);
+  const [copyFeedback, setCopyFeedback] = useState<string | null>(null);
 
   useEffect(() => {
-    if (typeof window === "undefined") {
+    if (stream.lastMessage === undefined) {
       return;
     }
 
-    const protocol = window.location.protocol === "https:" ? "wss" : "ws";
-    const host = window.location.host;
-
-    setConnectionStatus("connecting");
-    setLastError(null);
-
-    const ws = new WebSocket(`${protocol}://${host}/ws/reports/custom`);
-    wsRef.current = ws;
-
-    ws.onopen = () => {
-      setConnectionStatus("open");
-    };
-
-    ws.onerror = () => {
-      setConnectionStatus("error");
-      setLastError("Unable to open /ws/reports/custom WebSocket.");
-    };
-
-    ws.onclose = () => {
-      setConnectionStatus((prev) => (prev === "error" ? prev : "closed"));
-    };
-
-    ws.onmessage = (event) => {
-      let payload: unknown = event.data;
-      if (typeof event.data === "string") {
-        try {
-          payload = JSON.parse(event.data);
-        } catch {
-          payload = event.data;
-        }
-      }
-
-      setMessages((prev) => [
-        {
-          ts: new Date().toISOString(),
-          direction: "in",
-          payload,
-        },
-        ...prev,
-      ]);
-    };
-
-    return () => {
-      wsRef.current = null;
-      ws.close();
-    };
-  }, []);
+    setMessages((prev) => [
+      {
+        ts: new Date().toISOString(),
+        direction: "in",
+        payload: stream.lastMessage,
+      },
+      ...prev,
+    ]);
+  }, [stream.lastMessage]);
 
   const payload = useMemo(
     () => ({
+      kind: "custom-report-query",
       metric: builder.metric,
       group_by: builder.groupBy,
       include_raw_samples: builder.includeRaw,
@@ -110,52 +68,51 @@ export default function CustomBuilderPage() {
     [builder],
   );
 
-  const handleSend = () => {
-    const ws = wsRef.current;
-    if (!ws || ws.readyState !== WebSocket.OPEN) {
-      setLastError(
-        "Live stream is not connected yet. Wait for status “Connected” and try again.",
-      );
-      return;
+  const handleCopyPayload = async () => {
+    const json = JSON.stringify(payload, null, 2);
+
+    try {
+      if (
+        typeof navigator !== "undefined" &&
+        navigator.clipboard &&
+        typeof navigator.clipboard.writeText === "function"
+      ) {
+        await navigator.clipboard.writeText(json);
+      }
+
+      setMessages((prev) => [
+        {
+          ts: new Date().toISOString(),
+          direction: "out",
+          payload,
+        },
+        ...prev,
+      ]);
+      setCopyFeedback("Payload copied.");
+    } catch {
+      setCopyFeedback("Unable to copy payload.");
     }
-
-    const outgoing = {
-      kind: "custom-report-query",
-      ...payload,
-    };
-
-    ws.send(JSON.stringify(outgoing));
-
-    setMessages((prev) => [
-      {
-        ts: new Date().toISOString(),
-        direction: "out",
-        payload: outgoing,
-      },
-      ...prev,
-    ]);
-    setLastError(null);
   };
 
   const statusLabel =
-    connectionStatus === "idle"
+    stream.status === "idle"
       ? "Idle"
-      : connectionStatus === "connecting"
-      ? "Connecting…"
-      : connectionStatus === "open"
-      ? "Connected"
-      : connectionStatus === "closed"
-      ? "Closed"
-      : "Error";
+      : stream.status === "connecting"
+        ? "Connecting…"
+        : stream.status === "open"
+          ? "Connected"
+          : stream.status === "closed"
+            ? "Closed"
+            : "Error";
 
   const statusDotClass =
-    connectionStatus === "open"
+    stream.status === "open"
       ? "bg-green-500"
-      : connectionStatus === "error"
-      ? "bg-red-500"
-      : connectionStatus === "connecting"
-      ? "bg-yellow-400"
-      : "bg-gray-300";
+      : stream.status === "error"
+        ? "bg-red-500"
+        : stream.status === "connecting"
+          ? "bg-yellow-400"
+          : "bg-gray-300";
 
   return (
     <MainLayout>
@@ -170,14 +127,19 @@ export default function CustomBuilderPage() {
       </div>
 
       <p className="mb-6 text-sm text-gray-600">
-        Define an Insights query and send it over the live WebSocket stream.
-        This page is a beta playground; the backend may still return only test
-        data.
+        Define an Insights query and preview the message envelope used for the
+        live reports stream.
       </p>
 
-      {lastError && (
+      {stream.error && (
         <div className="mb-4 rounded border border-red-200 bg-red-50 px-4 py-2 text-sm text-red-700">
-          {lastError}
+          {stream.error}
+        </div>
+      )}
+
+      {copyFeedback && (
+        <div className="mb-4 rounded border border-blue-200 bg-blue-50 px-4 py-2 text-sm text-blue-700">
+          {copyFeedback}
         </div>
       )}
 
@@ -267,11 +229,10 @@ export default function CustomBuilderPage() {
 
             <button
               type="button"
-              onClick={handleSend}
-              className="rounded bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-300"
-              disabled={connectionStatus !== "open"}
+              onClick={handleCopyPayload}
+              className="rounded bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
             >
-              Send to live stream
+              Copy payload JSON
             </button>
           </section>
         </div>
@@ -292,8 +253,8 @@ export default function CustomBuilderPage() {
             </h2>
             {messages.length === 0 ? (
               <p className="text-xs text-gray-500">
-                No messages yet. When the backend starts emitting responses over
-                /ws/reports/custom, they will appear here.
+                No messages yet. Incoming stream events and copied payload
+                snapshots will appear here.
               </p>
             ) : (
               <ul className="max-h-64 space-y-2 overflow-auto rounded border border-gray-200 bg-white p-2 text-xs">
@@ -304,7 +265,7 @@ export default function CustomBuilderPage() {
                         {msg.ts}
                       </span>
                       <span className="rounded bg-gray-100 px-1 py-0.5 text-[10px] uppercase text-gray-600">
-                        {msg.direction === "out" ? "Sent" : "Received"}
+                        {msg.direction === "out" ? "Queued" : "Received"}
                       </span>
                     </div>
                     <pre className="overflow-auto rounded bg-gray-50 p-2">

@@ -4,6 +4,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   PageContainer,
   ProCard,
@@ -24,26 +25,35 @@ import {
   Tooltip,
   message as antdMessage,
 } from 'antd';
-import { PlusOutlined, ReloadOutlined, FireOutlined, ReadOutlined } from '@ant-design/icons';
-import { useRequest, useInterval } from 'ahooks';
+import {
+  PlusOutlined,
+  ReloadOutlined,
+  FireOutlined,
+  ReadOutlined,
+} from '@ant-design/icons';
+import { useRequest } from 'ahooks';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 
 import EthikosPageShell from '../../EthikosPageShell';
-import { fetchEliteTopics, createEliteTopic, fetchTopicPreview } from '@/services/deliberate';
+import {
+  fetchEliteTopics,
+  createEliteTopic,
+  fetchTopicPreview,
+} from '@/services/deliberate';
 import type { Topic } from '@/types';
 
 dayjs.extend(relativeTime);
 
 /* ------------------------------------------------------------------ */
-/*  Types                                                              */
+/*  Types                                                             */
 /* ------------------------------------------------------------------ */
 
 interface TopicRow extends Topic {
   createdAt: string;
   lastActivity: string;
-  hot: boolean; // calculé côté serveur
-  stanceCount: number; // utilisé par KPI et la colonne
+  hot: boolean;
+  stanceCount: number;
 }
 
 type TopicPreview = {
@@ -58,41 +68,46 @@ type TopicPreview = {
 /*  Service wrapper (type-safe)                                       */
 /* ------------------------------------------------------------------ */
 /**
- * Le service natif ne garantit pas toujours `stanceCount`.
- * On normalise ici le payload pour avoir exactement { list: TopicRow[] }.
- * Cela colle au modèle EliteTopic / EthikosTopicApi côté backend v14.
+ * The backend payload does not always guarantee `stanceCount`.
+ * Normalize to the exact shape expected by the page.
  */
 const useEliteService = () =>
   React.useCallback(async (): Promise<{ list: TopicRow[] }> => {
     const res = await fetchEliteTopics();
-    const list = (res?.list ?? []).map((t: any) => ({
-      ...t,
+
+    const list = (res?.list ?? []).map((t: Partial<TopicRow>) => ({
+      ...(t as TopicRow),
       stanceCount: typeof t.stanceCount === 'number' ? t.stanceCount : 0,
     })) as TopicRow[];
+
     return { list };
   }, []);
 
 /* ------------------------------------------------------------------ */
-/*  Composant principal                                                */
+/*  Main component                                                    */
 /* ------------------------------------------------------------------ */
 
 export default function EliteAgora(): JSX.Element {
+  const router = useRouter();
+
   /* ---------- data ---------- */
   const eliteService = useEliteService();
-  // useRequest attend 2 génériques <TData, TParams>. Le service n’a pas de params → [].
-  const { data, loading, refresh } = useRequest<{ list: TopicRow[] }, []>(eliteService);
-  // Polling léger pour rester proche du temps réel (sans WebSocket)
-  useInterval(refresh, 60_000);
+  const { data, loading, refresh } = useRequest<{ list: TopicRow[] }, []>(
+    eliteService,
+  );
 
   /* ---------- drawer state ---------- */
   const [previewId, setPreviewId] = React.useState<string | null>(null);
+
   const {
     data: preview,
     loading: previewLoading,
     run: loadPreview,
-  } = useRequest<TopicPreview, [string]>(fetchTopicPreview, { manual: true });
+  } = useRequest<TopicPreview, [string]>(fetchTopicPreview, {
+    manual: true,
+  });
 
-  /* ---------- open drawer ---------- */
+  /* ---------- actions ---------- */
   const openPreview = React.useCallback(
     (row: TopicRow) => {
       setPreviewId(row.id);
@@ -100,6 +115,15 @@ export default function EliteAgora(): JSX.Element {
     },
     [loadPreview],
   );
+
+  const closePreview = React.useCallback(() => {
+    setPreviewId(null);
+  }, []);
+
+  const goToThread = React.useCallback(() => {
+    if (!preview?.id) return;
+    router.push(`/ethikos/deliberate/${preview.id}`);
+  }, [preview?.id, router]);
 
   /* ---------- KPI header ---------- */
   const headerStats = React.useMemo(
@@ -109,10 +133,10 @@ export default function EliteAgora(): JSX.Element {
         label: 'Avg stances / topic',
         value: data?.list?.length
           ? Math.round(
-              data!.list.reduce(
+              data.list.reduce(
                 (sum: number, t: TopicRow) => sum + (t.stanceCount ?? 0),
                 0,
-              ) / data!.list.length,
+              ) / data.list.length,
             )
           : 0,
       },
@@ -124,33 +148,50 @@ export default function EliteAgora(): JSX.Element {
     [data],
   );
 
-  /* ---------- filtres catégorie ---------- */
+  /* ---------- category filters ---------- */
   const categoryFilters = React.useMemo(
     () =>
       Array.from(
-        new Set((data?.list ?? []).map((t: TopicRow) => t.category).filter(Boolean)),
-      ).map((c) => ({ text: String(c), value: String(c) })),
+        new Set(
+          (data?.list ?? [])
+            .map((t: TopicRow) => t.category)
+            .filter(Boolean),
+        ),
+      ).map((category) => ({
+        text: String(category),
+        value: String(category),
+      })),
     [data?.list],
   );
 
-  /* ---------- colonnes ---------- */
+  /* ---------- columns ---------- */
   const columns: ProColumns<TopicRow>[] = React.useMemo(
     () => [
       {
         title: 'Title',
         dataIndex: 'title',
         render: (_dom: React.ReactNode, row: TopicRow) => (
-          <a onClick={() => openPreview(row)} style={{ cursor: 'pointer' }}>
+          <button
+            type="button"
+            onClick={() => openPreview(row)}
+            style={{
+              background: 'none',
+              border: 0,
+              padding: 0,
+              color: '#1677ff',
+              cursor: 'pointer',
+              textAlign: 'left',
+            }}
+          >
             {row.title}
-          </a>
+          </button>
         ),
       },
       {
         title: 'Category',
         dataIndex: 'category',
         filters: categoryFilters,
-        onFilter: (value, record) =>
-          String(record.category) === String(value),
+        onFilter: (value, record) => String(record.category) === String(value),
         render: (_dom: React.ReactNode, row: TopicRow) => (
           <Tag color="geekblue">{row.category}</Tag>
         ),
@@ -158,13 +199,12 @@ export default function EliteAgora(): JSX.Element {
       {
         title: 'Stances',
         dataIndex: 'stanceCount',
-        sorter: true,
+        sorter: (a, b) => (a.stanceCount ?? 0) - (b.stanceCount ?? 0),
         align: 'right',
       },
       {
         title: 'Last activity',
         dataIndex: 'lastActivity',
-        // Pas de valueType non standard. On rend “fromNow” explicitement.
         render: (_dom: React.ReactNode, row: TopicRow) =>
           dayjs(row.lastActivity).fromNow(),
       },
@@ -183,15 +223,16 @@ export default function EliteAgora(): JSX.Element {
     [categoryFilters, openPreview],
   );
 
-  /* ---------- rendu ---------- */
+  /* ---------- render ---------- */
   return (
     <EthikosPageShell
       title="Deliberate · Elite Agora"
       metaTitle="Deliberate · Elite Agora"
       subtitle={
         <span>
-          Expert‑only structured debates in Korum that use the −3…+3 stance scale and Ekoh expert
-          quorum rules before surfacing aggregated results.
+          Expert-only structured debates in Korum that use the −3…+3 stance
+          scale and Ekoh expert quorum rules before surfacing aggregated
+          results.
         </span>
       }
       primaryAction={
@@ -207,61 +248,61 @@ export default function EliteAgora(): JSX.Element {
           <Space>
             <Button
               icon={<ReloadOutlined />}
-              onClick={refresh}
+              onClick={() => void refresh()}
               type="text"
               title="Refresh list"
+              disabled={loading}
             />
-            <NewTopicButton onCreated={refresh} />
+            <NewTopicButton onCreated={() => void refresh()} />
           </Space>
         }
       >
-        {/* Context block: aligné avec la spec v14 (échelle -3…+3, quorum 12 experts) */}
         <ProCard ghost style={{ marginBottom: 16 }}>
           <Alert
             type="info"
             showIcon
-            message="Elite agora – expert‑only debates"
+            message="Elite agora – expert-only debates"
             description={
               <>
                 <div>
-                  Stances use the seven‑level nuance scale from −3 (“strongly against”) to +3
-                  (“strongly for”), 0 = neutral.
+                  Stances use the seven-level nuance scale from −3 (“strongly
+                  against”) to +3 (“strongly for”), with 0 as neutral.
                 </div>
                 <div>
-                  Aggregated results are only surfaced once at least 12 distinct experts have
-                  contributed on a topic (Ekoh &gt; 75th percentile in their domain).
+                  Aggregated results are only surfaced once at least 12 distinct
+                  experts have contributed on a topic (Ekoh &gt; 75th percentile
+                  in their domain).
                 </div>
               </>
             }
           />
         </ProCard>
 
-        {/* KPI summary */}
         <ProCard gutter={16} wrap style={{ marginBottom: 16 }}>
-          {headerStats.map((k) => (
+          {headerStats.map((kpi) => (
             <StatisticCard
-              key={k.label}
+              key={kpi.label}
               colSpan={{ xs: 24, sm: 8 }}
-              statistic={{ title: k.label, value: k.value }}
+              statistic={{ title: kpi.label, value: kpi.value }}
             />
           ))}
         </ProCard>
 
-        {/* Liste principale */}
         <ProTable<TopicRow>
           rowKey="id"
           columns={columns}
           dataSource={data?.list}
           search={{ labelWidth: 90, filterType: 'light' }}
           pagination={{ pageSize: 10 }}
+          options={false}
         />
 
-        {/* Preview drawer */}
         <Drawer
           width={520}
           open={!!previewId}
-          onClose={() => setPreviewId(null)}
+          onClose={closePreview}
           title={preview?.title || 'Preview'}
+          destroyOnClose
         >
           {previewLoading ? (
             <Empty description="Loading…" />
@@ -276,18 +317,13 @@ export default function EliteAgora(): JSX.Element {
               </p>
               <h4>Latest statements</h4>
               <ul>
-                {preview.latest.map((s) => (
-                  <li key={s.id}>
-                    <em>{s.author}</em> — {s.body}
+                {preview.latest.map((statement) => (
+                  <li key={statement.id}>
+                    <em>{statement.author}</em> — {statement.body}
                   </li>
                 ))}
               </ul>
-              <Button
-                type="primary"
-                onClick={() =>
-                  window.location.assign(`/ethikos/deliberate/${preview.id}`)
-                }
-              >
+              <Button type="primary" onClick={goToThread}>
                 Go to thread →
               </Button>
             </>
@@ -301,24 +337,28 @@ export default function EliteAgora(): JSX.Element {
 }
 
 /* ------------------------------------------------------------------ */
-/*  New Topic modal                                                    */
+/*  New Topic modal                                                   */
 /* ------------------------------------------------------------------ */
 
 function NewTopicButton({ onCreated }: { onCreated: () => void }) {
   const [visible, setVisible] = React.useState(false);
 
-  // On fige les Params pour typer runAsync correctement
-  const { runAsync, loading } = useRequest<unknown, [{ title: string; category: string }]>(
-    createEliteTopic,
-    {
-      manual: true,
-      onSuccess: () => {
-        antdMessage.success('Topic created 🎉');
-        setVisible(false);
-        onCreated();
-      },
+  const { runAsync, loading } = useRequest<
+    unknown,
+    [{ title: string; category: string }]
+  >(createEliteTopic, {
+    manual: true,
+    onSuccess: () => {
+      antdMessage.success('Topic created');
+      setVisible(false);
+      onCreated();
     },
-  );
+    onError: (error) => {
+      const description =
+        error instanceof Error ? error.message : 'Unable to create topic.';
+      antdMessage.error(description);
+    },
+  });
 
   return (
     <>

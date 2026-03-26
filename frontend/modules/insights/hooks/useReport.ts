@@ -1,11 +1,26 @@
 // FILE: frontend/modules/insights/hooks/useReport.ts
 // modules/insights/hooks/useReport.ts
 import { useQuery } from "@tanstack/react-query";
-import api from "@/api";
+import { api } from "@/shared/api";
 
-type SmartVoteResp = { labels: string[]; votes: number[]; avg_score: number[] };
-type UsageResp = { labels: string[]; mau: number[]; projects: number[]; docs: number[] };
-type PerfResp = { labels: string[]; p95_latency: number[]; error_rate: number[] };
+type SmartVoteResp = {
+  labels: string[];
+  votes: number[];
+  avg_score: number[];
+};
+
+type UsageResp = {
+  labels: string[];
+  mau: number[];
+  projects: number[];
+  docs: number[];
+};
+
+type PerfResp = {
+  labels: string[];
+  p95_latency: number[];
+  error_rate: number[];
+};
 
 type EndpointMap = {
   "smart-vote": SmartVoteResp;
@@ -13,33 +28,60 @@ type EndpointMap = {
   perf: PerfResp;
 };
 
-export function useReport<E extends keyof EndpointMap>(
-  endpoint: E,
-  params?: Record<string, unknown>,
-) {
-  return useQuery<EndpointMap[E]>({
-    queryKey: [endpoint, params],
-    staleTime: 300_000,
-    queryFn: async () => {
-      // Manually build query string because api.get uses fetch(RequestInit), not axios-style params
-      let query = "";
+type ReportScalar = string | number | boolean;
+export type ReportParams = Record<
+  string,
+  ReportScalar | ReportScalar[] | null | undefined
+>;
 
-      if (params && Object.keys(params).length > 0) {
-        const searchParams = new URLSearchParams();
+type NormalizedParams = Array<[key: string, value: string | string[]]>;
 
-        Object.entries(params).forEach(([key, value]) => {
-          if (value === undefined || value === null) return;
-          // Flatten basic scalar values to strings; callers should pre-serialise complex types
-          searchParams.set(key, String(value));
-        });
+function normalizeParams(params?: ReportParams): NormalizedParams {
+  if (!params) {
+    return [];
+  }
 
-        const qs = searchParams.toString();
-        if (qs) {
-          query = `?${qs}`;
-        }
+  return Object.entries(params)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .flatMap(([key, value]): NormalizedParams => {
+      if (value === undefined || value === null) {
+        return [];
       }
 
-      return api.get<EndpointMap[E]>(`/reports/${endpoint}${query}`);
+      if (Array.isArray(value)) {
+        const normalizedValues = value
+          .filter((item): item is ReportScalar => item !== undefined && item !== null)
+          .map((item) => String(item));
+
+        return normalizedValues.length > 0 ? [[key, normalizedValues]] : [];
+      }
+
+      return [[key, String(value)]];
+    });
+}
+
+function toAxiosParams(
+  normalizedParams: NormalizedParams,
+): Record<string, string | string[]> {
+  return Object.fromEntries(normalizedParams);
+}
+
+export function useReport<E extends keyof EndpointMap>(
+  endpoint: E,
+  params?: ReportParams,
+) {
+  const normalizedParams = normalizeParams(params);
+
+  return useQuery<EndpointMap[E], Error>({
+    queryKey: ["report", endpoint, normalizedParams],
+    staleTime: 300_000,
+    retry: 1,
+    queryFn: async () => {
+      const response = await api.get<EndpointMap[E]>(`reports/${endpoint}`, {
+        params: toAxiosParams(normalizedParams),
+      });
+
+      return response.data;
     },
   });
 }

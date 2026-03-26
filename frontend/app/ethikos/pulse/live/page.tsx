@@ -1,5 +1,4 @@
 // FILE: frontend/app/ethikos/pulse/live/page.tsx
-// app/ethikos/pulse/live/page.tsx
 'use client';
 
 /**
@@ -7,7 +6,8 @@
  * - Keep KPI counters with sparkline charts
  * - Add live activity feed (topics, stances, arguments)
  * - Add "Open debates" table with last activity
- * - Wire into existing services/hooks and axios helper
+ * - Use one refresh owner for the page
+ * - Stop background refresh while the tab is hidden or offline
  */
 
 import React from 'react';
@@ -40,7 +40,7 @@ import {
   MessageOutlined,
   ProfileOutlined,
 } from '@ant-design/icons';
-import { useInterval, useRequest } from 'ahooks';
+import { useRequest } from 'ahooks';
 
 import EthikosPageShell from '../../EthikosPageShell';
 import ChartCard from '@/components/charts/ChartCard';
@@ -48,6 +48,8 @@ import { fetchPulseLiveData, type LiveCounter } from '@/services/pulse';
 import { get } from '@/services/_request';
 
 dayjs.extend(relativeTime);
+
+const LIVE_REFRESH_INTERVAL_MS = 20_000;
 
 /* ------------------------------------------------------------------ */
 /*  Minimal API DTOs (aligned with services/pulse.ts)                  */
@@ -94,7 +96,6 @@ async function fetchRecentActivity(): Promise<FeedItem[]> {
   );
 
   const items: FeedItem[] = [
-    // New or updated debates (use created + last_activity as signals)
     ...topics.map<FeedItem>((t) => ({
       id: `topic-${t.id}-${t.created_at}`,
       ts: t.created_at,
@@ -106,7 +107,6 @@ async function fetchRecentActivity(): Promise<FeedItem[]> {
           ? 'New debate created'
           : `Debate status changed to ${t.status}`,
     })),
-    // Stances
     ...stances.map<FeedItem>((s) => ({
       id: `stance-${s.id}`,
       ts: s.timestamp,
@@ -116,7 +116,6 @@ async function fetchRecentActivity(): Promise<FeedItem[]> {
       summary: `New stance submitted: ${s.value >= 0 ? '+' : ''}${s.value}`,
       extra: { value: s.value },
     })),
-    // Arguments
     ...args.map<FeedItem>((a) => ({
       id: `arg-${a.id}`,
       ts: a.created_at,
@@ -127,7 +126,6 @@ async function fetchRecentActivity(): Promise<FeedItem[]> {
     })),
   ];
 
-  // Sort newest first and take a reasonable slice
   return items
     .sort((a, b) => dayjs(b.ts).valueOf() - dayjs(a.ts).valueOf())
     .slice(0, 20);
@@ -178,6 +176,43 @@ function truncate(s: string, n = 100) {
   return s.length > n ? `${s.slice(0, n - 1)}…` : s;
 }
 
+function usePageActivity() {
+  const [isVisible, setIsVisible] = React.useState<boolean>(() => {
+    if (typeof document === 'undefined') return true;
+    return document.visibilityState === 'visible';
+  });
+
+  const [isOnline, setIsOnline] = React.useState<boolean>(() => {
+    if (typeof navigator === 'undefined') return true;
+    return navigator.onLine;
+  });
+
+  React.useEffect(() => {
+    if (typeof document === 'undefined' || typeof window === 'undefined') {
+      return;
+    }
+
+    const onVisibilityChange = () => {
+      setIsVisible(document.visibilityState === 'visible');
+    };
+
+    const onOnline = () => setIsOnline(true);
+    const onOffline = () => setIsOnline(false);
+
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
+
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('offline', onOffline);
+    };
+  }, []);
+
+  return { isVisible, isOnline };
+}
+
 /* ------------------------------------------------------------------ */
 /*  Main component                                                     */
 /* ------------------------------------------------------------------ */
@@ -185,39 +220,62 @@ function truncate(s: string, n = 100) {
 export default function PulseLive(): JSX.Element {
   const [autoRefresh, setAutoRefresh] = React.useState(true);
   const [lastUpdated, setLastUpdated] = React.useState<string | null>(null);
+  const { isVisible, isOnline } = usePageActivity();
 
-  // Counters (with 20s polling by default)
   const liveReq = useRequest<{ counters: LiveCounter[] }, []>(
     fetchPulseLiveData,
     {
-      pollingInterval: autoRefresh ? 20_000 : undefined,
-      onSuccess: () => setLastUpdated(dayjs().format('HH:mm:ss')),
+      manual: true,
     },
   );
 
-  // Live activity feed (stances, arguments, topics)
   const feedReq = useRequest<FeedItem[], []>(fetchRecentActivity, {
-    pollingInterval: autoRefresh ? 20_000 : undefined,
+    manual: true,
   });
 
-  // Open debates table
   const openReq = useRequest<EthikosTopicApi[], []>(fetchOpenTopics, {
-    pollingInterval: autoRefresh ? 30_000 : undefined,
+    manual: true,
   });
 
-  // Manual refresh safety-net (kept from original)
-  useInterval(() => {
-    if (!autoRefresh) return;
-    liveReq.refresh();
-  }, 20_000);
+  const refreshAll = React.useCallback(async () => {
+    await Promise.allSettled([
+      liveReq.runAsync(),
+      feedReq.runAsync(),
+      openReq.runAsync(),
+    ]);
+    setLastUpdated(dayjs().format('HH:mm:ss'));
+  }, [feedReq, liveReq, openReq]);
 
-  const refreshAll = React.useCallback(() => {
-    liveReq.refresh();
-    feedReq.refresh();
-    openReq.refresh();
-  }, [liveReq, feedReq, openReq]);
+  React.useEffect(() => {
+    void refreshAll();
+  }, [refreshAll]);
+
+  React.useEffect(() => {
+    if (!autoRefresh || !isVisible || !isOnline) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      void refreshAll();
+    }, LIVE_REFRESH_INTERVAL_MS);
+
+    return () => {
+      window.clearInterval(timer);
+    };
+  }, [autoRefresh, isOnline, isVisible, refreshAll]);
+
+  React.useEffect(() => {
+    if (autoRefresh && isVisible && isOnline) {
+      void refreshAll();
+    }
+  }, [autoRefresh, isVisible, isOnline, refreshAll]);
 
   const counters = liveReq.data?.counters ?? [];
+  const pageLoading =
+    (liveReq.loading || feedReq.loading || openReq.loading) &&
+    !counters.length &&
+    !feedReq.data &&
+    !openReq.data;
 
   const openColumns = React.useMemo<ProColumns<EthikosTopicApi>[]>(() => {
     return [
@@ -248,9 +306,7 @@ export default function PulseLive(): JSX.Element {
         dataIndex: 'last_activity',
         width: 180,
         render: (_, row) => (
-          <Tooltip
-            title={dayjs(row.last_activity).format('YYYY-MM-DD HH:mm')}
-          >
+          <Tooltip title={dayjs(row.last_activity).format('YYYY-MM-DD HH:mm')}>
             {dayjs(row.last_activity).fromNow()}
           </Tooltip>
         ),
@@ -281,10 +337,15 @@ export default function PulseLive(): JSX.Element {
       )}
       <Space size="small" align="center">
         <ThunderboltOutlined />
-        <span>Auto‑refresh</span>
+        <span>Auto-refresh</span>
         <Switch checked={autoRefresh} onChange={setAutoRefresh} size="small" />
       </Space>
-      <Button icon={<SyncOutlined />} onClick={refreshAll} size="small">
+      <Button
+        icon={<SyncOutlined />}
+        onClick={() => void refreshAll()}
+        size="small"
+        loading={liveReq.loading || feedReq.loading || openReq.loading}
+      >
         Refresh
       </Button>
     </Space>
@@ -296,24 +357,31 @@ export default function PulseLive(): JSX.Element {
     </Button>
   );
 
+  const liveDescription = autoRefresh
+    ? isOnline
+      ? isVisible
+        ? `This page auto-refreshes every ${LIVE_REFRESH_INTERVAL_MS / 1000} seconds while the tab is visible.`
+        : 'Auto-refresh is paused while this tab is hidden.'
+      : 'Auto-refresh is paused while the browser is offline.'
+    : 'Auto-refresh is disabled. Use manual Refresh if needed.';
+
   return (
     <EthikosPageShell
       title="Pulse · Live participation"
       sectionLabel="Pulse"
-      subtitle="Real‑time counters, latest activity, and currently open debates."
+      subtitle="Real-time counters, latest activity, and currently open debates."
       primaryAction={primaryAction}
       secondaryActions={secondaryActions}
     >
-      <PageContainer ghost loading={liveReq.loading && !counters.length}>
+      <PageContainer ghost loading={pageLoading}>
         <Alert
           type="info"
           showIcon
           style={{ marginBottom: 16 }}
           message="Live view"
-          description="This page auto‑refreshes every 20 seconds while enabled. Use manual Refresh if needed."
+          description={liveDescription}
         />
 
-        {/* KPI counters with sparkline charts */}
         <ProCard gutter={16} wrap>
           {counters.map((c) => {
             const trend = c.trend ?? 0;
@@ -350,9 +418,7 @@ export default function PulseLive(): JSX.Element {
           })}
         </ProCard>
 
-        {/* Live activity feed + Open debates */}
         <ProCard gutter={[16, 16]} wrap style={{ marginTop: 16 }}>
-          {/* Live activity feed */}
           <ProCard
             colSpan={{ xs: 24, xl: 16 }}
             title={
@@ -381,9 +447,7 @@ export default function PulseLive(): JSX.Element {
                         item.kind === 'topic' ? (
                           <ProfileOutlined />
                         ) : item.kind === 'stance' ? (
-                          <Tag
-                            color={item.extra.value >= 0 ? 'green' : 'red'}
-                          >
+                          <Tag color={item.extra.value >= 0 ? 'green' : 'red'}>
                             {item.extra.value >= 0 ? '+' : ''}
                             {item.extra.value}
                           </Tag>
@@ -401,8 +465,8 @@ export default function PulseLive(): JSX.Element {
                               item.kind === 'topic'
                                 ? 'blue'
                                 : item.kind === 'stance'
-                                ? 'purple'
-                                : 'cyan'
+                                  ? 'purple'
+                                  : 'cyan'
                             }
                           >
                             {item.kind}
@@ -424,7 +488,6 @@ export default function PulseLive(): JSX.Element {
             )}
           </ProCard>
 
-          {/* Open debates table */}
           <ProCard
             colSpan={{ xs: 24, xl: 8 }}
             title={
