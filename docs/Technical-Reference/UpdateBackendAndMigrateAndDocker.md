@@ -1,3 +1,9 @@
+## Managed capsule deployment boundary — 2026-12-02
+
+The sibling `Konnaxion_Capsule_Manager` owns capsule build/sign/import, generated Compose and canonical runtime credentials, guarded update/start, logical backup and recovery. Konnaxion owns application models, migration files and application behavior; Worlds retains its separate engine ownership. For managed instances, use the Manager's DOC-08, DOC-09, DOC-14 and `docs/QUALIFICATION_2026-12-02.md` in that sibling checkout. Do not hand-edit generated dotenv/Compose, rotate PostgreSQL credentials through normal migrations, use development Compose against managed volumes, or treat a prepared capsule as active. Local application development commands do not qualify the managed runtime.
+
+---
+
 # Reference: Backend Update & Database Migration Workflow
 
 **Target Environment:** Docker (using `docker-compose.local.yml`)

@@ -21,6 +21,12 @@ In particular, `Technical-Reference/EkoH Smart Vote/ekoh-smart-vote-definitive-m
 - The [qualification ledger](Technical-Reference/QUALIFICATION_STATUS.md) retains diagnostic outcomes from **2026-09-15**. Later **2026-10-18** Tandem OIDC/IK hardening is documented separately in [`Technical-Reference/TANDEM_TOUR_KONNAXION_2026-10-18.md`](Technical-Reference/TANDEM_TOUR_KONNAXION_2026-10-18.md) and must not turn old WARN/FAIL into PASS without rerunning checks.
 - The [DocV14 duplicate-content audit](Technical-Reference/DocV14/DUPLICATE_CONTENT_AUDIT.md) identifies byte-identical historical file copies, including encoded-name variants. No deletion/renaming has been done. The current reading order still decides authority; that inventory is for safe cleanup only.
 
+## Managed capsule deployment boundary — 2026-12-02
+
+The sibling `Konnaxion_Capsule_Manager` owns capsule build/sign/import, generated Compose and canonical runtime credentials, guarded update/start, logical backup and recovery. Konnaxion owns application models, migration files and application behavior; Worlds retains its separate engine ownership. For managed instances, use the Manager's DOC-08, DOC-09, DOC-14 and `docs/QUALIFICATION_2026-12-02.md` in that sibling checkout. Do not hand-edit generated dotenv/Compose, rotate PostgreSQL credentials through normal migrations, use development Compose against managed volumes, or treat a prepared capsule as active. Local application development commands do not qualify the managed runtime.
+
+See the [dated qualification ledger](Technical-Reference/QUALIFICATION_STATUS.md); earlier integration evidence remains historical.
+
 ## Canonical reading order
 
 1. `Technical-Reference/QUALIFICATION_STATUS.md`

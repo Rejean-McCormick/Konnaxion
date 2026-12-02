@@ -15,3 +15,7 @@
 ## Mise à jour et preuve
 
 Cette page décrit un état vérifié **sur fichiers**. Si le code, les contrats ou les captures de tests ont évolué depuis le snapshot, réexécuter les tests et réviser cette page avant publication.
+
+## Addendum — 2 décembre 2026
+
+L'audit du 27 octobre demeure historique. Les preuves plus récentes concernent le plan de contrôle Capsule Manager, pas une nouvelle qualification des satellites ou de l'isolation Worlds. Voir [registre de qualification](Technical-Reference/QUALIFICATION_STATUS.md). La capsule a été importée, mais son activation a échoué; les correctifs ont passé les suites ciblées Windows. Les contrats de déploiement restent la responsabilité du dépôt frère `Konnaxion_Capsule_Manager`.

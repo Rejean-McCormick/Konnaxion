@@ -26,6 +26,10 @@ Alongside its technical architecture, Konnaxion includes a fictional origin myth
 
 ---
 
+## Local managed capsule status — 2026-12-02
+
+The real signed capsule has been built, strictly verified and imported, but managed runtime activation is not yet qualified. See the [dated qualification ledger](docs/Technical-Reference/QUALIFICATION_STATUS.md). Existing CI descriptions and historical results are not a fresh local deployment attestation.
+
 ## Public verification
 
 Konnaxion is continuously exercised on clean **GitHub-hosted runners** against explicit ecosystem revisions.
