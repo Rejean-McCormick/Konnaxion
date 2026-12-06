@@ -208,6 +208,8 @@ Logical Korum concepts may be physically implemented inside `konnaxion.ethikos`;
 
 ### Start here
 
+- `docs/Technical-Reference/EkoH Smart Vote/EkoH - ESCO and Kristal EkoH - Implementation Plan.md` — candidate extension and implemented source preflight; not a qualified catalogue or admission contract.
+
 - `docs/Technical-Reference/EkoH Smart Vote/EkoH and Smart Vote - Technical Specification.md`
 - `docs/Technical-Reference/BOUNDARIES_AND_OWNERSHIP.md`
 - `docs/Technical-Reference/GENERALinstructionsForAI.txt`
