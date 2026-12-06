@@ -338,6 +338,8 @@ The presence of a feature in the product architecture does not imply that every 
 
 ## 5. EkoH
 
+**Skills extension (lot 01, 2026-12-06):** EkoH will also manage the versioned ESCO skills catalogue and scoped personal skill discovery. Source preflight is implemented and locally verified; semantic import, personal declarations and discovery are not yet implemented. See the [implementation plan](docs/Technical-Reference/EkoH%20Smart%20Vote/EkoH%20-%20ESCO%20and%20Kristal%20EkoH%20-%20Implementation%20Plan.md) and [qualification ledger](docs/Technical-Reference/QUALIFICATION_STATUS.md). Existing CITE-F and Smart Vote responsibilities are unchanged.
+
 ### Merit signaling and contextual evaluation
 
 EkoH provides contextual signals that can be used when interpreting participation, recommendations, debate, collaboration, or voting.

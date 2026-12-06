@@ -84,6 +84,8 @@ Strong existing behavior to preserve:
 - expertise remains domain-bounded;
 - lack of expertise is not negative merit.
 
+Skills extension (lot 01, 2026-12-06): EkoH owns ESCO source qualification and the target versioned application catalogue, locally admitted skill declarations, access decisions and derived discovery projections. Only source preflight is implemented at this stage. Arketype describes PRF-24 as a candidate personal portfolio; the Framework and the issuer retain their own authority. A native workspace is not automatically admitted. Konnaxion Worlds remains the sole owner of release resolution and isolation primitives. Catalogue sharing across releases is a target to qualify, not permission to share people across Worlds. Applications consume authorized projections and own their invitations/assignments. K-Port keeps its existing evidence boundary; no external integration is added. ESCO declarations do not mutate CITE-F scores or Smart Vote readings.
+
 ### Smart Vote
 
 Canonical backend owner: `konnaxion.smart_vote`.

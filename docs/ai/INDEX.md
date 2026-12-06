@@ -225,6 +225,8 @@ Important current areas include:
 - `backend/konnaxion/ekoh/views/`
 - `backend/konnaxion/ekoh/tasks/`
 
+- `backend/konnaxion/ekoh/catalog/esco_source.py` — implemented source preflight only; `tests/test_esco_source.py` verifies it. For the target skills model and boundaries, use the data model, system overview and technical specification; for actual evidence use `QUALIFICATION_STATUS.md`. No native Kristal v11 admission, SQL catalogue or skills discovery exists yet.
+
 ### Verification
 
 `backend/konnaxion/ekoh/tests/`

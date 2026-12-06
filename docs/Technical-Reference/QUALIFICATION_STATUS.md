@@ -166,3 +166,18 @@ The managed local `demo-001` instance was recovered using the six Capsule Manage
 References (operator reports): `qualification-Activate-20261202-210420-e792ae31.jsonl`, `qualification-Persist-20261202-212836-c728503f.jsonl`, `qualification-Closure-20261202-214731-2d84e6a4.jsonl` (console excerpt), `kOA-Docker-FinalDiag-20261203-104414.txt`. The latter records 8/8 Konnaxion services active for 13–14 hours. The Capsule Manager's `docs/QUALIFICATION_2026-12-02.md` contains the detailed dated evidence.
 
 Scope: local managed-runtime incident closure only. Browser DNS/trusted TLS, complete application restoration, full engineering/security suites, public release admission and cross-product IK workflows remain separate qualifications. No historical full-suite failures are automatically cleared by this evidence. The cause of the common Docker Desktop incident remains unproven.
+
+## 2026-12-06 — EkoH lot 01, targeted Windows qualification
+
+Evidence: operator-provided PowerShell and GitSink output after applying lot 01, pushed on `main` as Konnaxion `7bc3b95`; related Arketype `6756b8f`. This is targeted local verification, not KonnaxionDiag, a managed capsule or a full regression campaign.
+
+| Control | Reported result |
+|---|---|
+| `git diff --check` | 0 |
+| `python -m unittest konnaxion.ekoh.tests.test_esco_source -v` (from `backend`) | 5/5, OK, 0.110 s |
+| `python -m konnaxion.ekoh.catalog.esco_source --source-root "D:\Konnaxion\10_sources\esco"` | Exit 0; pinned bytes true, CRC checked true |
+| GitSink | Commit and push successful |
+
+Source: ESCO 1.2.1 classification, 173155846-byte ZIP, SHA256 `2f3d468ab42b9caea47fde4a39ef7e2638969254002d20958290c95477aa4b3f`; member `/esco-v1.2.1.ttl`, 795429662 bytes, SHA256 `b003edd850f32d61a11e4713611ed4ad2a87597b413238de647ca08f5e0eb272`. Ontology 2.0.0, 181218 bytes, SHA256 `65dc9b2cfd345f246a1e7bd3ee8688e2646f6f6042f1f587b552eb5d49b53360`, URI `http://data.europa.eu/esco/model`.
+
+**Implemented and locally qualified:** source preflight only. The command explicitly reports `catalogue_imported: false` and `rdf_semantics: false`. No PostgreSQL migration/import, World isolation test, skills admission, revocation, discovery, UI test or Smart Vote regression was performed for lot 01. Skope live reader and semantic alignment remain independently unqualified. No prior diagnostic verdict is promoted. The documentation overlay does not rerun these tests or alter runtime behavior.

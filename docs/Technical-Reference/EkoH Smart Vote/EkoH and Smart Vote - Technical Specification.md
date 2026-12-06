@@ -34,6 +34,14 @@ EkoH uses **UNESCO ISCED-F 2013 / CITE-F 2013** as its external expertise-domain
 
 See **`EkoH - Expertise Taxonomy (ISCED-F 2013).md`** for the canonical profile, exclusions, loader contract and versioning rule.
 
+### 2.2 ESCO and Kristal EkoH extension
+
+**Current implementation:** `backend/konnaxion/ekoh/catalog/esco_source.py` verifies pinned archive/ontology bytes, archive member and CRC, and ontology identity. It uses no Django/SQL and does not qualify RDF semantics. Run from `backend` with `python -m konnaxion.ekoh.catalog.esco_source --source-root <path>`; focused tests are in `tests/test_esco_source.py`.
+
+**Target contract (not implemented):** a conforming RDF parser and versioned catalogue import with bounded memory, idempotent replay, explicit conflict handling, atomic activation and historical reads. Search by official URI and localized terms with deterministic tie-breaking; preserve 28 source languages. The personal skill path must validate subject/issuer binding, catalogue version, authority and source revision, and enforce revocable sharing on discovery and direct profile reads. Scope, fields, counts, pagination and caches must not reveal hidden skills. Existing rating-access rules must not be reused as automatic skills permission. The PRF-24 candidate payload does not establish native Kristal admission. The v7 boundary and Worlds lock remain unchanged. No new endpoint or migration is claimed here.
+
+Follow the [implementation plan](EkoH%20-%20ESCO%20and%20Kristal%20EkoH%20-%20Implementation%20Plan.md) and [qualification ledger](../QUALIFICATION_STATUS.md). Smart Vote computation and CITE-F remain separate.
+
 ## 3. Smart Vote code
 
 Primary packages:

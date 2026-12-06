@@ -44,6 +44,10 @@ See the [dated qualification ledger](Technical-Reference/QUALIFICATION_STATUS.md
 13. `Technical-Reference/KRISTAL_V7_INTEGRATION.md` for the current additive Kristal/Kristall boundary
 14. `Konnaxion_User_Workflows.md`
 
+## EkoH skills extension — 2026-12-06
+
+Read the [system overview](Technical-Reference/EkoH%20Smart%20Vote/EkoH%20-%20System%20Overview.md), [ownership contract](Technical-Reference/BOUNDARIES_AND_OWNERSHIP.md), [technical specification](Technical-Reference/EkoH%20Smart%20Vote/EkoH%20and%20Smart%20Vote%20-%20Technical%20Specification.md) and [data model](Technical-Reference/EkoH%20Smart%20Vote/EkoH%20and%20Smart%20Vote%20-%20Data%20Model.md) for the adopted direction and current boundaries. The [ESCO and Kristal EkoH implementation plan](Technical-Reference/EkoH%20Smart%20Vote/EkoH%20-%20ESCO%20and%20Kristal%20EkoH%20-%20Implementation%20Plan.md) tracks the candidate extension and delivery gates. Qualification is recorded in the dated ledger, not inferred from the plan. Lot 01 adds source preflight only: no SQL catalogue or skills disclosure is yet implemented. The existing CITE-F and Smart Vote contracts are unchanged.
+
 ## Status and evidence rule
 
 Architecture and product-scope text does not by itself prove implementation or qualification.

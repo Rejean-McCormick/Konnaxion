@@ -1,5 +1,26 @@
 > **Implementation-alignment notice (2026-10-02):** the active EkoH owner is `backend/konnaxion/ekoh/`. The tree below preserves an older packaging sketch and is not authoritative for current paths. Current taxonomy loading uses `python manage.py load_isced`, not direct `loaddata`. See `EkoH - Expertise Taxonomy (ISCED-F 2013).md`.
 
+## Current source layout — lot 01 (2026-12-06)
+
+The active package is `backend/konnaxion/ekoh/`. Verified paths in the reconstructed lot 01 snapshot:
+
+```text
+catalog/__init__.py
+catalog/esco_source.py
+models/ (taxonomy, scores, privacy, access, config, audit)
+services/ (multidimensional_scoring, contextual_analysis, rating_access)
+serializers/profile.py
+views/profile.py
+db.py
+urls.py
+migrations/0001_initial.py
+migrations/0002_remove_expertisecategory_idx_cat_path_and_more.py
+migrations/0003_rating_visibility_and_access.py
+tests/test_esco_source.py
+```
+
+The new catalogue package contains source preflight only. No RDF importer, ESCO persistence, skills API, or disclosure index exists in lot 01. The tree below is retained solely as a historical design sketch; it is not a proposed new directory structure.
+
 F**ile architecture for the EkoH module alone** (everything lives under `modules/ekoh-smartvote/ekoh/`):
 
 ekoh/                        \# Django app root  (namespace: konnaxion.ekoh)  

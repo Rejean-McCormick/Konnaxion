@@ -262,3 +262,6 @@ Required alignment points:
 
 This section is a code-alignment requirement, not proof that the overlay has been applied or qualified in a particular build.
 
+## EkoH skills extension — 2026-12-06
+
+Lot 01 adds `backend/konnaxion/ekoh/catalog/esco_source.py` and focused tests. The ESCO catalogue, personal skill records, revocable excerpts, discovery API and UI are still design targets. Do not infer these features from PRF-24 registration in Arketype. Keep current rating disclosure semantics and CITE-F/Smart Vote calculation separate. The next implementation gate is the semantic RDF import and explicit shared-reference routing qualification; see `EkoH Smart Vote/EkoH - ESCO and Kristal EkoH - Implementation Plan.md`.

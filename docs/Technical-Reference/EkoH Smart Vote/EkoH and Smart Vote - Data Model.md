@@ -32,6 +32,23 @@ path    ltree hierarchy path
 
 The full ISCED-F classification is broader (11 / 29 / about 80). EkoH intentionally excludes generic and special catch-all coding categories from default expertise scoring. See `EkoH - Expertise Taxonomy (ISCED-F 2013).md`.
 
+## ESCO skills extension — logical target only
+
+The following are conceptual entities, not existing Django models or migrations. Lot 01 adds a source inspection module only. The last existing EkoH migration in the reconstructed snapshot is `0003_rating_visibility_and_access.py`.
+
+| Logical entity | Target invariant |
+|---|---|
+| Catalogue release | Source version, immutable bytes and provenance; atomic activation, historical releases retained |
+| Concept / concept revision | Official URI and type, state in a specific release, sourced relationships |
+| Localized term | Original preferred/alternative text, language and derived search normalization; homonyms preserved |
+| Skill declaration | Server-resolved local subject, concept revision, issuer, source revision and status; multiple contexts/sources allowed |
+| Acquisition | Mode, context, declarant, optional reference; multiple acquisitions allowed |
+| Assessment | Versioned rubric, author, date, basis and proof references; absent level is unassessed; `can_teach` is not ordinal |
+| Sharing authorization | Subject/representative, fields, audience, purpose, validity and revocation; separate from score visibility |
+| Discovery projection | Rebuildable minimum, filtered by current authorization before counting, sorting and pagination |
+
+Catalogue storage shared by releases is conditional on explicit routing qualification. Personal records belong to the appropriate World context, never a global fallback. Preserve the existing identity model and rating data. No ESCO-to-CITE-F score conversion is implied. See the [implementation plan](EkoH%20-%20ESCO%20and%20Kristal%20EkoH%20-%20Implementation%20Plan.md) for gates.
+
 ## Canonical Smart Vote context models
 
 ```text

@@ -41,6 +41,16 @@ Expertise is domain-bounded. A score in one domain does not create universal aut
 
 The current scoring service normalizes evidence axes to `0..1` and computes a domain score. Absence of expertise is neutral, not negative merit.
 
+## Skills extension: ESCO and Kristal EkoH
+
+**Implemented (lot 01):** standalone source preflight for ESCO classification 1.2.1 (28 languages, Turtle ZIP) and ontology 2.0.0 (RDF/XML). The official sources are preserved outside Git under a configurable root; the preparation machine uses `D:\Konnaxion\10_sources\esco`. No semantic import or SQL catalogue is implemented yet.
+
+**Target:** EkoH provides versioned skill concepts, personal declarations, acquisition contexts, assessments and separately authorized, revocable discovery. CITE-F remains the expertise-domain taxonomy; ESCO identifies what a person can do. An ESCO assertion is not a merit score, verified evidence or Smart Vote input. A missing assessment is not negative merit. PRF-24 `kristal-ekoh` is an Arketype candidate design, not an admission protocol. Evidence, authority, subject identity and disclosure must be checked independently. Discovery is private by default and must be scoped to the resolved World, audience and purpose; score access is insufficient.
+
+The catalogue is intended to work independently of EncyKlopedia, Skope and Wikidata. See [implementation plan](EkoH%20-%20ESCO%20and%20Kristal%20EkoH%20-%20Implementation%20Plan.md) and [qualification ledger](../QUALIFICATION_STATUS.md).
+
+Ce service utilise la classification ESCO de la Commission européenne.
+
 ## Context analysis
 
 The current code correctly treats AI-assisted contextual analysis as a proposal/analysis record. It does not directly mutate authoritative expertise scores.

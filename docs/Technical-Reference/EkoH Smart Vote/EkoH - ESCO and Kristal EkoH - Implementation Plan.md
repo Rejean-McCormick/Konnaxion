@@ -41,3 +41,9 @@ Tests autonomes depuis `backend` : `python -m unittest konnaxion.ekoh.tests.test
 Une autoévaluation n'est pas un mérite. Le repère `can_teach` du brouillon n'est pas ordinal ; une absence de niveau est « non évalué ». Les assertions personnelles, la vérification des pièces et les droits de divulgation sont des états différents. Ne pas récupérer les liens de preuves sur le réseau lors de l'admission. Une autorisation actuelle doit être revérifiée à chaque lecture, même si l'index ou le cache est ancien.
 
 Le futur importeur doit conserver les termes de référence dans les 28 langues et normaliser seulement les formes de recherche. Les identités du sujet sont résolues avec les mécanismes propriétaires, non via un compte EkoH parallèle. Les applications consommatrices gardent invitations et affectations sous leur autorité.
+
+## État du lot 01 — 2026-12-06
+
+Arketype `6756b8f` et Konnaxion `7bc3b95` ont été poussés sur `main` selon les sorties GitSink du propriétaire. Le test PRF-24 (1/1), les cinq tests autonomes ESCO et le prévol réel sous Windows ont réussi. Le rapport JSON porte `catalogue_imported: false` et `rdf_semantics: false`. Voir [qualification](../QUALIFICATION_STATUS.md).
+
+La distribution originale a été déplacée depuis EncyKlopedia vers `D:\Konnaxion\10_sources\esco` avec des empreintes inchangées. L'importeur futur utilise un chemin configurable ; aucune dépendance d'exploitation envers EncyKlopedia. Le prochain lot porte sur l'analyse RDF sémantique et le stockage versionné. La documentation canonique décrit la cible sans la déclarer livrée. Aucun changement de migration, d'API, de données, de verrous ni de Smart Vote n'est introduit par l'overlay documentaire.
