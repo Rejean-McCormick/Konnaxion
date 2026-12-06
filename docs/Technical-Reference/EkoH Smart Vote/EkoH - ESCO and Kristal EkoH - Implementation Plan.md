@@ -47,3 +47,29 @@ Le futur importeur doit conserver les termes de référence dans les 28 langues 
 Arketype `6756b8f` et Konnaxion `7bc3b95` ont été poussés sur `main` selon les sorties GitSink du propriétaire. Le test PRF-24 (1/1), les cinq tests autonomes ESCO et le prévol réel sous Windows ont réussi. Le rapport JSON porte `catalogue_imported: false` et `rdf_semantics: false`. Voir [qualification](../QUALIFICATION_STATUS.md).
 
 La distribution originale a été déplacée depuis EncyKlopedia vers `D:\Konnaxion\10_sources\esco` avec des empreintes inchangées. L'importeur futur utilise un chemin configurable ; aucune dépendance d'exploitation envers EncyKlopedia. Le prochain lot porte sur l'analyse RDF sémantique et le stockage versionné. La documentation canonique décrit la cible sans la déclarer livrée. Aucun changement de migration, d'API, de données, de verrous ni de Smart Vote n'est introduit par l'overlay documentaire.
+
+## Lot 02 — implémentation du catalogue de référence
+
+Le parseur RDFLib 7.5.0 travaille par blocs bornés du format physique de la distribution épinglée, sans extraction du ZIP. Ce découpage n'est pas un parseur Turtle générique. Les enregistrements sélectionnés sont analysés par RDFLib : compétences et professions, catégories SKOS utiles, termes directs SKOS, relations URI, descriptions indirectes et objets d'association. Les objets de labels SKOS-XL et les autres sous-graphes (dont NACE) ne sont pas intégralement projetés ; les relations externes sont conservées sous forme d'URI. Les descriptions RDF/HTML sont du texte de source non fiable à afficher brut ou à assainir, pas du HTML de confiance. Les langues sans traduction restent absentes ; le tag `und` représente une chaîne source sans langue.
+
+La projection SQLite temporaire n'est pas la base de production. Aucun fichier fourni par un tiers n'est accepté comme contrat d'import SQL. Pour reproduire l'analyse hors SQL depuis `backend` :
+
+```powershell
+python -m konnaxion.ekoh.catalog.projection --source-root "D:\Konnaxion\10_sources\esco" --output "D:\Konnaxion\30_working\esco\esco-1.2.1-projection.sqlite"
+```
+
+Le fichier de sortie doit être nouveau et le volume doit accepter les liens physiques (publication sans écrasement). Prévoir plusieurs Go de travail. L'import SQL prépare ou réutilise une projection locale vérifiée dans `--work-dir/projection-cache`, puis la copie dans PostgreSQL dans une transaction. `--apply` est obligatoire ; `--activate` est distinct. Le rejeu même version/même provenance conserve les identités ; un conflit de rapport ou d'empreinte échoue. Une nouvelle version exige l'adaptation explicite du pin et du profil d'extraction. Les tables historiques sont conservées ; aucune réécriture d'une version n'est fournie. Les données de référence sont lues via `public.ekoh_catalog_*`, sans modifier le search_path World. La sélection active est globale à l'instance ; le pin d'une version par WorldRelease n'est pas encore implémenté. Les noms de schéma de contrôle autres que `public` sont rejetés par ce lot.
+
+**Vérification réelle :** 19 077 concepts, 14 257 compétences (13 939 `released`, 318 `obsolete`), 3 046 professions, 1 110 220 termes, 487 602 descriptions résolues, 1 302 271 arêtes et 120 374 objets d'association. 28 langues de compétences, couverture partielle selon la langue. Zéro groupe de libellés préférés en double, zéro description obligatoire ou association non résolue. 62 440 arêtes ciblent des ressources hors projection ; elles restent référencées et ne sont pas déclarées équivalentes à des compétences. Le graphe complet n'a pas été reconstitué. Voir qualification.
+
+**Qualification :** migration, import réel et recherche sur PostgreSQL jetable réussis sous Windows après Fix01. Requalifier le cache et le rejeu de Fix02, puis le vrai routeur et deux Worlds avec la dépendance conforme au verrou. Aucun import ni migration sur Neon ou un environnement partagé sans autorisation. Les déclarations personnelles et l'admission native v7 restent hors de ce lot.
+
+### Fix01 et Fix02 — reprise et observabilité
+
+Fix01 ferme explicitement le curseur SQLite avant la connexion, y compris si COPY échoue (verrou Windows reproduit). L'opérateur a ensuite obtenu 14/14 tests, l'import officiel actif et la recherche exacte de la compétence mécanique.
+
+Fix02 journalise la vérification source, la lecture RDF (octets décompressés, pourcentage approximatif à la frontière des graphes, débit MiB/s, compteurs et temps), la résolution finale et les étapes COPY PostgreSQL sur stderr ; le JSON final reste sur stdout. Le pourcentage ne représente pas le temps restant ni la phase SQL. La résolution finale et chaque COPY peuvent rester silencieux entre deux étapes.
+
+Le cache local est indexé par les sources vérifiées, le format, le SHA256 du code de projection, RDFLib et la version Unicode. Chaque utilisation relit et vérifie les sources originales (SHA256, CRC), puis vérifie l'empreinte, la taille et le rapport de la projection. La publication du dossier complet se fait après validation ; un cache invalide est refusé, jamais réparé ou écrasé silencieusement. Utiliser un répertoire de travail privé de l'opérateur, non partagé avec des auteurs non fiables : le manifeste n'est pas une signature ni une preuve contre un attaquant capable de réécrire le cache et son manifeste. Les projections sont reconstructibles, pas des sources officielles. Le premier import après Fix02 doit encore construire le cache ; un rejeu évite l'analyse RDF mais pas la vérification des sources ni les contrôles SQL.
+
+L'environnement de qualification Windows utilise `uv pip install --python PATH rdflib==7.5.0` si nécessaire, dans le `.venv` existant. Le script livré avec Fix02 vérifie la recherche sur l'import réel puis rejoue le même import, avec le même cache, dans la base PostgreSQL jetable. Aucun changement de migration, de contrat de version ou de verrou Worlds.

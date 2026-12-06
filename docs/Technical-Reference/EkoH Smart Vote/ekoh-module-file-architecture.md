@@ -1,12 +1,24 @@
 > **Implementation-alignment notice (2026-10-02):** the active EkoH owner is `backend/konnaxion/ekoh/`. The tree below preserves an older packaging sketch and is not authoritative for current paths. Current taxonomy loading uses `python manage.py load_isced`, not direct `loaddata`. See `EkoH - Expertise Taxonomy (ISCED-F 2013).md`.
 
-## Current source layout — lot 01 (2026-12-06)
+## Current source layout — lot 02 (2026-12-06)
 
-The active package is `backend/konnaxion/ekoh/`. Verified paths in the reconstructed lot 01 snapshot:
+The active package is `backend/konnaxion/ekoh/`. Paths in the reconstructed snapshot plus lot 02:
 
 ```text
 catalog/__init__.py
 catalog/esco_source.py
+catalog/projection.py
+catalog/cache.py
+catalog/storage.py
+catalog/apps.py
+catalog/models.py
+catalog/migrations/0001_initial.py
+catalog/management/commands/import_esco.py
+catalog/tests.py
+catalog/qualification_settings.py
+views/catalogue.py
+tests/test_esco_projection.py
+tests/test_esco_cache.py
 models/ (taxonomy, scores, privacy, access, config, audit)
 services/ (multidimensional_scoring, contextual_analysis, rating_access)
 serializers/profile.py
@@ -19,7 +31,7 @@ migrations/0003_rating_visibility_and_access.py
 tests/test_esco_source.py
 ```
 
-The new catalogue package contains source preflight only. No RDF importer, ESCO persistence, skills API, or disclosure index exists in lot 01. The tree below is retained solely as a historical design sketch; it is not a proposed new directory structure.
+The catalogue package now contains reference-only RDF projection, persistence and search. Disposable PostgreSQL import and lookup passed after Fix01. Fix02 cache and progress reporting require requalification; real World qualification remains pending. No personal skill admission or disclosure index exists. The tree below is retained solely as a historical design sketch; it is not a proposed new directory structure.
 
 F**ile architecture for the EkoH module alone** (everything lives under `modules/ekoh-smartvote/ekoh/`):
 

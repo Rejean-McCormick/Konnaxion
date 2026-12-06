@@ -11,6 +11,7 @@ from celery.schedules import crontab
 
 EKOH_INSTALLED_APPS = [
     "konnaxion.ekoh",
+    "konnaxion.ekoh.catalog.apps.EscoCatalogueConfig",
     "konnaxion.smart_vote",
 ]
 

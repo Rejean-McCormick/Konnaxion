@@ -32,9 +32,9 @@ path    ltree hierarchy path
 
 The full ISCED-F classification is broader (11 / 29 / about 80). EkoH intentionally excludes generic and special catch-all coding categories from default expertise scoring. See `EkoH - Expertise Taxonomy (ISCED-F 2013).md`.
 
-## ESCO skills extension — logical target only
+## ESCO skills extension — reference catalogue implemented; personal data target
 
-The following are conceptual entities, not existing Django models or migrations. Lot 01 adds a source inspection module only. The last existing EkoH migration in the reconstructed snapshot is `0003_rating_visibility_and_access.py`.
+Lot 02 introduces a separate Django app label `ekoh_catalog` within the EkoH package, with migration `0001_initial`. Its six reference-only tables are in canonical PostgreSQL `public`: `ekoh_catalog_release`, `ekoh_catalog_concept`, `ekoh_catalog_term`, `ekoh_catalog_edge`, `ekoh_catalog_description`, `ekoh_catalog_association`. A concept revision is keyed by `(release, URI)`; terms reference that revision. The release registry retains source digests, projection format and report, with at most one active version. The app has no dependencies on World-owned migrations and no person data. The existing `ekoh` migrations remain unchanged. Personal entities below remain conceptual.
 
 | Logical entity | Target invariant |
 |---|---|
