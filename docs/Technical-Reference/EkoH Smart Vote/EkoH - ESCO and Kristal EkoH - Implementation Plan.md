@@ -1,12 +1,23 @@
 # EkoH — catalogue ESCO et Kristal EkoH
 
-Statut : conception candidate et prévol des sources implémenté. Ce document complète les contrats EkoH et Smart Vote ; il ne les remplace pas. Les fonctionnalités de profils, d'admission, de recherche et de partage ci-dessous ne sont pas encore livrées.
+Statut : chantier local GC1–GC3c livré et qualifié ; admission native et intégration globale distinctes. Ce document complète les contrats EkoH et Smart Vote ; il ne les remplace pas.
+
+## État consolidé — clôture GC4 (7 décembre 2026)
+
+GC1, GC2a–f et GC3a–c sont livrés et qualifiés dans la campagne locale ciblée `ekoh-validation` (dernier run `20261208T005331Z-035c6f17`, quatre niveaux PASS). Voir [qualification](../QUALIFICATION_STATUS.md) et [passation C](../../status/2026-12-07-ekoh-c-handoff.md). Les sections datées ci-dessous retracent les étapes successives : leurs états « pending », « target » et travaux annoncés sont historiques, et non des limitations actuelles si un lot ultérieur les a levés.
+
+- Catalogue ESCO 1.2.1 (28 langues), projection/cache, recherche typée et ponts CITE-F direct, indirect, ETF et enrichissement : opérationnels en référence uniquement. Les candidats, notamment les propositions IA, ne qualifient pas une personne.
+- Dossier privé par révisions, compétences déclarées et valuations autoévaluées, citations GA/GB non vérifiées, consentements nominatifs révocables, Lens explicite et recherche autorisée : implémentés dans le WorldRelease courant, sans score canonique ni publication automatique.
+- Mon EkoH `/ekoh/personal` : parcours intégrés FR/EN ; tests de contrats et TypeScript qualifiés, navigateur réel reporté à la qualification globale.
+- GC3b : sessions Django, middleware Worlds, CSRF, JSON strict et non-régression Smart Vote qualifiés dans une configuration HTTP de test ciblée. GC3c : les trois modèles privés sont non clonables via la politique propriétaire Worlds `worlds_clone_rows = False`. Les tables cibles sont créées vides, les lignes sources restent dans la release d'origine. Aucun transfert inter-release ou backup personnel implicite.
+
+L'admission native Kristal, la vérification des sources externes/émetteurs, Konfid opérationnel, les audiences collectives/inter-World, les exports/sauvegardes externes et la qualification de production demeurent distincts et non acquis. Avant données personnelles réelles : mettre à jour/redémarrer tous les processus de clonage, vérifier les copies historiques et les règles de rétention/export. Le chantier C est clos pour son périmètre local ; pas de nouveau lot de code ni de nouvelle empreinte de livraison ici.
 
 ## Responsabilités et limites
 
 - `konnaxion.ekoh` possède l'import du catalogue officiel et ses projections applicatives ; CITE-F et les scores historiques gardent leurs responsabilités. Aucune déclaration ESCO ne modifie le poids Smart Vote.
 - Arketype PRF-24 `kristal-ekoh` décrit un portfolio personnel candidat `arketype.kristal-ekoh.candidate/0.1`. Le brouillon Savoir-Faire n'est pas un second format adopté. Le Framework reste propriétaire de l'admission native ; la frontière Konnaxion demeure v7 `7.0.0-draft.3.1`. Un workspace v11 n'est pas automatiquement lisible ou admis par Konnaxion.
-- Konnaxion Worlds possède la résolution de release et le routage. Les données personnelles et décisions de partage restent dans leur contexte. Un catalogue de référence partagé, immutable par version et explicitement routé, est la cible à qualifier sur PostgreSQL. Ne pas introduire de repli de requêtes personnelles vers `public` et ne pas changer l'empreinte fixture CITE-F.
+- Konnaxion Worlds possède la résolution de release et le routage. Les données personnelles et décisions de partage restent dans leur contexte. Le catalogue de référence partagé, immuable par version et explicitement routé, est implémenté et qualifié sur PostgreSQL jetable. Ne pas introduire de repli de requêtes personnelles vers `public` et ne pas changer l'empreinte fixture CITE-F.
 - Wikidata, Skope, diK et Kristalizer peuvent contribuer aux alignements revus, mais ne sont pas des dépendances d'exploitation du catalogue ESCO. Aucun identifiant KQ n'est inventé.
 
 ## Sources retenues
@@ -28,7 +39,7 @@ Le JSON de sortie distingue l'identité des fichiers, la lecture CRC complète e
 
 Tests autonomes depuis `backend` : `python -m unittest konnaxion.ekoh.tests.test_esco_source -v`.
 
-## Contrat fonctionnel à qualifier
+## Contrat fonctionnel initial (historique des cibles)
 
 | Lot | Cible | Condition de passage |
 |---|---|---|
@@ -40,7 +51,7 @@ Tests autonomes depuis `backend` : `python -m unittest konnaxion.ekoh.tests.test
 
 Une autoévaluation n'est pas un mérite. Le repère `can_teach` du brouillon n'est pas ordinal ; une absence de niveau est « non évalué ». Les assertions personnelles, la vérification des pièces et les droits de divulgation sont des états différents. Ne pas récupérer les liens de preuves sur le réseau lors de l'admission. Une autorisation actuelle doit être revérifiée à chaque lecture, même si l'index ou le cache est ancien.
 
-Le futur importeur doit conserver les termes de référence dans les 28 langues et normaliser seulement les formes de recherche. Les identités du sujet sont résolues avec les mécanismes propriétaires, non via un compte EkoH parallèle. Les applications consommatrices gardent invitations et affectations sous leur autorité.
+L’importeur conserve les termes de référence dans les 28 langues et normaliser seulement les formes de recherche. Les identités du sujet sont résolues avec les mécanismes propriétaires, non via un compte EkoH parallèle. Les applications consommatrices gardent invitations et affectations sous leur autorité.
 
 ## État du lot 01 — 2026-12-06
 
@@ -153,7 +164,7 @@ World-qualified routes (normal data plane): `/api/u/<universe>/w/<world>/v1/ekoh
 
 An initial revision must be 1; identical canonical content at current revision is replay, conflicting same revision/older/gapped revision rejected. Explicit terminal withdrawal writes a new tombstone; previous versions are accessible only by their owner in that exact runtime. No implied withdrawal or erasure. Transaction-scoped advisory lock serializes competing writes, including creation; unique constraint provides DB invariant. All private responses no-store. No search or profile publication, no score, no Smart Vote change. No cross-release portability implied; even cloned rows cannot match the new runtime. **Worlds snapshot boundary:** existing `clone_release_state()` copies auxiliary schema tables physically; application filters are not an export/privacy mechanism. Before real private-data use with cloning, export, subscription or publication, the Worlds owner must qualify exclusion/authorized portability of personal rows (or approve private placement outside clone scope). Do not publish private-data-bearing releases in the meantime. No change to the owner engine here.
 
-### Expertise Lens — adopted development direction, not yet implemented
+### Expertise Lens — adopted development direction (implemented later in GC2d–e for self-assessed inputs)
 
 1. Source facts and contextual declarations (Konnaxion/Orgo).
 2. Assertions, references and valuations (Kristal/Arketype; candidate GA remains distinct from native admission).
@@ -205,4 +216,4 @@ Group by actual owner server-side, deduplicate the person and exact competence U
 
 Expose the six-level pipeline without changing historic profiles or Smart Vote. Reuse the existing EkoH shell, FR/EN catalogues, World navigation and scoped CSRF-aware client. Personal workspace covers experience/competence CRUD by revision, source citations, optional normalized self-assessment input, exact linked experiences, separate consent purposes, on-demand Lens comparisons and authorized person discovery. The local `ekoh-personal-self-assessment/1` method and `urn:ekoh:scale:personal-0-100:1` scalar scale are explicit user input conventions, not an external qualification or a default score. Advanced scale/valuation and source citation JSON remains available. No inferred zero; no automatic consent; no client-side scoring.
 
-GC3 must exercise the real authentication/middleware and browser paths, including stale scope and revoked access, and resolve the private-data clone/export boundary with the Worlds owner before real private data release publication. External native admissions and Konfid integration are independent gates.
+GC3b–c qualified the targeted HTTP session/middleware scenarios and the physical clone exclusion in the operator-local campaign. Browser execution is deferred to global product qualification; external exports/backups, native admissions and Konfid remain independent gates.

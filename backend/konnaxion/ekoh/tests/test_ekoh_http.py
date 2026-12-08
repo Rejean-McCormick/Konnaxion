@@ -253,6 +253,59 @@ class EkoHHTTPTests(TransactionTestCase):
             self.assertEqual(UserExpertiseScore.objects.get().weighted_score,Decimal('0.2500'))
             self.assertEqual((Vote.objects.count(),VoteResult.objects.count()),votes)
 
+    def test_fakeplant_training_video_camera_discovery_and_revocation(self):
+        camera = 'http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798'
+        self.owner.name = 'Karim'
+        self.owner.save(update_fields=['name'])
+        WorldMembership.objects.create(world=self.releases['a'].world, user=self.staff, role='viewer')
+
+        vocabulary = self.reader_client.get(
+            '/api/u/fixture/w/a/v1/ekoh/catalogue/',
+            {'q': camera, 'kind': 'know-how', 'version': '1.2.1'},
+        )
+        self.assertEqual(vocabulary.status_code, 200, vocabulary.content[:1000])
+        self.assertEqual(vocabulary['X-Konnaxion-World'], 'a')
+        self.assertEqual(vocabulary['X-Konnaxion-World-Release-Id'], str(self.releases['a'].pk))
+        self.assertIsNone(get_world_runtime())
+        selected = next(row for row in vocabulary.json()['results'] if row['uri'] == camera)
+        self.assertEqual(selected['status'], 'released')
+
+        experience = declaration()
+        experience.update(
+            context={'kind': 'volunteering', 'organization_label': 'Club sportif de quartier'},
+            task='Filmer un match de quartier',
+            contribution='Cadrage et suivi du jeu au bord du terrain',
+            outcome='Match enregistré depuis le bord du terrain',
+            semantic_refs={'occupation_refs': [], 'skill_refs': [camera], 'knowledge_refs': []},
+        )
+        self.api(self.owner_client, 'put', f'me/experiences/{self.id}/', status=201,
+                 payload={'revision': 1, 'declaration': experience})
+        skill = competence()
+        skill.pop('evidence_refs')
+        skill.update(uri=camera, experience={'experience_id': str(self.id), 'revision': 1})
+        skill['valuations'][0]['context'] = 'Match en extérieur avec une caméra sur trépied'
+        self.api(self.owner_client, 'put', f'me/competences/{self.id}/', status=201,
+                 payload={'revision': 1, 'declaration': skill})
+
+        def search(client):
+            return self.api(client, 'post', 'me/expertise-discovery/',
+                            payload=query(skill_refs=[camera], locale='fr'))
+
+        self.assertEqual(search(self.reader_client)['total'], 0)
+        grant = self.grant('discovery', self.reader, ['kind', 'uri'])
+        result = search(self.reader_client)
+        self.assertEqual(result['total'], 1)
+        self.assertEqual(result['results'][0]['identity']['display_name'], 'Karim')
+        self.assertEqual(result['results'][0]['matches'][0]['uri'], camera)
+        self.assertNotIn('Club sportif', json.dumps(result))
+        self.assertNotIn('trépied', json.dumps(result, ensure_ascii=False))
+        self.assertEqual(search(self.staff_client)['total'], 0)
+        self.api(self.staff_client, 'get', f'shared/discovery/{grant}/', status=404)
+
+        self.api(self.owner_client, 'delete', f'me/consents/{grant}/')
+        self.assertEqual(search(self.reader_client)['total'], 0)
+        self.api(self.reader_client, 'get', f'shared/discovery/{grant}/', status=404)
+
     def test_http_post_strict_json_and_session_csrf(self):
         # SessionAuthentication accesses request.POST on POST while checking
         # CSRF. Both endpoints must reuse the same strict DRF parse, without

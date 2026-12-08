@@ -152,3 +152,7 @@ Physical Runtime Pack verify/stage/activate/rollback has exactly one authoritati
 ## “Single Truth” in Konnaxion
 
 In the phrase **Single Truth, Multiple Readings**, `Truth` means uniquely owned source/civic state inside the relevant Konnaxion domain. It is not a Kristal epistemic status and does not imply universal truth authority.
+
+## ESCO / Expertise Lens (GC4)
+
+**ESCO** is the versioned EU occupations, skills and knowledge reference vocabulary; EkoH consumes release 1.2.1. A semantic correspondence to CITE-F is not expertise evidence. **ExperienceRevision / CompetenceRevision** are private, append-only local declarations, distinct from verified Kristal assertions. **Valuation** is an explicit contextual measurement (including method, scale and basis); unknown is not zero. **Expertise Lens** is the versioned subjective interpretation policy for authorized valuations and semantic candidates. **Personal expertise reading** is its on-demand result, not a persisted canonical expertise score or Smart Vote reading. **ExperienceConsent** is a named-recipient, purpose-, fields-, revision-, release- and time-bound authorization, distinct from legacy rating access. **Non-clonable row policy** means source release data remain in place while target tables are provisioned empty; it is not a backup or erasure contract.

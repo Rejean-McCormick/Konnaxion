@@ -1,5 +1,12 @@
 # Konnaxion Status
 
+## Current EkoH workstream (2026-12-07)
+
+See [GC4 C handoff](2026-12-07-ekoh-c-handoff.md) and the [qualification ledger](../Technical-Reference/QUALIFICATION_STATUS.md). All four levels of the focused EkoH campaign passed locally; this does not promote a complete release or the historical September verdict below.
+
+## Historical September 2026 status
+
+
 **Current status:** Release Candidate — Production Validation Complete / Security Release Gate Passed  
 **Last quantified engineering maturity:** ~94% *(2026-09-08)*  
 **Last quantified Release Candidate readiness:** ~89–92% *(2026-09-08)*  

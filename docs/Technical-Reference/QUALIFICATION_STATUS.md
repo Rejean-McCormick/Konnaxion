@@ -11,6 +11,14 @@
 
 Scope: operator PowerShell output, not a fresh full KonnaxionDiag/SecurityDiag campaign. The sibling Capsule Manager has five installed corrective overlays; Windows focused suites passed 107, 175, 148 and 160 tests respectively (overlapping). Capsule `konnaxion-v14-demo-2026.12.01`, version `2026.12.01-demo.2`, was built, strictly verified and imported/extracted. SHA-256 `9119CFB88F0779633A15EA72A067318538E8D935F27FE53DF0E2275B100EF2B6`. Direct update returned `recovery_required`; verified backup `demo-001_20261202_165824_pre_update` retained. Compose points to target, but all eight original containers remained; old Celery Beat still failed authentication. The application database had zero application tables and no `django_migrations`; the 878-byte dump catalogue had zero tables/data entries. This is not proof of historical data absence or a tested restore. Pydantic path-type failure reproduced on Windows and the latest fix passed 160 tests; actual activation, migrations, SQL authentication, stability, persistence and restore rehearsal remain unqualified. No September verdict is promoted. See sibling Manager `docs/QUALIFICATION_2026-12-02.md` for detailed evidence and recovery constraints.
 
+## EkoH — current local qualification, GC4 closeout (2026-12-07)
+
+The focused EkoH development workstream is complete through GC3c. Operator-local KonnaxionDiag v4.2.5 campaign `ekoh-validation`, run `20261208T005331Z-035c6f17` (December 7, 19:53–19:56 America/Toronto; December 8 UTC): **N00 PASS (0.5 s), N02 PASS (166.4 s), N03 PASS (34.6 s), N04 PASS (3.2 s)**. Evidence directory reported by the operator: `.konnaxiondiag/current` (mutable; preserve a run separately if needed). The final run summary is supplied evidence, not a new execution by the documentation author. GC3a campaign tests also passed 7/7 on the operator machine.
+
+The permanent suite at `scripts/Test-EkoH.ps1` comprises 83 autonomous backend tests, 10 catalogue SQL, 22 dossier SQL, 6 HTTP/physical-clone PostgreSQL scenarios, 8 frontend contract tests and 6 frontend-to-Python payload validations (135 checks in those groups; inferred suite composition, not a separately printed final count). N02 uses a disposable local PostgreSQL 16 container; N03 includes TypeScript and FR/EN parity; N04 validates actual serialized commands. GC2f's detailed report recorded 9,772 leaves per language and 124 route keys. GC3b-Fix01 resolved POST parsing under session CSRF; no weakening of strict JSON or permissions. GC3c verifies physical absence of private rows in cloned targets and retention at source.
+
+This PASS is **focused local regression**, not full Konnaxion/Worlds release qualification, production migration, deployed authentication (OIDC/MFA/proxy), browser E2E, native Kristal admission, Konfid integration or external export/backup assurance. No other product or historical release verdict is promoted. GC3d browser validation is deferred to global product qualification by owner decision; GC4 is documentation only. No further code lot in this workstream. See [C handoff](../status/2026-12-07-ekoh-c-handoff.md).
+
 ## Purpose
 
 This document is the evidence ledger for current implementation and qualification status. It does not replace the architecture specification. Architecture documents define intended ownership, boundaries, contracts and invariants; this document records what the current code and diagnostics actually demonstrate.
@@ -341,7 +349,7 @@ HTTP scenarios. Runtime confirmation on user-local disposable PostgreSQL
 is still required; this environment has no Django/DRF/PostgreSQL.
 
 
-## GC3c — Physical clone row isolation (local qualification pending)
+## GC3c — Physical clone row isolation (qualified in focused local campaign; see current GC4 entry)
 
 GC3b-Fix01: user-local campaign `20261208T002857Z-84754d5f`, all four
 levels PASS. GC3c changes the canonical sibling Worlds clone engine first,
@@ -356,6 +364,5 @@ four clone paths, ordinary taxonomy copying, dirty targets and cross-plane FK
 conflicts. No migrations or delivery locks. This does not purge pre-existing
 physical copies, change the visibility of an existing release, or certify
 external backups, raw SQL exports, arbitrary host seed fixtures or other
-products' personal tables. Do not use real personal data until qualification
-passes and all clone-capable processes have been updated/restarted. Existing
+products' personal tables. Focused qualification passed in the GC4 evidence entry above. Before real personal data use, all clone-capable processes must be updated/restarted, and external backup/export and historical-copy controls addressed. Existing
 release data remains scoped to its original release; no automatic migration.

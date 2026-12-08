@@ -14,6 +14,9 @@ RatingAccessScope
 RatingScopeSubject
 RatingAccessGrant
 ContextAnalysisLog
+ExperienceRevision
+CompetenceRevision
+ExperienceConsent
 ```
 
 ## ExpertiseCategory taxonomy contract
@@ -32,22 +35,21 @@ path    ltree hierarchy path
 
 The full ISCED-F classification is broader (11 / 29 / about 80). EkoH intentionally excludes generic and special catch-all coding categories from default expertise scoring. See `EkoH - Expertise Taxonomy (ISCED-F 2013).md`.
 
-## ESCO skills extension — reference catalogue implemented; personal data target
+## ESCO reference catalogue and private dossier — implemented through GC3c
 
-Lot 02 introduces a separate Django app label `ekoh_catalog` within the EkoH package, with migration `0001_initial`. Its six reference-only tables are in canonical PostgreSQL `public`: `ekoh_catalog_release`, `ekoh_catalog_concept`, `ekoh_catalog_term`, `ekoh_catalog_edge`, `ekoh_catalog_description`, `ekoh_catalog_association`. A concept revision is keyed by `(release, URI)`; terms reference that revision. The release registry retains source digests, projection format and report, with at most one active version. The app has no dependencies on World-owned migrations and no person data. The existing `ekoh` migrations remain unchanged. Personal entities below remain conceptual.
+`ekoh_catalog` is a separate Django app with migration `0001_initial`. Six reference-only tables in explicit PostgreSQL `public`: `ekoh_catalog_release`, `ekoh_catalog_concept`, `ekoh_catalog_term`, `ekoh_catalog_edge`, `ekoh_catalog_description`, `ekoh_catalog_association`. Concept identity is `(release, URI)`; terms and source relationships belong to that release. The release registry retains source/projection provenance; at most one version active. No person data in this catalogue. Shared reference storage is not shared personal access.
 
-| Logical entity | Target invariant |
-|---|---|
-| Catalogue release | Source version, immutable bytes and provenance; atomic activation, historical releases retained |
-| Concept / concept revision | Official URI and type, state in a specific release, sourced relationships |
-| Localized term | Original preferred/alternative text, language and derived search normalization; homonyms preserved |
-| Skill declaration | Server-resolved local subject, concept revision, issuer, source revision and status; multiple contexts/sources allowed |
-| Acquisition | Mode, context, declarant, optional reference; multiple acquisitions allowed |
-| Assessment | Versioned rubric, author, date, basis and proof references; absent level is unassessed; `can_teach` is not ordinal |
-| Sharing authorization | Subject/representative, fields, audience, purpose, validity and revocation; separate from score visibility |
-| Discovery projection | Rebuildable minimum, filtered by current authorization before counting, sorting and pagination |
+| Model / migration | Physical table | Stored fields / scope |
+|---|---|---|
+| `ExperienceRevision` / `0004_experience_revision` | `ekoh_experience_revision` | owner FK, world_id, release_id, experience_id UUID, revision, withdrawn, payload JSON, payload_sha256, created_at |
+| `CompetenceRevision` / `0005_competence_revision` | `ekoh_competence_revision` | same structure with competence_id UUID; payload contains typed ESCO URI, optional exact experience link, citations and valuations |
+| `ExperienceConsent` / `0006_experience_consent` | `ekoh_experience_consent` | owner and recipient FKs, world_id, release_id, grant_id UUID, resource_type/id/revision, purpose, fields JSON, optional organization_scope_id, starts_at, expires_at, revoked_at, created_at |
 
-Catalogue storage shared by releases is conditional on explicit routing qualification. Personal records belong to the appropriate World context, never a global fallback. Preserve the existing identity model and rating data. No ESCO-to-CITE-F score conversion is implied. See the [implementation plan](EkoH%20-%20ESCO%20and%20Kristal%20EkoH%20-%20Implementation%20Plan.md) for gates.
+All three are provisioned in the WorldRelease auxiliary schema; real global human identity is referenced, not recreated. `personal_scope` checks the authenticated human and exact authorized runtime/schema; there is no fallback to public or legacy private tables. The two declaration models have a unique owner/world/release/UUID/revision key and positive revision; service writes are append-only with replay/conflict checks and terminal withdrawal tombstones. Consent is unique by world/release/grant UUID, references an exact resource revision, has purpose/type/validity checks and audience/owner indexes. Revocation is terminal; stale linked experience or resource revision invalidates the active projection. No deletion of history by ordinary withdrawal or revoke.
+
+All three models declare `worlds_clone_rows = False`: Worlds provisions empty target tables, excludes rows on fork/snapshot/restore/rollback and refuses incompatible clone dependencies. The original release retains rows; promotion of an existing release does not delete them. No automatic portability or archive/backup sanitization.
+
+Valuations are structured data inside competence payloads, not canonical verified assertion rows. There is no new evidence-byte store, native assertion registry, persistent Expertise Lens, private derived-profile table or discovery index. Personal Lens and discovery are on-demand authorized projections; no writes to legacy `UserExpertiseScore`, no new Smart Vote processing. Legacy rating access models remain separate. See the [technical specification](EkoH%20and%20Smart%20Vote%20-%20Technical%20Specification.md) for exact wire fields and [qualification](../QUALIFICATION_STATUS.md).
 
 ## Canonical Smart Vote context models
 

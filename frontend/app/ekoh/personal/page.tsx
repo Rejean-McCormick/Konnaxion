@@ -1,5 +1,6 @@
 'use client';
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { Alert, Button, Spin } from 'antd';
 import EkohPageShell from '@/app/ekoh/EkohPageShell';
 import { useWorld } from '@/context/WorldContext';
@@ -23,9 +24,9 @@ function ScopedWorkspace({ worldId, releaseId }: {
     return identity === null ? <Spin /> : <PersonalWorkspace key={`${worldId}:${releaseId}:${identity}`} ownerId={identity}/>;
 }
 export default function PersonalPage() {
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
     const w = useWorld();
     const r = w.runtime;
     const ready = Boolean(!w.loadingRuntime && !w.runtimeError && r && r.world.key === w.worldKey && r.universe.key === w.universeKey && !r.view_as);
-    return <EkohPageShell title={t('ui.ekoh.personal.title')} subtitle={t('ui.ekoh.personal.subtitle')}>{w.loadingRuntime ? <Spin /> : ready && r ? <ScopedWorkspace key={`${r.universe.id}:${r.world.id}:${r.release.id}`} worldId={r.world.id} releaseId={r.release.id}/> : <Alert showIcon type="warning" message={t('ui.ekoh.personal.world_required')}/>}</EkohPageShell>;
+    return <EkohPageShell title={t('ui.ekoh.personal.title')} subtitle={t('ui.ekoh.personal.subtitle')} primaryAction={ready && w.universeKey === 'fakeplant' ? <Link href={w.href("/keenkonnect/projects/fakeplant-video")}>{language === 'fr' ? 'Tourner une vidéo de formation' : 'Film a training video'}</Link> : undefined}>{w.loadingRuntime ? <Spin /> : ready && r ? <ScopedWorkspace key={`${r.universe.id}:${r.world.id}:${r.release.id}`} worldId={r.world.id} releaseId={r.release.id}/> : <Alert showIcon type="warning" message={t('ui.ekoh.personal.world_required')}/>}</EkohPageShell>;
 }

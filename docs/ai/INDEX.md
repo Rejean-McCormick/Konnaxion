@@ -208,7 +208,9 @@ Logical Korum concepts may be physically implemented inside `konnaxion.ethikos`;
 
 ### Start here
 
-- `docs/Technical-Reference/EkoH Smart Vote/EkoH - ESCO and Kristal EkoH - Implementation Plan.md` — candidate personal extension and implemented source preflight, RDF projection and reference catalogue API; disposable PostgreSQL import/search/cache/replay qualified through Fix02; real World qualification pending; not a personal admission contract.
+- `docs/Technical-Reference/EkoH Smart Vote/EkoH - ESCO and Kristal EkoH - Implementation Plan.md` — consolidated GC4 state and historical implementation gates.
+- `docs/status/2026-12-07-ekoh-c-handoff.md` — current closure, qualified scope and remaining cross-product decisions.
+- `docs/Technical-Reference/EkoH Smart Vote/ekoh-module-file-architecture.md` — active implementation map.
 
 - `docs/Technical-Reference/EkoH Smart Vote/EkoH and Smart Vote - Technical Specification.md`
 - `docs/Technical-Reference/BOUNDARIES_AND_OWNERSHIP.md`
@@ -225,17 +227,21 @@ Important current areas include:
 - `backend/konnaxion/ekoh/views/`
 - `backend/konnaxion/ekoh/tasks/`
 
-- `backend/konnaxion/ekoh/catalog/` — source preflight, projection/cache, SQL reference catalogue; GC1a adds typed search, `navigation.py` and `domains.py` for reference relations and direct ISCED-F candidates (disposable SQL qualified); GC1b adds `indirect.py` for bounded indirect candidates and coverage (new SQL qualification pending). For target experience and boundaries use the implementation plan and canonical specifications; evidence is in `QUALIFICATION_STATUS.md`. No personal experience admission, sharing or people discovery in GC1a.
+- `backend/konnaxion/ekoh/catalog/` — versioned reference-only catalogue and semantic candidates.
+- `backend/konnaxion/ekoh/services/experience_dossier.py`, `competence_dossier.py`, `experience_consent.py`, `expertise_lens.py`, `expertise_reading.py`, `expertise_discovery.py` — private revisions, consent, interpretation and authorized discovery.
+- `frontend/app/ekoh/personal/`, `frontend/modules/ekoh/personal/`, `frontend/services/ekohPersonal.ts` — existing host UI integration.
 
 ### Verification
 
-`backend/konnaxion/ekoh/tests/`
+`backend/konnaxion/ekoh/tests/` and permanent `scripts/Test-EkoH.ps1`; sibling KonnaxionDiag `ekoh-validation` (N00/N02/N03/N04). Latest focused PASS in `QUALIFICATION_STATUS.md`; no browser/production/native admission claim.
 
 ### Key rules
 
 - expertise is domain-bounded;
 - lack of expertise is not negative merit;
-- identity confidentiality and rating disclosure are distinct concerns;
+- identity confidentiality and rating disclosure are distinct concerns; private declarations use separate live consent and never legacy rating bypass;
+- ESCO candidate mapping, self-assessment, Expertise Lens and application reading are separate; no automatic Smart Vote influence;
+- private rows stay in their origin WorldRelease, and Worlds clone policy excludes them from targets;
 - EkoH context does not become civic source state;
 - EkoH does not own ballots or final decision protocols.
 

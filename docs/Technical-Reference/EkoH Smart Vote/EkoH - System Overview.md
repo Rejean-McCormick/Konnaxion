@@ -41,13 +41,22 @@ Expertise is domain-bounded. A score in one domain does not create universal aut
 
 The current scoring service normalizes evidence axes to `0..1` and computes a domain score. Absence of expertise is neutral, not negative merit.
 
-## Skills extension: ESCO and Kristal EkoH
+## Skills extension: ESCO and Kristal EkoH — current implementation (GC4)
 
-**Implemented (lot 01):** standalone source preflight for ESCO classification 1.2.1 (28 languages, Turtle ZIP) and ontology 2.0.0 (RDF/XML). The official sources are preserved outside Git under a configurable root; the preparation machine uses `D:\Konnaxion\10_sources\esco`. Lot 02 adds a bounded RDF projection, a versioned shared PostgreSQL catalogue and a vocabulary search endpoint. The actual RDF projection, SQL migration, import and lexical lookup passed on disposable PostgreSQL after Fix01. Fix02 adds a reusable local projection cache and progress reporting; real World execution remains unqualified. No personal skills or sharing endpoint is implemented.
+ESCO 1.2.1 (28 languages) and ontology 2.0.0 are byte-pinned reference sources. The versioned `ekoh_catalog` PostgreSQL catalogue uses explicit `public` routing, independent of EncyKlopedia, Skope and Wikidata. Typed occupations, know-how and knowledge, lexical search and versioned relation navigation are available. Direct/indirect CITE-F candidates, ETF occupation context and deterministic enriched candidates remain reference correspondences, not evidence or expertise credit. Real RDF import/replay and reference SQL were qualified locally.
 
-**Target:** EkoH provides versioned skill concepts, personal declarations, acquisition contexts, assessments and separately authorized, revocable discovery. CITE-F remains the expertise-domain taxonomy; ESCO identifies what a person can do. An ESCO assertion is not a merit score, verified evidence or Smart Vote input. A missing assessment is not negative merit. PRF-24 `kristal-ekoh` is an Arketype candidate design, not an admission protocol. Evidence, authority, subject identity and disclosure must be checked independently. Discovery is private by default and must be scoped to the resolved World, audience and purpose; score access is insufficient.
+Mon EkoH (`/ekoh/personal`, current World context) implements the following distinct layers:
 
-The catalogue is intended to work independently of EncyKlopedia, Skope and Wikidata. See [implementation plan](EkoH%20-%20ESCO%20and%20Kristal%20EkoH%20-%20Implementation%20Plan.md) and [qualification ledger](../QUALIFICATION_STATUS.md).
+1. Private experiences (organization, department, role, period, task, contribution, outcome) and explicit ESCO references.
+2. Private competence declarations, linked experience revisions, self-assessed valuations and unverified source citations. Arketype PRF-24/GA and Orgo GB contracts are validated as candidates/references, not native proof admission.
+3. Versioned semantic correspondence to actual installed CITE-F codes, with published/derived/AI provenance kept separate.
+4. Explicit Expertise Lens with scale, method, mapping, recency and quality/mastery/frequency weights. Absence is not zero; task complexity is not mastery.
+5. On-demand reproducible personal readings and authorized person discovery. Exact-reference search does not require a score; domain/threshold search requires paired discovery and calculation grants. No private profile index or persisted derived score.
+6. Independent application lenses, including Smart Vote. No automatic flow from the new dossier to `UserExpertiseScore` or Smart Vote.
+
+Consent is named-recipient, field-, purpose-, revision-, WorldRelease- and time-bound; optional exact organization scope requires membership. Consultation, discovery, calculation and Smart Vote are independent; Smart Vote processing is inactive. The server filters before grouping/count/rank/page, retains authorized provenance and respects pseudonym/anonymous settings. No public default, staff bypass, group or inter-World sharing. Physical clone exclusion keeps the three private models in their origin release (target tables empty). Revocation affects subsequent reads, not copies already received.
+
+The focused campaign passed through GC3c; real browser, native Kristal admission, verified external assertions, Konfid and production deployment/export assurance remain open. See [implementation plan](EkoH%20-%20ESCO%20and%20Kristal%20EkoH%20-%20Implementation%20Plan.md), [technical specification](EkoH%20and%20Smart%20Vote%20-%20Technical%20Specification.md) and [qualification ledger](../QUALIFICATION_STATUS.md).
 
 Ce service utilise la classification ESCO de la Commission européenne.
 
@@ -59,7 +68,7 @@ The current code correctly treats AI-assisted contextual analysis as a proposal/
 
 Identity confidentiality and rating visibility are separate.
 
-`resolve_rating_access()` is the current server-side disclosure authority and resolves:
+For **legacy rating disclosure only**, `resolve_rating_access()` is the server-side authority and resolves:
 
 1. self;
 2. staff;
@@ -80,3 +89,5 @@ derived reading
 ```
 
 EkoH supplies context. Smart Vote owns the reading. The source civic domain owns the source participation event.
+
+The personal dossier instead uses `personal_scope`, `experience_consent` and purpose-specific projections; the legacy self/staff/public rating rules do not authorize private declaration access.
