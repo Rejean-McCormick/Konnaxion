@@ -330,6 +330,83 @@ class EkoHHTTPTests(TransactionTestCase):
                 self.api(self.owner_client, 'post', endpoint, raw='bad', content_type='text/plain', status=415)
                 self.assertEqual(self.api(self.owner_client, 'post', endpoint, payload=payload)[key], expected)
 
+    def test_legacy_private_schema_recovery_creates_new_release_only(self):
+        # This fixture is guarded by EKOH_HTTP_QUALIFICATION and the isolated
+        # test_ekoh_lot02 database assertion in setUp. Never run against live DB.
+        from konnaxion.worlds.services.builder import recover_legacy_private_release, clone_release_state, WorldBuildError
+        from konnaxion.worlds.services.naming import release_schema_names
+        from konnaxion.worlds.services.provisioning import migration_fingerprint, AUXILIARY_MIGRATION_APPS
+        from konnaxion.worlds.services.schema import write_canary, assert_non_clonable_tables_empty
+        from config import worlds_recovery_personas as adapter
+        from konnaxion.ethikos.models_demo import DemoScenarioImport
+        from konnaxion.ekoh.models.scores import UserEthicsScore
+        from konnaxion.ekoh.models.access import RatingVisibilitySetting
+        from konnaxion.ethikos.models import EthikosCategory, EthikosTopic, EthikosArgument
+        source = self.releases['a']
+        user = get_user_model().objects.create_user(username='recovery-bridge', is_klone=True)
+        persona = WorldPersona.objects.create(world=source.world,source_key='recovery-actor',bridge_user=user,display_name='Recovery fixture')
+        WorldPersonaBridge.objects.create(persona=persona,release=source,bridge_user=user,display_name=persona.display_name)
+        with world_db_scope(runtime_from_release(source)):
+            UserEthicsScore.objects.create(user=user,ethical_score=Decimal('0.5'))
+            UserExpertiseScore.objects.create(user=user,category=self.category,raw_score=1,weighted_score=1)
+            RatingVisibilitySetting.objects.create(user=user,visibility='private')
+            category = EthikosCategory.objects.create(name='Recovery category')
+            topic = EthikosTopic.objects.create(title='Recovery topic',description='Fixture',category=category,created_by=user)
+            EthikosArgument.objects.create(topic=topic,user=user,content='Recovery argument')
+            for kind in ('user','ekoh_ethics_score'):
+                DemoScenarioImport.objects.create(scenario_key='recovery-fixture',object_type=kind,object_id=user.pk,source_key='recovery-actor')
+        tables = frozenset({'ekoh_competence_revision','ekoh_experience_consent','ekoh_experience_revision'})
+        leaf = frozenset({'ekoh.0006_experience_consent'})
+        self.schemas += release_schema_names(source.world.key, 2)
+        q = connection.ops.quote_name
+        with connection.cursor() as cursor:
+            for table in sorted(tables):
+                cursor.execute(f'DROP TABLE {q(source.ekoh_schema)}.{q(table)}')
+            cursor.execute(f'DELETE FROM {q(source.ekoh_schema)}.django_migrations WHERE app=%s AND name=ANY(%s)',
+                           ['ekoh',['0004_experience_revision','0005_competence_revision','0006_experience_consent']])
+        source.ekoh_migration_fingerprint = migration_fingerprint(schema=source.ekoh_schema, app_labels=AUXILIARY_MIGRATION_APPS)
+        source.save(update_fields=['ekoh_migration_fingerprint'])
+        write_canary(schema=source.ekoh_schema,world_id=source.world_id,release_id=source.id,
+                     schema_kind='auxiliary',seed_checksum=source.seed_checksum,
+                     migration_fingerprint=source.ekoh_migration_fingerprint)
+        self.assertFalse(validate_release_schemas(source)['ok'])
+        with self.assertRaises(WorldBuildError):
+            clone_release_state(source=source,target_world=source.world)
+        with self.assertRaises(WorldBuildError):
+            recover_legacy_private_release(source=source,expected_tables=tables,expected_migrations=leaf)
+        expected = adapter.inspect_source(source)
+        target = recover_legacy_private_release(source=source,expected_tables=tables,expected_migrations=leaf,
+                                                persona_adapter=adapter.remap_recovery)
+        self.assertEqual(adapter.verify_alignment(source,target,expected), {'bridges':1,'references':7})
+        new_user = WorldPersonaBridge.objects.get(persona=persona,release=target).bridge_user
+        self.assertNotEqual(new_user.pk,user.pk)
+        persona.refresh_from_db()
+        self.assertEqual(persona.bridge_user_id,user.pk)
+        with world_db_scope(runtime_from_release(target)):
+            self.assertTrue(UserEthicsScore.objects.filter(user=new_user).exists())
+            self.assertFalse(UserEthicsScore.objects.filter(user=user).exists())
+            self.assertTrue(UserExpertiseScore.objects.filter(user=new_user).exists())
+            self.assertTrue(RatingVisibilitySetting.objects.filter(user=new_user,visibility='private').exists())
+            self.assertTrue(EthikosTopic.objects.filter(created_by=new_user,title='Recovery topic').exists())
+            self.assertTrue(EthikosArgument.objects.filter(user=new_user,content='Recovery argument').exists())
+            self.assertEqual(set(DemoScenarioImport.objects.values_list('object_id',flat=True)),{new_user.pk})
+        with world_db_scope(runtime_from_release(source)):
+            self.assertTrue(UserEthicsScore.objects.filter(user=user).exists())
+            self.assertTrue(UserExpertiseScore.objects.filter(user=user).exists())
+            self.assertTrue(RatingVisibilitySetting.objects.filter(user=user,visibility='private').exists())
+            self.assertTrue(EthikosTopic.objects.filter(created_by=user,title='Recovery topic').exists())
+            self.assertTrue(EthikosArgument.objects.filter(user=user,content='Recovery argument').exists())
+            self.assertEqual(set(DemoScenarioImport.objects.values_list('object_id',flat=True)),{user.pk})
+        self.assertNotEqual(source.id,target.id)
+        self.assertEqual(target.parent_release_id,source.id)
+        self.assertEqual(target.status,WorldRelease.STATUS_READY)
+        self.assertEqual(World.objects.get(pk=source.world_id).current_release_id,source.id)
+        self.assertFalse(validate_release_schemas(source)['ok'])
+        self.assertTrue(validate_release_schemas(target)['ok'])
+        assert_non_clonable_tables_empty(target.ekoh_schema)
+        with world_db_scope(runtime_from_release(target)):
+            self.assertTrue(ExpertiseCategory.objects.filter(code='0715').exists())
+
     def test_clone_private_rows_never_transferred(self):
         from konnaxion.ekoh.models.competence import CompetenceRevision
         from konnaxion.ekoh.models.consent import ExperienceConsent
