@@ -1,0 +1,26 @@
+{
+  "format": "arketype.kristal-ekoh.excerpt-preview/0.1",
+  "state_ref": "urn:kristal:state:fakeplant-demo-karim-ekoh-experience",
+  "revision": 1,
+  "subject_ref": "urn:fakeplant:demo:karim",
+  "esco_release": "1.2.1",
+  "synthetic": true,
+  "experiences": [
+    {
+      "experience_ref": "urn:fakeplant:demo:experience:wiring",
+      "revision": 1,
+      "semantic_refs": {
+        "occupation_refs": [
+          "http://data.europa.eu/esco/occupation/5df63943-f1bc-4438-90f1-92768a7a23c8"
+        ],
+        "skill_refs": [
+          "http://data.europa.eu/esco/skill/fd60bbcc-c3b6-4fa5-936c-eef5ae0a2d44"
+        ],
+        "knowledge_refs": [
+          "http://data.europa.eu/esco/skill/c8ac1986-38fa-43b2-89dc-50a4beeb420e"
+        ]
+      },
+      "performance_state": "performed_claimed"
+    }
+  ]
+}

@@ -8,11 +8,34 @@ Import this in the project-level urls:
 from django.urls import path
 
 from konnaxion.ekoh.views.profile import ProfileView
-from konnaxion.ekoh.views.catalogue import CatalogueView
+from konnaxion.ekoh.views.catalogue import CatalogueView, CatalogueRelationsView, CatalogueDomainsView
+
+from konnaxion.ekoh.views.experience import ExperienceListView, ExperienceDetailView, DossierContextView
+
+from konnaxion.ekoh.views.competence import CompetenceListView, CompetenceDetailView
+
+from konnaxion.ekoh.views.consent import (ConsentListView, ConsentDetailView, SharedDiscoveryView, SharedConsultationView)
+
+from konnaxion.ekoh.views.expertise_lens import ExpertiseReadingView
+
+from konnaxion.ekoh.views.discovery import ExpertiseDiscoveryView
 
 app_name = "ekoh"
 
 urlpatterns = [
+    path("me/context/", DossierContextView.as_view(), name="dossier-context"),
+    path("me/expertise-discovery/", ExpertiseDiscoveryView.as_view(), name="expertise-discovery"),
+    path("me/expertise-reading/", ExpertiseReadingView.as_view(), name="expertise-reading"),
+    path("me/consents/", ConsentListView.as_view(), name="consent-list"),
+    path("me/consents/<uuid:grant_id>/", ConsentDetailView.as_view(), name="consent-detail"),
+    path("shared/discovery/<uuid:grant_id>/", SharedDiscoveryView.as_view(), name="shared-discovery"),
+    path("shared/consultation/<uuid:grant_id>/", SharedConsultationView.as_view(), name="shared-consultation"),
+    path("me/competences/", CompetenceListView.as_view(), name="competence-list"),
+    path("me/competences/<uuid:competence_id>/", CompetenceDetailView.as_view(), name="competence-detail"),
+    path("me/experiences/", ExperienceListView.as_view(), name="experience-list"),
+    path("me/experiences/<uuid:experience_id>/", ExperienceDetailView.as_view(), name="experience-detail"),
+    path("catalogue/relations/", CatalogueRelationsView.as_view(), name="catalogue-relations"),
+    path("catalogue/domains/", CatalogueDomainsView.as_view(), name="catalogue-domains"),
     path("catalogue/", CatalogueView.as_view(), name="catalogue"),
     path("profile/<int:uid>/", ProfileView.as_view(), name="profile"),
 ]

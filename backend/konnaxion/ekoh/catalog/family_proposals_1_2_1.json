@@ -1,0 +1,5676 @@
+{
+  "skill/0058526a-11e9-40a1-ab33-7c5ffdf5da05": {
+    "codes": [
+      "051"
+    ],
+    "label_en": "conduct research on flora",
+    "matched_subject_terms": {
+      "051": [
+        "flora"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "05",
+      "0511"
+    ]
+  },
+  "skill/00e53a0a-c0ba-4c9f-a2ed-4706d5832a00": {
+    "codes": [
+      "0416"
+    ],
+    "label_en": "guarantee customer satisfaction",
+    "matched_subject_terms": {
+      "0416": [
+        "customer satisfaction"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "04",
+      "0416"
+    ]
+  },
+  "skill/00fc7575-0cee-4b12-ade5-795cb2a4479a": {
+    "codes": [
+      "081"
+    ],
+    "label_en": "manage time in landscaping",
+    "matched_subject_terms": {
+      "081": [
+        "landscaping"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "08",
+      "0811",
+      "0812"
+    ]
+  },
+  "skill/00ff06cc-103f-4c85-b5df-6f75acff6abf": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "advise on customs regulations",
+    "matched_subject_terms": {
+      "1041": [
+        "customs regulations"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "10"
+    ]
+  },
+  "skill/01ffbbf3-0c62-45e0-92d9-01a86dc7c81d": {
+    "codes": [
+      "0722"
+    ],
+    "label_en": "advise on clay products handling",
+    "matched_subject_terms": {
+      "0722": [
+        "clay products"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0712",
+      "0723",
+      "079"
+    ]
+  },
+  "skill/02c462b7-b93b-44a7-ba3a-9d3b7a163f51": {
+    "codes": [
+      "0321"
+    ],
+    "label_en": "provide context to news stories",
+    "matched_subject_terms": {
+      "0321": [
+        "news stories"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "03",
+      "0321",
+      "0322"
+    ]
+  },
+  "skill/032867c3-3c53-42ad-aabe-030eeb6292ab": {
+    "codes": [
+      "081"
+    ],
+    "label_en": "measure trees",
+    "matched_subject_terms": {
+      "081": [
+        "trees"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "08",
+      "0811",
+      "0821"
+    ]
+  },
+  "skill/036afa6e-cdde-4b38-a53a-8e7910a840e1": {
+    "codes": [
+      "0031"
+    ],
+    "label_en": "collaborating in teams and networks",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/03961960-e729-4768-ab0a-49886132f17a": {
+    "codes": [
+      "0231"
+    ],
+    "label_en": "using foreign languages",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/03af6b34-0137-4337-8a7f-521dbef4925f": {
+    "codes": [
+      "0722"
+    ],
+    "label_en": "brush rubber cement",
+    "matched_subject_terms": {
+      "0722": [
+        "rubber cement"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0715"
+    ]
+  },
+  "skill/03efa398-a1cc-4589-9c10-84bf10f8d42d": {
+    "codes": [
+      "0715"
+    ],
+    "label_en": "installing, maintaining and repairing mechanical equipment",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/0458f6a0-cb54-4ff5-a543-b2c5354e17c0": {
+    "codes": [
+      "061"
+    ],
+    "label_en": "keep up with digital transformation of industrial processes",
+    "matched_subject_terms": {
+      "061": [
+        "digital transformation"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "06"
+    ]
+  },
+  "skill/04e762ae-18a9-457f-9b2e-280cdddae1f0": {
+    "codes": [
+      "0841"
+    ],
+    "label_en": "take advantage of learning opportunities in veterinary science",
+    "matched_subject_terms": {
+      "0841": [
+        "veterinary"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "08",
+      "0831",
+      "0841"
+    ]
+  },
+  "skill/05580192-9610-4bbf-9dd7-f09fe4cae28a": {
+    "codes": [
+      "051"
+    ],
+    "label_en": "carry out quality control in microbiology laboratories",
+    "matched_subject_terms": {
+      "051": [
+        "microbiology"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0511",
+      "0531"
+    ]
+  },
+  "skill/059a7a6e-e65e-4127-a421-76817554f97c": {
+    "codes": [
+      "0732"
+    ],
+    "label_en": "remove road surface",
+    "matched_subject_terms": {
+      "0732": [
+        "road surface"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0715",
+      "0732"
+    ]
+  },
+  "skill/05bc7677-5a64-4e0c-ade3-0140348d4125": {
+    "codes": [
+      "0215"
+    ],
+    "label_en": "organise rehearsals",
+    "matched_subject_terms": {
+      "0215": [
+        "rehearsals"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "02",
+      "0215"
+    ]
+  },
+  "skill/05c00631-b864-4842-b47e-06710c197c7a": {
+    "codes": [
+      "0413"
+    ],
+    "label_en": "coordinate manufacturing production activities",
+    "matched_subject_terms": {
+      "0413": [
+        "manufacturing production activities"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "04"
+    ]
+  },
+  "skill/05c1cd3e-ab52-4017-af59-7ce74cd23e82": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "inspect airfield facilities",
+    "matched_subject_terms": {
+      "1041": [
+        "airfield"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "1022",
+      "1041"
+    ]
+  },
+  "skill/062a9fde-cd91-44f9-9a2f-9e2bc3b281fd": {
+    "codes": [
+      "052"
+    ],
+    "label_en": "advising on environmental issues",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/06769591-b8cf-46b2-b1d3-6602b1cf440e": {
+    "codes": [
+      "0722"
+    ],
+    "label_en": "operating wood processing and papermaking machinery",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/06b61b85-5838-4b6a-9ee2-abc6568e1b38": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "identify the dietetic professional quality of care",
+    "matched_subject_terms": {
+      "091": [
+        "dietetic"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "09",
+      "0912",
+      "0913",
+      "0914",
+      "0915",
+      "0923"
+    ]
+  },
+  "skill/06cc28fb-c494-427d-89a7-2dbf9a4245b1": {
+    "codes": [
+      "1013"
+    ],
+    "label_en": "deal with unforeseen incidents in hospitality",
+    "matched_subject_terms": {
+      "1013": [
+        "hospitality"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "10",
+      "1013",
+      "1021",
+      "1022",
+      "1032"
+    ]
+  },
+  "skill/06fdd94c-292d-49e3-9c78-bbcbc2088232": {
+    "codes": [
+      "0415"
+    ],
+    "label_en": "maintaining operational records",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/071c361c-9366-455b-9bcf-4bd1415e037d": {
+    "codes": [
+      "0211"
+    ],
+    "label_en": "mark film reels",
+    "matched_subject_terms": {
+      "0211": [
+        "film reels"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0211"
+    ]
+  },
+  "skill/075c411b-c5cd-4238-be12-d6b284a4130c": {
+    "codes": [
+      "092"
+    ],
+    "label_en": "identify information needs of young people",
+    "matched_subject_terms": {
+      "092": [
+        "young people"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0913"
+    ]
+  },
+  "skill/0779d482-4154-4fbb-9a22-d9fd89c39d67": {
+    "codes": [
+      "0413"
+    ],
+    "label_en": "organising, planning and scheduling work and activities",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/0799c35e-8eae-42c8-acb5-61ba6dc37f8f": {
+    "codes": [
+      "0721"
+    ],
+    "label_en": "stock tobacco products' machines",
+    "matched_subject_terms": {
+      "0721": [
+        "tobacco products"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0721",
+      "0729"
+    ]
+  },
+  "skill/08104c27-d4b2-4d40-ae97-dde65e71712f": {
+    "codes": [
+      "1022"
+    ],
+    "label_en": "advising on workplace health and safety issues",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/081fadc1-b9bd-49a5-a108-ff26364f3154": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "monitor conditions affecting train movement",
+    "matched_subject_terms": {
+      "1041": [
+        "train movement"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "10"
+    ]
+  },
+  "skill/0839eea4-c57b-4c14-b19b-923fbedb5d88": {
+    "codes": [
+      "0413"
+    ],
+    "label_en": "perform business research",
+    "matched_subject_terms": {
+      "0413": [
+        "business research"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "04",
+      "0413",
+      "0414",
+      "0417"
+    ]
+  },
+  "skill/08a2ff87-09e7-4899-a47c-8ab81702d08d": {
+    "codes": [
+      "0322"
+    ],
+    "label_en": "aid archive users with their enquiries",
+    "matched_subject_terms": {
+      "0322": [
+        "archive users"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "03",
+      "0322"
+    ]
+  },
+  "skill/08ea0af6-186c-40a3-bf6f-33790dd81120": {
+    "codes": [
+      "0721"
+    ],
+    "label_en": "test cigars",
+    "matched_subject_terms": {
+      "0721": [
+        "cigars"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0721",
+      "0729"
+    ]
+  },
+  "skill/094e594d-83cc-4480-bad8-fae0ec2ed8ab": {
+    "codes": [
+      "1013"
+    ],
+    "label_en": "assist guest departure",
+    "matched_subject_terms": {
+      "1013": [
+        "guest departure"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "10"
+    ]
+  },
+  "skill/098b2a54-8394-43d6-b5bd-91f6934fc582": {
+    "codes": [
+      "1013"
+    ],
+    "label_en": "monitor visitor tours",
+    "matched_subject_terms": {
+      "1013": [
+        "visitor tours"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "10",
+      "1015",
+      "1022"
+    ]
+  },
+  "skill/0a1b49a5-0cb3-45e6-9d8c-77a0550ac840": {
+    "codes": [
+      "0716"
+    ],
+    "label_en": "inspect aircraft manufacturing",
+    "matched_subject_terms": {
+      "0716": [
+        "aircraft manufacturing"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0715",
+      "0732"
+    ]
+  },
+  "skill/0a400212-8693-4b1f-b0ca-d1f82c321916": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "providing health care or medical treatments",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/0a4c5823-8b09-4e6b-95b4-8036ef3b9c4c": {
+    "codes": [
+      "0923"
+    ],
+    "label_en": "advocating for individual or community needs",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/0a88a13f-693a-4dde-b44c-22e6f98fabc6": {
+    "codes": [
+      "061"
+    ],
+    "label_en": "operating communications equipment",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/0b709c64-a57a-4976-86bd-34d2cf34fa4f": {
+    "codes": [
+      "022"
+    ],
+    "label_en": "apply knowledge of philosophy, ethics and religion",
+    "origin": "ai_concept_proposal",
+    "rationale": "Explicit subject area named in the capability; broad candidate, not demonstrated expertise.",
+    "scope": "individual"
+  },
+  "skill/0b8d15c9-7b4f-4163-b863-fe5b756d3e7f": {
+    "codes": [
+      "0715"
+    ],
+    "label_en": "repairing and installing mechanical equipment",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/0b9968af-72de-470a-98e1-2d19577443fb": {
+    "codes": [
+      "061"
+    ],
+    "label_en": "resolving computer problems",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/0bc21589-686b-4d3e-a632-e6451a73afeb": {
+    "codes": [
+      "0722"
+    ],
+    "label_en": "attach protective attachments to timber piles",
+    "matched_subject_terms": {
+      "0722": [
+        "timber"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0711",
+      "0715",
+      "0722",
+      "0723",
+      "0732"
+    ]
+  },
+  "skill/0c577318-e850-4b3b-aa7c-c196abe4cba6": {
+    "codes": [
+      "0724"
+    ],
+    "label_en": "liaise with specialist contractors for well operations",
+    "matched_subject_terms": {
+      "0724": [
+        "well operations"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0711",
+      "0715"
+    ]
+  },
+  "skill/0c671e20-7a3b-442a-977a-3a085baaf338": {
+    "codes": [
+      "092"
+    ],
+    "label_en": "identify emerging issues in humanitarian area",
+    "matched_subject_terms": {
+      "092": [
+        "humanitarian"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0913"
+    ]
+  },
+  "skill/0c92c33c-2859-4705-87ae-4fdd71d0f8f6": {
+    "codes": [
+      "0231"
+    ],
+    "label_en": "using more than one language",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/0c97c78e-53bb-4d4f-9aaa-2c64507e13ca": {
+    "codes": [
+      "0322"
+    ],
+    "label_en": "compile library lists",
+    "matched_subject_terms": {
+      "0322": [
+        "library lists"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "03",
+      "0322"
+    ]
+  },
+  "skill/0c9da986-721e-4f75-b566-0c6c212a8f60": {
+    "codes": [
+      "0412"
+    ],
+    "label_en": "make investment decisions",
+    "matched_subject_terms": {
+      "0412": [
+        "investment decisions"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "04",
+      "0412"
+    ]
+  },
+  "skill/0c9fdeaa-7b3a-480b-b6cc-757f1dfb5f0f": {
+    "codes": [
+      "0322"
+    ],
+    "label_en": "assist students with library operations",
+    "matched_subject_terms": {
+      "0322": [
+        "library operations"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "03",
+      "0321",
+      "0322"
+    ]
+  },
+  "skill/0d80a782-99ff-4f49-abbe-c72524c6f390": {
+    "codes": [
+      "041"
+    ],
+    "label_en": "negotiating and managing contracts and agreements",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/0dd7a0f5-ec2e-47a8-9fa2-d9705f589d14": {
+    "codes": [
+      "0721"
+    ],
+    "label_en": "clean beer pipes",
+    "matched_subject_terms": {
+      "0721": [
+        "beer pipes"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0721",
+      "0722"
+    ]
+  },
+  "skill/0ecf2d93-39a1-4b3d-8ebe-36ea879c7cd7": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "examine samples in dermatology",
+    "matched_subject_terms": {
+      "091": [
+        "dermatology"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "09"
+    ]
+  },
+  "skill/0edd863d-b02d-4714-a1a2-835d6dd23c55": {
+    "codes": [
+      "0732"
+    ],
+    "label_en": "installing insulation materials",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/0efd5409-0b0a-4dea-8d62-6bb960f61cdd": {
+    "codes": [
+      "0421"
+    ],
+    "label_en": "make legal decisions",
+    "matched_subject_terms": {
+      "0421": [
+        "legal decisions"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0421"
+    ]
+  },
+  "skill/0f7b4bf5-8d37-4205-bd61-fe0878e9d9e2": {
+    "codes": [
+      "0413"
+    ],
+    "label_en": "adjust production schedule",
+    "matched_subject_terms": {
+      "0413": [
+        "production schedule"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "04"
+    ]
+  },
+  "skill/1072f444-8a7d-41c1-aa6f-d536f20d94bf": {
+    "codes": [
+      "0232"
+    ],
+    "label_en": "artistic and creative writing",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/10dd298f-3fb7-4306-9ecc-45905877ab61": {
+    "codes": [
+      "1013"
+    ],
+    "label_en": "produce content for tourism brochures",
+    "matched_subject_terms": {
+      "1013": [
+        "tourism"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "1015",
+      "1021",
+      "1022"
+    ]
+  },
+  "skill/10f64f45-ab79-4fdb-aef7-3c47fe8ffabc": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "monitor aviation growth trends",
+    "matched_subject_terms": {
+      "1041": [
+        "aviation growth"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "1041"
+    ]
+  },
+  "skill/11922b18-8245-41b3-bee6-6850380276f1": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "instruct on technical shore-based operations",
+    "matched_subject_terms": {
+      "1041": [
+        "shore-based operations"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "1022",
+      "1032",
+      "1041"
+    ]
+  },
+  "skill/123b9ac9-1f11-49bb-b4a5-74677e2eb86b": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "non vessel operating common carrier regulations",
+    "matched_subject_terms": {
+      "1041": [
+        "vessel operating",
+        "carrier regulations"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "1015",
+      "1041"
+    ]
+  },
+  "skill/1336899e-859e-4cd2-8aaf-21d2c4e6989e": {
+    "codes": [
+      "0416"
+    ],
+    "label_en": "monitor cashiers",
+    "matched_subject_terms": {
+      "0416": [
+        "cashiers"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0416",
+      "0421"
+    ]
+  },
+  "skill/13d301d0-98cb-414f-a8f9-a3f059228133": {
+    "codes": [
+      "0031"
+    ],
+    "label_en": "dealing with problems",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/146a1971-1ff0-4ed6-99f3-d6d0dbcc4c95": {
+    "codes": [
+      "0831"
+    ],
+    "label_en": "work in a fishery team",
+    "matched_subject_terms": {
+      "0831": [
+        "fishery"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "08",
+      "0831"
+    ]
+  },
+  "skill/14c41899-0224-4cbc-bd8c-e946ada2da87": {
+    "codes": [
+      "0031"
+    ],
+    "label_en": "working efficiently",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/14ca2dfa-267b-40f9-94c0-2fb88b836bed": {
+    "codes": [
+      "0722"
+    ],
+    "label_en": "tend kiln for glass painting",
+    "matched_subject_terms": {
+      "0722": [
+        "glass painting"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0722"
+    ]
+  },
+  "skill/14eac141-025b-43dd-a7cf-398040e56ab2": {
+    "codes": [
+      "1021"
+    ],
+    "label_en": "communicate with waste collectors",
+    "matched_subject_terms": {
+      "1021": [
+        "waste collectors"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "10",
+      "1021"
+    ]
+  },
+  "skill/151bd6ca-74be-47bb-9dab-9c7387114006": {
+    "codes": [
+      "0715"
+    ],
+    "label_en": "operating metal processing and finishing machinery",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/153517bb-84ef-45f1-a185-1d427792026d": {
+    "codes": [
+      "0413"
+    ],
+    "label_en": "check the production schedule",
+    "matched_subject_terms": {
+      "0413": [
+        "production schedule"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "04",
+      "0413"
+    ]
+  },
+  "skill/15e2a323-7cfd-4a40-ba44-a693b70f7d02": {
+    "codes": [
+      "0841"
+    ],
+    "label_en": "certify the performance of veterinary procedures",
+    "matched_subject_terms": {
+      "0841": [
+        "veterinary"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "08",
+      "0811",
+      "0831",
+      "0841"
+    ]
+  },
+  "skill/15e6992d-0b78-4693-a0d0-87d7f30b5fd7": {
+    "codes": [
+      "0731"
+    ],
+    "label_en": "manage cadastre",
+    "matched_subject_terms": {
+      "0731": [
+        "cadastre"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0731"
+    ]
+  },
+  "skill/16010de9-b33f-4766-93d3-8ea0c6458a68": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "follow ethical code of conduct in transport services",
+    "matched_subject_terms": {
+      "1041": [
+        "transport services"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "10",
+      "1041"
+    ]
+  },
+  "skill/16236090-1409-415a-a51e-d3b6767bf9d1": {
+    "codes": [
+      "0724"
+    ],
+    "label_en": "delineate mine area",
+    "matched_subject_terms": {
+      "0724": [
+        "mine area"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0731"
+    ]
+  },
+  "skill/16c2b3fb-3a41-4b0e-bb35-06e659917b02": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "conduct contact tracing interviews",
+    "matched_subject_terms": {
+      "091": [
+        "contact tracing"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "09",
+      "0912"
+    ]
+  },
+  "skill/171bfbed-3e72-4d27-b37e-4b4024221085": {
+    "codes": [
+      "092"
+    ],
+    "label_en": "provide youth information counselling",
+    "matched_subject_terms": {
+      "092": [
+        "youth information"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0913"
+    ]
+  },
+  "skill/171eee55-19b9-46d6-aded-33193ba8ccf1": {
+    "codes": [
+      "0416"
+    ],
+    "label_en": "study sales levels of products",
+    "matched_subject_terms": {
+      "0416": [
+        "sales levels"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "04",
+      "0413"
+    ]
+  },
+  "skill/1854ad4a-9789-4596-9a9e-fed7b8a29c50": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "interact with healthcare suppliers",
+    "matched_subject_terms": {
+      "091": [
+        "healthcare suppliers"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "09",
+      "0912",
+      "0913",
+      "0914",
+      "0916"
+    ]
+  },
+  "skill/185c56ee-098f-46a1-af87-56337085da6f": {
+    "codes": [
+      "061"
+    ],
+    "label_en": "protecting ict devices",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/1874fc9d-9f87-44f4-8509-4539c36d5dd7": {
+    "codes": [
+      "0722"
+    ],
+    "label_en": "adjust the rubber machines",
+    "matched_subject_terms": {
+      "0722": [
+        "rubber machines"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0711",
+      "079"
+    ]
+  },
+  "skill/1893b4bc-0eb2-41de-96e3-9c8f1f1eac41": {
+    "codes": [
+      "0721"
+    ],
+    "label_en": "inspecting food safety and quality",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/18bf658e-ff9b-4151-adea-c03f06538a4d": {
+    "codes": [
+      "061"
+    ],
+    "label_en": "handle warranty for digital equipment",
+    "matched_subject_terms": {
+      "061": [
+        "digital equipment"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0611"
+    ]
+  },
+  "skill/18f2a44e-28ef-4ae3-8ea2-347e33bd9a4b": {
+    "codes": [
+      "072"
+    ],
+    "label_en": "operating machinery for the manufacture of products",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/18f36e41-209a-4691-8381-e830eddbaae1": {
+    "codes": [
+      "053"
+    ],
+    "label_en": "organize chemical reagents",
+    "matched_subject_terms": {
+      "053": [
+        "chemical reagents"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "05",
+      "0531"
+    ]
+  },
+  "skill/190f64e1-b7b6-4c53-b20b-80f9215ef6ca": {
+    "codes": [
+      "0413"
+    ],
+    "label_en": "directing, supervising and coordinating projects",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/193af349-b20e-4277-94bf-b184e92b8d6a": {
+    "codes": [
+      "0411",
+      "0412"
+    ],
+    "label_en": "managing budgets or finances",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/1979dafb-85ce-45da-acfe-d55353930755": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "implement policy in healthcare practices",
+    "matched_subject_terms": {
+      "091": [
+        "healthcare practices"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "09"
+    ]
+  },
+  "skill/198f62a5-dadb-4653-80fe-0108e8af7cd3": {
+    "codes": [
+      "0722"
+    ],
+    "label_en": "mark lumber",
+    "matched_subject_terms": {
+      "0722": [
+        "lumber"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0713",
+      "0714",
+      "0719",
+      "0722",
+      "0723",
+      "0731",
+      "0732"
+    ]
+  },
+  "skill/19990cb0-e9d5-41c7-9638-88700b47271e": {
+    "codes": [
+      "0732"
+    ],
+    "label_en": "operating earthmoving equipment",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/19bf4dd0-db65-4484-aa9d-0dcbc2e5dd13": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "work in multidisciplinary teams related to emergency care",
+    "matched_subject_terms": {
+      "091": [
+        "emergency care"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "09",
+      "0913",
+      "0914"
+    ]
+  },
+  "skill/1b45b91c-0949-45cf-a6d8-040a62423060": {
+    "codes": [
+      "1013"
+    ],
+    "label_en": "monitor guest access",
+    "matched_subject_terms": {
+      "1013": [
+        "guest access"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "10",
+      "1032"
+    ]
+  },
+  "skill/1b6a5461-942e-43a0-a521-c6ef1e3ef66d": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "evaluate practice in psychotherapy",
+    "matched_subject_terms": {
+      "091": [
+        "psychotherapy"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0912",
+      "0913",
+      "0914",
+      "0915",
+      "0916",
+      "0923"
+    ]
+  },
+  "skill/1b7d5366-516a-4e3a-8ff0-e3f7973c00a7": {
+    "codes": [
+      "092"
+    ],
+    "label_en": "monitor regulations in social services",
+    "matched_subject_terms": {
+      "092": [
+        "social services"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "09"
+    ]
+  },
+  "skill/1bb32451-7ca4-4fa2-a2c0-2083c426d76c": {
+    "codes": [
+      "1013"
+    ],
+    "label_en": "serving food and drinks",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/1bc1cf2a-a7f6-4769-a13b-cc26a2214498": {
+    "codes": [
+      "0415"
+    ],
+    "label_en": "preparing documentation for contracts, applications, or permits",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/1cc990a6-3b53-4a7c-a645-64b8fdda1aa3": {
+    "codes": [
+      "0215"
+    ],
+    "label_en": "help set rehearsal schedule",
+    "matched_subject_terms": {
+      "0215": [
+        "rehearsal"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "02",
+      "0211",
+      "0215"
+    ]
+  },
+  "skill/1ccb6921-3599-4d58-86ee-b659b5fa1c2a": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "discuss dental treatment options with patient",
+    "matched_subject_terms": {
+      "091": [
+        "patient",
+        "dental treatment"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "09",
+      "0911",
+      "0912"
+    ]
+  },
+  "skill/1d2c317c-9921-4df1-85be-1eed1189d85e": {
+    "codes": [
+      "0723"
+    ],
+    "label_en": "advise customers on clothing accessories",
+    "matched_subject_terms": {
+      "0723": [
+        "clothing accessories"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0723"
+    ]
+  },
+  "skill/1d4be2e3-ac64-426f-838d-1e7cb8600927": {
+    "codes": [
+      "0413"
+    ],
+    "label_en": "management skills",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/1d6640ab-97b2-4c89-974b-9363252c1b0a": {
+    "codes": [
+      "0721"
+    ],
+    "label_en": "assist bottling",
+    "matched_subject_terms": {
+      "0721": [
+        "bottling"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0711",
+      "0721"
+    ]
+  },
+  "skill/1d7fd6c8-10e3-43cc-b0af-6172eaedf087": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "make clinical decisions",
+    "matched_subject_terms": {
+      "091": [
+        "clinical decisions"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "09",
+      "0912",
+      "0913",
+      "0914"
+    ]
+  },
+  "skill/1f0fbd17-56b7-45cd-b841-e7d9e2a5a14e": {
+    "codes": [
+      "061"
+    ],
+    "label_en": "identify blockchain innovation opportunities",
+    "matched_subject_terms": {
+      "061": [
+        "blockchain"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "06",
+      "0611",
+      "0612",
+      "0613",
+      "0619",
+      "068"
+    ]
+  },
+  "skill/20c920d4-7ff7-4676-ba61-3f04490d9416": {
+    "codes": [
+      "061"
+    ],
+    "label_en": "keep up with the latest information systems solutions",
+    "matched_subject_terms": {
+      "061": [
+        "information systems"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "06",
+      "0611",
+      "0612",
+      "0613"
+    ]
+  },
+  "skill/213e0179-ff3c-4d91-a2f6-ce98025c98c0": {
+    "codes": [
+      "0732"
+    ],
+    "label_en": "lay terrazzo divider strips",
+    "matched_subject_terms": {
+      "0732": [
+        "terrazzo"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0714",
+      "0719",
+      "0732"
+    ]
+  },
+  "skill/21c35dda-555a-4db7-8984-c01dcd8ad865": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "adapt to emergency care environment",
+    "matched_subject_terms": {
+      "091": [
+        "emergency care"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "09",
+      "0912",
+      "0913",
+      "0914"
+    ]
+  },
+  "skill/2258cde2-a95b-4b2c-b105-59e84b0a364b": {
+    "codes": [
+      "0413"
+    ],
+    "label_en": "managing and administering human resources",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/22d15a65-7262-4a6d-b981-53671b95ad29": {
+    "codes": [
+      "0723"
+    ],
+    "label_en": "washing and maintaining textiles and clothing",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/244695ff-d939-4972-a695-d404782e8de1": {
+    "codes": [
+      "0715"
+    ],
+    "label_en": "mark designs on metal pieces",
+    "matched_subject_terms": {
+      "0715": [
+        "metal pieces"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0715"
+    ]
+  },
+  "skill/246500df-dab3-43b5-bb92-31a0c89ba8e8": {
+    "codes": [
+      "0721"
+    ],
+    "label_en": "use filters to dewater starch",
+    "matched_subject_terms": {
+      "0721": [
+        "starch"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0721",
+      "0729"
+    ]
+  },
+  "skill/246c0425-b9f8-44db-b989-4f4385732413": {
+    "codes": [
+      "0841"
+    ],
+    "label_en": "communicate specialised veterinary information",
+    "matched_subject_terms": {
+      "0841": [
+        "veterinary"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "08"
+    ]
+  },
+  "skill/24a39c1b-b8cc-4210-8b74-b388a90e8f59": {
+    "codes": [
+      "0715"
+    ],
+    "label_en": "joining parts using soldering, welding or brazing techniques",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/258fea29-09db-4918-8235-0d7d529cd31c": {
+    "codes": [
+      "0611"
+    ],
+    "label_en": "browsing, searching and filtering digital data",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/265aa269-75c4-445d-aad2-a0f92c1282d3": {
+    "codes": [
+      "0211"
+    ],
+    "label_en": "direct photographic workers",
+    "matched_subject_terms": {
+      "0211": [
+        "photographic"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0211",
+      "0223",
+      "0232"
+    ]
+  },
+  "skill/26818ab1-0ee9-4f70-9a81-396682952aad": {
+    "codes": [
+      "0722"
+    ],
+    "label_en": "process latex mixtures",
+    "matched_subject_terms": {
+      "0722": [
+        "latex mixtures"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0722",
+      "079"
+    ]
+  },
+  "skill/275db6dd-7606-4dce-b8dc-644b2a50e578": {
+    "codes": [
+      "0724"
+    ],
+    "label_en": "interface with anti-mining lobbyists",
+    "matched_subject_terms": {
+      "0724": [
+        "mining"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0724"
+    ]
+  },
+  "skill/28c3c8d2-09ab-4a68-98db-883b16a966ec": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "compile airport certification manuals",
+    "matched_subject_terms": {
+      "1041": [
+        "airport"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "1041"
+    ]
+  },
+  "skill/28cb374e-6261-4133-8371-f9a5470145da": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "operate forklift",
+    "matched_subject_terms": {
+      "1041": [
+        "forklift"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "10",
+      "1022"
+    ]
+  },
+  "skill/2abea522-a74c-41b5-ab06-2a6e73665782": {
+    "codes": [
+      "0211"
+    ],
+    "label_en": "check film reels",
+    "matched_subject_terms": {
+      "0211": [
+        "film reels"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0211"
+    ]
+  },
+  "skill/2adc2a4a-bb29-4a7f-aab7-d1a21bf08b9e": {
+    "codes": [
+      "1032"
+    ],
+    "label_en": "assist emergency services",
+    "matched_subject_terms": {
+      "1032": [
+        "emergency services"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "10",
+      "1032"
+    ]
+  },
+  "skill/2b2c3254-7f6c-47e2-84f1-aece946fbfae": {
+    "codes": [
+      "0031"
+    ],
+    "label_en": "maintaining a positive attitude",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/2b8386c1-eed6-42ff-bd99-349eca9ea46e": {
+    "codes": [
+      "092"
+    ],
+    "label_en": "meet standards of practice in social services",
+    "matched_subject_terms": {
+      "092": [
+        "social services"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0913",
+      "0923"
+    ]
+  },
+  "skill/2ba2e69d-ae04-40b6-bb95-adbc5edd6e80": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "differentiate between airfield lighting",
+    "matched_subject_terms": {
+      "1041": [
+        "airfield"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "1041"
+    ]
+  },
+  "skill/2bc4d0cc-5f2b-41cf-954c-a8d3d5783396": {
+    "codes": [
+      "0731"
+    ],
+    "label_en": "check architectural drawings on site",
+    "matched_subject_terms": {
+      "0731": [
+        "architectural drawings"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0731",
+      "0732"
+    ]
+  },
+  "skill/2be2d20e-1191-4f85-8f8c-d49a60ca428a": {
+    "codes": [
+      "1021"
+    ],
+    "label_en": "educate on recycling regulations",
+    "matched_subject_terms": {
+      "1021": [
+        "recycling regulations"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "1021"
+    ]
+  },
+  "skill/2c7252b7-59b8-40eb-ac7c-17f78a94f7e7": {
+    "codes": [
+      "0732"
+    ],
+    "label_en": "installing interior or exterior infrastructure",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/2d99bd30-dd09-4f34-9029-d92808e1cd34": {
+    "codes": [
+      "053"
+    ],
+    "label_en": "test alkalinity",
+    "matched_subject_terms": {
+      "053": [
+        "alkalinity"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0531"
+    ]
+  },
+  "skill/2e69f3a4-e0be-4990-aff7-facc1b6c6860": {
+    "codes": [
+      "1032"
+    ],
+    "label_en": "match goods with appropriate packaging according to security procedures",
+    "matched_subject_terms": {
+      "1032": [
+        "security procedures"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "1041"
+    ]
+  },
+  "skill/2e69fb1e-aad9-4776-8054-ed4e548d086e": {
+    "codes": [
+      "092"
+    ],
+    "label_en": "manage youth information services",
+    "matched_subject_terms": {
+      "092": [
+        "youth information"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0913"
+    ]
+  },
+  "skill/2ee3dfd7-fd74-42e8-b32d-5b727e6e929d": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "sterilise medical equipment",
+    "matched_subject_terms": {
+      "091": [
+        "medical equipment"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "09"
+    ]
+  },
+  "skill/2f4e1ff6-1191-4fd8-b1bf-043af19cec65": {
+    "codes": [
+      "0721"
+    ],
+    "label_en": "perform sensory evaluation of food products",
+    "matched_subject_terms": {
+      "0721": [
+        "food products"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0721"
+    ]
+  },
+  "skill/30a4d870-d6fc-4b78-80d5-5741322cc44d": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "perform patient activity analyses",
+    "matched_subject_terms": {
+      "091": [
+        "patient"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "09",
+      "0915",
+      "0923"
+    ]
+  },
+  "skill/32c854c1-6f1f-4f1c-8e4c-368a68a10db3": {
+    "codes": [
+      "1013"
+    ],
+    "label_en": "developing recipes or menus",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/32e07436-d3c1-4f0e-aa91-cf987e260a39": {
+    "codes": [
+      "0416"
+    ],
+    "label_en": "communicate on merchandise visual display",
+    "matched_subject_terms": {
+      "0416": [
+        "merchandise"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0413",
+      "0414"
+    ]
+  },
+  "skill/32fff719-0b03-4370-a0f4-25abbce2f221": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "analyse processes influencing health care delivery",
+    "matched_subject_terms": {
+      "091": [
+        "health care"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0912",
+      "0913",
+      "0914",
+      "0915",
+      "0923"
+    ]
+  },
+  "skill/335be43a-3267-400e-b5cb-c9e234dc7544": {
+    "codes": [
+      "011"
+    ],
+    "label_en": "teaching academic or vocational subjects",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/3374fb57-056f-49e0-9fc5-000465e13794": {
+    "codes": [
+      "1022"
+    ],
+    "label_en": "teaching safety procedures",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/3399045f-8078-4066-8b46-475b49b260ab": {
+    "codes": [
+      "0611"
+    ],
+    "label_en": "working with digital devices and applications",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/34691a8a-ec8e-4eaa-b6e7-f4dbf144c644": {
+    "codes": [
+      "0412"
+    ],
+    "label_en": "providing financial advice",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/34dde545-1f08-4522-9a17-52e5f8da4594": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "prepare notices to airmen for airport terminal services",
+    "matched_subject_terms": {
+      "1041": [
+        "airport",
+        "airmen"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "1022",
+      "1041"
+    ]
+  },
+  "skill/34ff4148-8d8a-4186-94ff-c67524c16c0c": {
+    "codes": [
+      "0831"
+    ],
+    "label_en": "respond to changing situations in fishery",
+    "matched_subject_terms": {
+      "0831": [
+        "fishery"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "08",
+      "0831"
+    ]
+  },
+  "skill/352e1524-c6e0-4a05-81ed-c74ccb71574c": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "design musical events involving patients",
+    "matched_subject_terms": {
+      "091": [
+        "patients"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "09",
+      "0912",
+      "0913",
+      "0914",
+      "0915",
+      "0917",
+      "0921",
+      "0923"
+    ]
+  },
+  "skill/35dc2a23-cdc3-4291-930f-927ba2911949": {
+    "codes": [
+      "0421"
+    ],
+    "label_en": "ensuring compliance with legislation",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/35e965e9-4d01-40eb-a6a5-94fa9eb15b15": {
+    "codes": [
+      "0722"
+    ],
+    "label_en": "fill nail holes in wood planks",
+    "matched_subject_terms": {
+      "0722": [
+        "wood planks"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0714",
+      "0719",
+      "0722",
+      "0724"
+    ]
+  },
+  "skill/36c9717b-e53a-4d16-b7df-b6555eff43f8": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "operating watercraft",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/37272760-957a-4c34-b4f3-780ee285334d": {
+    "codes": [
+      "041"
+    ],
+    "label_en": "developing financial, business or marketing plans",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/378969fd-c740-4f96-9648-481a0590900e": {
+    "codes": [
+      "1032"
+    ],
+    "label_en": "support distressed emergency callers",
+    "matched_subject_terms": {
+      "1032": [
+        "emergency callers"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "1022"
+    ]
+  },
+  "skill/37f2f637-1f54-4ea1-b677-5ca6cac24993": {
+    "codes": [
+      "0914"
+    ],
+    "label_en": "fabricating medical and prosthetic devices",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/3926ec7d-64cd-4410-8283-493a1afdd57b": {
+    "codes": [
+      "0915"
+    ],
+    "label_en": "providing physical therapies",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/39499028-35bf-4d69-9275-fb98902ed88b": {
+    "codes": [
+      "0611"
+    ],
+    "label_en": "working with computers",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/395e42b8-f637-4e7e-96d8-9c1976c05d92": {
+    "codes": [
+      "0215"
+    ],
+    "label_en": "performing artistic or cultural activities",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/3984527c-3a61-460f-8089-a8473b92b515": {
+    "codes": [
+      "0841"
+    ],
+    "label_en": "evaluate information in the field of veterinary nursing",
+    "matched_subject_terms": {
+      "0841": [
+        "veterinary"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "08",
+      "0831",
+      "0841"
+    ]
+  },
+  "skill/39aa5571-45ce-4ba3-a280-f6870ef0075f": {
+    "codes": [
+      "053"
+    ],
+    "label_en": "analyse chemical substances",
+    "matched_subject_terms": {
+      "053": [
+        "chemical substances"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "05",
+      "0511",
+      "0531"
+    ]
+  },
+  "skill/39fa260c-4f85-48e3-83ce-e292e696c233": {
+    "codes": [
+      "0713",
+      "0714"
+    ],
+    "label_en": "designing electrical or electronic systems or equipment",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/3a09d732-08b9-4c90-8fd3-34e2d69ce084": {
+    "codes": [
+      "061"
+    ],
+    "label_en": "explain blockchain implications",
+    "matched_subject_terms": {
+      "061": [
+        "blockchain"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "06",
+      "0611",
+      "0612",
+      "0613",
+      "0619",
+      "068"
+    ]
+  },
+  "skill/3aa7e88e-bebd-48b1-94ba-6efddeecf08f": {
+    "codes": [
+      "092"
+    ],
+    "label_en": "protect vulnerable social service users",
+    "matched_subject_terms": {
+      "092": [
+        "social service users"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0923"
+    ]
+  },
+  "skill/3b5d16de-6894-4712-aa52-86f1e2c48f0d": {
+    "codes": [
+      "0722"
+    ],
+    "label_en": "advise customers on wood products",
+    "matched_subject_terms": {
+      "0722": [
+        "wood products"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0722"
+    ]
+  },
+  "skill/3b86c15f-3f66-4e50-abf5-544f2a942a0b": {
+    "codes": [
+      "1011",
+      "1021"
+    ],
+    "label_en": "cleaning outdoor spaces",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/3b927416-da82-43ff-9e27-8233e467edb6": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "teach train driving principles",
+    "matched_subject_terms": {
+      "1041": [
+        "train driving"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "10",
+      "1041"
+    ]
+  },
+  "skill/3bf93195-5239-4f73-94a6-349be598d462": {
+    "codes": [
+      "0215"
+    ],
+    "label_en": "performing and entertaining",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/3cad3a73-8a5d-49f8-8151-f3260a10f479": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "monitor the validity of ship certificates",
+    "matched_subject_terms": {
+      "1041": [
+        "ship certificates"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "10",
+      "1041"
+    ]
+  },
+  "skill/3d54fec5-d9cb-45a0-bf8d-ffaf3790a5bb": {
+    "codes": [
+      "09"
+    ],
+    "label_en": "applying health-related skills and competences",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/3d826f35-e7be-40d3-9d51-23485b0127b2": {
+    "codes": [
+      "0721"
+    ],
+    "label_en": "position tobacco products in machines",
+    "matched_subject_terms": {
+      "0721": [
+        "tobacco products"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0711",
+      "0721",
+      "0729"
+    ]
+  },
+  "skill/3db5a44b-fa43-4479-939d-01a165047504": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "assist psychologist",
+    "matched_subject_terms": {
+      "091": [
+        "psychologist"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "09",
+      "0912",
+      "0915",
+      "0916"
+    ]
+  },
+  "skill/3eacdaa9-fe4a-49ba-a085-c798097cf8d4": {
+    "codes": [
+      "0721"
+    ],
+    "label_en": "fabricating tobacco products",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/3f1f77a5-9c2d-4b71-afb3-0328d8cbb05e": {
+    "codes": [
+      "0724"
+    ],
+    "label_en": "operating machinery for the extraction and processing of raw materials",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/407b1474-7cfb-4538-823b-7667604f0267": {
+    "codes": [
+      "052",
+      "0724"
+    ],
+    "label_en": "restore natural environment after drilling proofs",
+    "matched_subject_terms": {
+      "052": [
+        "natural environment"
+      ],
+      "0724": [
+        "drilling proofs"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0521",
+      "0532",
+      "07",
+      "0711",
+      "0715"
+    ]
+  },
+  "skill/424cce4d-71c9-47d9-93d6-4068403139f0": {
+    "codes": [
+      "072"
+    ],
+    "label_en": "shaping materials to create products",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/426ceaba-6867-481c-bb6b-aee3933da7d2": {
+    "codes": [
+      "061"
+    ],
+    "label_en": "ICT safety",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/42f18b92-1c20-46ed-bde0-9bc64ff1e475": {
+    "codes": [
+      "081",
+      "0841"
+    ],
+    "label_en": "feeding and grooming animals",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/43f425aa-f45d-4bb4-a200-6f82fa211b66": {
+    "codes": [
+      "0231"
+    ],
+    "label_en": "languages",
+    "language_descendants": true,
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/446a36a5-2376-439f-b46b-4a214ba0acdf": {
+    "codes": [
+      "0611"
+    ],
+    "label_en": "using word processing, publishing and presentation software",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/44c81158-f789-41ad-a988-e8af0884a443": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "operating aircraft",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/45ce91d6-574f-445e-a3d5-741f89bddb56": {
+    "codes": [
+      "0715"
+    ],
+    "label_en": "maintaining mechanical equipment and tools",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/47aa582a-3edb-45b5-9ef4-e87813ea327c": {
+    "codes": [
+      "0716"
+    ],
+    "label_en": "testing vehicles",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/47b0d855-ea3c-45e9-8dcf-0e12e62261c4": {
+    "codes": [
+      "0541"
+    ],
+    "label_en": "calculating and estimating",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/480a0b1b-aae9-4b39-9a4f-1c2b8ddcbc46": {
+    "codes": [
+      "072"
+    ],
+    "label_en": "making production moulds and casts",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/486df8bc-3498-43ad-83b6-dc8a4a3b16c6": {
+    "codes": [
+      "092"
+    ],
+    "label_en": "provide support to social services users",
+    "matched_subject_terms": {
+      "092": [
+        "social services"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0913",
+      "0923"
+    ]
+  },
+  "skill/490b7aaf-f44d-4ea2-a2cb-d3e2c2f1938d": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "take samples during autopsy",
+    "matched_subject_terms": {
+      "091": [
+        "autopsy"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "09",
+      "0912",
+      "0913",
+      "0914"
+    ]
+  },
+  "skill/494b8057-daf5-46a0-b33b-416e0115c30a": {
+    "codes": [
+      "0714"
+    ],
+    "label_en": "using digital tools to control machinery",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/497705d7-7a03-4a68-99f3-69d2de9366f4": {
+    "codes": [
+      "092"
+    ],
+    "label_en": "undertake risk assessment of social service users",
+    "matched_subject_terms": {
+      "092": [
+        "social service users"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0913",
+      "0921",
+      "0923"
+    ]
+  },
+  "skill/4bbdc5eb-b710-4b76-816d-04926f7ac4a1": {
+    "codes": [
+      "0915"
+    ],
+    "label_en": "providing psychological and occupational therapies",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/4bc32339-2e0c-43bb-b6f1-9cd7c250ddc6": {
+    "codes": [
+      "0413"
+    ],
+    "label_en": "personnel planning in emergency response",
+    "matched_subject_terms": {
+      "0413": [
+        "personnel planning"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "04",
+      "0416",
+      "0421"
+    ]
+  },
+  "skill/4d6a48ae-352e-4823-bc3a-3f3e9e2cae86": {
+    "codes": [
+      "0611"
+    ],
+    "label_en": "accessing and analysing digital data",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/4d8c02e6-f8d0-4538-84e1-f06abee8267b": {
+    "codes": [
+      "0841"
+    ],
+    "label_en": "provide support to veterinary clients",
+    "matched_subject_terms": {
+      "0841": [
+        "veterinary"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "08",
+      "0831",
+      "0841"
+    ]
+  },
+  "skill/4feed491-dc09-4218-814a-0146e13ef4fe": {
+    "codes": [
+      "0031"
+    ],
+    "label_en": "solving problems",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/50e42de7-4a5c-4f94-b160-765f547d840c": {
+    "codes": [
+      "0914"
+    ],
+    "label_en": "fitting assistive devices",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/528c2f16-139f-4a5b-8880-a6f02ed33f2a": {
+    "codes": [
+      "0723"
+    ],
+    "label_en": "fabricating garments and textile products",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/54c8619a-3ae2-4e3c-8c05-a8f4586aa557": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "assist physiotherapists",
+    "matched_subject_terms": {
+      "091": [
+        "physiotherapists"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "09",
+      "0912",
+      "0913",
+      "0914",
+      "0915"
+    ]
+  },
+  "skill/54d774a3-de3b-4425-b0d7-c03bc99a0937": {
+    "codes": [
+      "061"
+    ],
+    "label_en": "set up cybersecurity training programmes",
+    "matched_subject_terms": {
+      "061": [
+        "cybersecurity"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "06",
+      "0612",
+      "0613"
+    ]
+  },
+  "skill/568d15cc-01da-4a18-b6fe-9fa30dae4cdd": {
+    "codes": [
+      "0732"
+    ],
+    "label_en": "inspect supplied concrete",
+    "matched_subject_terms": {
+      "0732": [
+        "concrete"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0732"
+    ]
+  },
+  "skill/574257ea-7b64-4100-b7b6-e27c233fe143": {
+    "codes": [
+      "0611"
+    ],
+    "label_en": "digital communication and collaboration",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/5800167a-677a-4311-b2ad-66d4773961c6": {
+    "codes": [
+      "0724"
+    ],
+    "label_en": "operate mining tools",
+    "matched_subject_terms": {
+      "0724": [
+        "mining"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0715",
+      "0724"
+    ]
+  },
+  "skill/58240e34-7364-4078-a530-7a4f51649731": {
+    "codes": [
+      "1022"
+    ],
+    "label_en": "identify preventive actions",
+    "matched_subject_terms": {
+      "1022": [
+        "preventive actions"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "10",
+      "1022"
+    ]
+  },
+  "skill/583b1fb5-be8d-41f0-aa81-0b6bef4793c2": {
+    "codes": [
+      "0732"
+    ],
+    "label_en": "installing plumbing or piping equipment or systems",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/58beed15-8cf0-4bea-a24a-ad595768bba6": {
+    "codes": [
+      "0732"
+    ],
+    "label_en": "building and repairing structures",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/58edb789-d085-4e7d-8b6e-b70913bebfca": {
+    "codes": [
+      "0732"
+    ],
+    "label_en": "installing and assembling building fixtures",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/592525ab-b517-4c55-8c65-17e0f5d99205": {
+    "codes": [
+      "0713",
+      "0714"
+    ],
+    "label_en": "assembling electrical and electronic products",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/59c46f34-bffd-4859-adf4-3839c2a73821": {
+    "codes": [
+      "073"
+    ],
+    "label_en": "constructing",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/5a7174ed-57a4-4245-9de2-d5620f411a30": {
+    "codes": [
+      "092"
+    ],
+    "label_en": "evaluate prospective foster parents",
+    "matched_subject_terms": {
+      "092": [
+        "foster parents"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0913",
+      "0921",
+      "0923"
+    ]
+  },
+  "skill/5ae495c8-14a0-4854-90bb-d81476a614c5": {
+    "codes": [
+      "081"
+    ],
+    "label_en": "carry out forestry related measurements",
+    "matched_subject_terms": {
+      "081": [
+        "forestry related measurements",
+        "forestry"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0821"
+    ]
+  },
+  "skill/5aec5b83-df71-483e-90b9-21e56a0a3cb2": {
+    "codes": [
+      "052"
+    ],
+    "label_en": "measure pollution",
+    "matched_subject_terms": {
+      "052": [
+        "pollution"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "05"
+    ]
+  },
+  "skill/5bcec244-3efe-45ac-8891-0ab4a91e9c48": {
+    "codes": [
+      "1022"
+    ],
+    "label_en": "complying with health and safety procedures",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/5c2d5780-23ed-4372-bb8d-c1846ee404ae": {
+    "codes": [
+      "0412",
+      "0311"
+    ],
+    "label_en": "monitoring financial and economic resources and activity",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/5c3ab99d-a3f1-4620-9602-d12d2151a03d": {
+    "codes": [
+      "05",
+      "07"
+    ],
+    "label_en": "apply knowledge of science, technology and engineering",
+    "origin": "ai_concept_proposal",
+    "rationale": "Explicit subject area named in the capability; broad candidate, not demonstrated expertise.",
+    "scope": "individual"
+  },
+  "skill/5c82b5c6-22a6-4f5b-8ae7-3a5694fa2197": {
+    "codes": [
+      "0722"
+    ],
+    "label_en": "examine lumber",
+    "matched_subject_terms": {
+      "0722": [
+        "lumber"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0713",
+      "0714",
+      "0719",
+      "0722",
+      "0723",
+      "0731",
+      "0732"
+    ]
+  },
+  "skill/5cc37935-e6c9-4f28-b800-25e177e63e68": {
+    "codes": [
+      "0732"
+    ],
+    "label_en": "mix concrete",
+    "matched_subject_terms": {
+      "0732": [
+        "concrete"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0732"
+    ]
+  },
+  "skill/5d1d2d04-5510-4918-a437-7f57d570483a": {
+    "codes": [
+      "0732"
+    ],
+    "label_en": "installing roofing",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/5f6e56b0-7cf7-42b2-9a3f-524ba0774881": {
+    "codes": [
+      "0215"
+    ],
+    "label_en": "coordinate rehearsals",
+    "matched_subject_terms": {
+      "0215": [
+        "rehearsals"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "02"
+    ]
+  },
+  "skill/5f92ff3e-288b-44aa-864d-5ebb1adb7925": {
+    "codes": [
+      "1012"
+    ],
+    "label_en": "styling hair and providing beauty treatments",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/609b9fa9-8b30-448c-a243-8813ff4654f0": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "monitor airport service performance",
+    "matched_subject_terms": {
+      "1041": [
+        "airport"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "10",
+      "1022",
+      "1041"
+    ]
+  },
+  "skill/6115ff80-3d84-4e87-8e2b-6ede7ee004b4": {
+    "codes": [
+      "02"
+    ],
+    "label_en": "applying cultural skills and competences",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/61d1dab2-6007-4b7c-9380-cd88207fa30f": {
+    "codes": [
+      "1021"
+    ],
+    "label_en": "disposing of non-hazardous waste or debris",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/62023d5b-22ea-442e-ac46-39eb83c986fb": {
+    "codes": [
+      "0722"
+    ],
+    "label_en": "assembling furniture",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/629685b8-5f9e-4522-8cff-b3e2c4ec625a": {
+    "codes": [
+      "0611"
+    ],
+    "label_en": "digital data processing",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/64acded2-d944-4f85-a703-cfe9375f706a": {
+    "codes": [
+      "08"
+    ],
+    "label_en": "operating agricultural or forestry equipment",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/64aeee4d-3791-4448-8ed8-9b49ad04f2fb": {
+    "codes": [
+      "0232"
+    ],
+    "label_en": "translating and interpreting",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/663e753c-2fc4-4bf6-9a06-a6ab2d705238": {
+    "codes": [
+      "0416"
+    ],
+    "label_en": "purchasing goods or services",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/66654c94-4657-46f2-aecb-606fea2cb14e": {
+    "codes": [
+      "0831"
+    ],
+    "label_en": "undertake continuous professional development in fishery operations",
+    "matched_subject_terms": {
+      "0831": [
+        "fishery"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "08",
+      "0831"
+    ]
+  },
+  "skill/66fdc34c-2326-4baa-b8ff-7a1d1015fe3a": {
+    "codes": [
+      "0031"
+    ],
+    "label_en": "planning and organising",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/6765ef81-a55a-412c-a435-c4377b7b8099": {
+    "codes": [
+      "0831"
+    ],
+    "label_en": "select aquaculture equipment",
+    "matched_subject_terms": {
+      "0831": [
+        "aquaculture"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0811",
+      "0831"
+    ]
+  },
+  "skill/6828d641-3703-4379-a43b-375fe8278757": {
+    "codes": [
+      "0721"
+    ],
+    "label_en": "advice food processing professionals",
+    "matched_subject_terms": {
+      "0721": [
+        "food processing"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0721"
+    ]
+  },
+  "skill/682bb7ca-dbe9-4c33-9c7a-1ae56e28516e": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "loading and unloading goods and, materials",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/6836894b-dc14-4ed2-937b-4dd9dbf81e51": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "operate railway freight monitoring technologies",
+    "matched_subject_terms": {
+      "1041": [
+        "freight"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "10"
+    ]
+  },
+  "skill/695c3249-18e7-4435-bdb8-54a16011159d": {
+    "codes": [
+      "0421"
+    ],
+    "label_en": "develop documentation in accordance with legal requirements",
+    "matched_subject_terms": {
+      "0421": [
+        "legal requirements"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "04"
+    ]
+  },
+  "skill/6a7fc30d-af16-4cc5-a957-29d174bdb61c": {
+    "codes": [
+      "0612"
+    ],
+    "label_en": "managing, gathering and storing digital data",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/6c6957bf-cf1f-4483-9c7e-1655f251b01a": {
+    "codes": [
+      "04"
+    ],
+    "label_en": "applying entrepreneurial and financial skills and competences",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/6d044324-5f20-42a7-99de-a61bcf9a264d": {
+    "codes": [
+      "1021"
+    ],
+    "label_en": "inspect waste disposal facilities",
+    "matched_subject_terms": {
+      "1021": [
+        "waste disposal"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "1021"
+    ]
+  },
+  "skill/6d0cad66-82dd-4854-a03a-68232942c68d": {
+    "codes": [
+      "0715",
+      "0732",
+      "0722"
+    ],
+    "label_en": "installing wooden and metal components",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/6ee936b0-4e0c-4e04-97c7-1f4ee9230d67": {
+    "codes": [
+      "0413"
+    ],
+    "label_en": "developing objectives and strategies",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/6f142deb-03a9-4cd7-94ce-e0f023ae2169": {
+    "codes": [
+      "0031"
+    ],
+    "label_en": "communicating",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/707c54fb-b6b8-45a4-9abd-030a40a582c9": {
+    "codes": [
+      "0412"
+    ],
+    "label_en": "manage currency exchange risk mitigation techniques",
+    "matched_subject_terms": {
+      "0412": [
+        "currency exchange"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "04",
+      "0412",
+      "0413"
+    ]
+  },
+  "skill/7194cdea-bca7-4c4a-8d49-3cb54b89d5a0": {
+    "codes": [
+      "0841"
+    ],
+    "label_en": "providing therapy or veterinary treatment for animals",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/7361c086-443c-43c2-8215-31ef8e8895e5": {
+    "codes": [
+      "0412"
+    ],
+    "label_en": "process medical insurance claims",
+    "matched_subject_terms": {
+      "0412": [
+        "insurance claims"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "04",
+      "0416"
+    ]
+  },
+  "skill/73b87890-d2ec-4842-b824-b4851ff12051": {
+    "codes": [
+      "1013"
+    ],
+    "label_en": "coordinate public-private partnerships in tourism",
+    "matched_subject_terms": {
+      "1013": [
+        "tourism"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "1015"
+    ]
+  },
+  "skill/73c19cbc-34fb-47a5-802b-8e49076cda41": {
+    "codes": [
+      "0722"
+    ],
+    "label_en": "manipulate rubber products",
+    "matched_subject_terms": {
+      "0722": [
+        "rubber products"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0715"
+    ]
+  },
+  "skill/73e602a0-f80f-4f56-8e21-3db4fd08709d": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "providing medical, dental and nursing care",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/74a5e7dd-a07c-4ad7-9fbb-23ef2ec18d3c": {
+    "codes": [
+      "0732"
+    ],
+    "label_en": "nail floor boards",
+    "matched_subject_terms": {
+      "0732": [
+        "floor boards"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0714",
+      "0719",
+      "0722",
+      "0724"
+    ]
+  },
+  "skill/758a4e08-3133-4dd5-893e-b4067a67344f": {
+    "codes": [
+      "092"
+    ],
+    "label_en": "negotiate with social service users",
+    "matched_subject_terms": {
+      "092": [
+        "social service users"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0913",
+      "0923"
+    ]
+  },
+  "skill/762f3830-baa8-4a7e-a5de-b49037d80885": {
+    "codes": [
+      "081"
+    ],
+    "label_en": "tending plants and crops",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/775be776-b6ce-4322-a96f-11b2df84ce07": {
+    "codes": [
+      "021"
+    ],
+    "label_en": "creating artistic, visual or instructive materials",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/77a2918f-5969-4545-a632-d3e6a853b2c5": {
+    "codes": [
+      "081",
+      "0841"
+    ],
+    "label_en": "training animals",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/77e41477-4ecf-425b-8163-b18a5a54e593": {
+    "codes": [
+      "0413"
+    ],
+    "label_en": "recruiting and hiring",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/77ee8fad-188f-44cf-88ba-4e495a52d604": {
+    "codes": [
+      "092",
+      "091"
+    ],
+    "label_en": "assisting with personal needs",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/787cc6d2-d3e1-4e9a-8664-787ac7f1d15b": {
+    "codes": [
+      "0722"
+    ],
+    "label_en": "distinguish lumber categories",
+    "matched_subject_terms": {
+      "0722": [
+        "lumber"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0722",
+      "0732"
+    ]
+  },
+  "skill/79f3d574-fcf2-445e-a087-cc774f19b861": {
+    "codes": [
+      "071"
+    ],
+    "label_en": "operating pumping systems or equipment",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/7ace7312-2775-4bfc-9705-3416a9f7b35b": {
+    "codes": [
+      "0413"
+    ],
+    "label_en": "provide staff training in warehouse management",
+    "matched_subject_terms": {
+      "0413": [
+        "staff training"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "04",
+      "0411",
+      "0412",
+      "0413",
+      "0416",
+      "0421"
+    ]
+  },
+  "skill/7c07f6f7-f7da-404c-8c48-eee79a6d10d6": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "collaborate to discuss treatment plans in psychotherapy",
+    "matched_subject_terms": {
+      "091": [
+        "psychotherapy"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0912",
+      "0913",
+      "0914",
+      "0915",
+      "0916",
+      "0923"
+    ]
+  },
+  "skill/7e0b93e0-0de7-4607-b07f-27a6828d3ff0": {
+    "codes": [
+      "011"
+    ],
+    "label_en": "developing educational programmes",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/7e14f8f7-8907-4501-bb96-3685d399a188": {
+    "codes": [
+      "092"
+    ],
+    "label_en": "support the autonomy of young people",
+    "matched_subject_terms": {
+      "092": [
+        "young people"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0913"
+    ]
+  },
+  "skill/7e1cfdf4-c894-47bd-bb12-72c16094f897": {
+    "codes": [
+      "0831"
+    ],
+    "label_en": "handle challenging situations in fishery operations",
+    "matched_subject_terms": {
+      "0831": [
+        "fishery"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "08",
+      "0831"
+    ]
+  },
+  "skill/7e5147d1-60b1-4a68-804b-1f5cb0396b91": {
+    "codes": [
+      "0611"
+    ],
+    "label_en": "problem-solving with digital tools",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/8064ae65-5d1b-44e1-9aaf-246a4285a9a6": {
+    "codes": [
+      "052"
+    ],
+    "label_en": "complying with environmental protection laws and standards",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/8066edda-60e7-4e41-966b-4be09b049ab3": {
+    "codes": [
+      "072"
+    ],
+    "label_en": "preparing industrial materials for processing or use",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/80cf002a-6586-4db7-9c9a-88325a9a5e1b": {
+    "codes": [
+      "05"
+    ],
+    "label_en": "applying environmental skills and competences",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/8181aa4c-42bc-4036-a3d2-5cb6bbb34239": {
+    "codes": [
+      "061"
+    ],
+    "label_en": "handle cybersecurity incidents",
+    "matched_subject_terms": {
+      "061": [
+        "cybersecurity"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "06",
+      "0611",
+      "0612",
+      "0613"
+    ]
+  },
+  "skill/81f29457-6d0d-4f46-9e0a-7295c7c6f090": {
+    "codes": [
+      "041"
+    ],
+    "label_en": "responding to complaints",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/82463bb1-85d1-4e99-a4ce-08508fc3b2a3": {
+    "codes": [
+      "0031"
+    ],
+    "label_en": "supporting others",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/827de17d-3fc1-4ba5-b4e0-850c51e750c8": {
+    "codes": [
+      "072"
+    ],
+    "label_en": "assembling and fabricating products",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/8318ca1f-117e-4a21-a07a-5d7515a21035": {
+    "codes": [
+      "1013"
+    ],
+    "label_en": "provide training in sustainable tourism development and management",
+    "matched_subject_terms": {
+      "1013": [
+        "tourism"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "10"
+    ]
+  },
+  "skill/8369011d-de43-4800-bcce-be12e19828a5": {
+    "codes": [
+      "0031"
+    ],
+    "label_en": "accepting feedback",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/85834248-bb25-418d-9e34-bb6c5af88418": {
+    "codes": [
+      "081"
+    ],
+    "label_en": "make decisions regarding landscaping",
+    "matched_subject_terms": {
+      "081": [
+        "landscaping"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "08",
+      "0811"
+    ]
+  },
+  "skill/86ffa56b-12f5-4dcd-8afd-9251fbb6b496": {
+    "codes": [
+      "1013"
+    ],
+    "label_en": "manage time in tourism",
+    "matched_subject_terms": {
+      "1013": [
+        "tourism"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "1015",
+      "1021",
+      "1022"
+    ]
+  },
+  "skill/872c0ddb-f056-4f51-afac-fc3d6fae0f5b": {
+    "codes": [
+      "0914"
+    ],
+    "label_en": "operating medical equipment",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/8753cea3-d7d7-4c8b-a027-cfbd72f0dcc1": {
+    "codes": [
+      "0831"
+    ],
+    "label_en": "cope with challenging circumstances in the fishery sector",
+    "matched_subject_terms": {
+      "0831": [
+        "fishery"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "08",
+      "0831"
+    ]
+  },
+  "skill/87dff904-fb74-4d59-972e-1c2387579d94": {
+    "codes": [
+      "0413"
+    ],
+    "label_en": "directing operational activities",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/8826b057-0e80-4e3d-9efc-1e179d597f40": {
+    "codes": [
+      "092",
+      "091"
+    ],
+    "label_en": "assisting people with mobility",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/887c6cdf-4278-4e3a-88e5-1a59eecf1ea3": {
+    "codes": [
+      "0215"
+    ],
+    "label_en": "draw up rehearsal notes",
+    "matched_subject_terms": {
+      "0215": [
+        "rehearsal"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0215",
+      "0222"
+    ]
+  },
+  "skill/888f286e-272f-4e54-8a3b-9fa391870618": {
+    "codes": [
+      "081"
+    ],
+    "label_en": "planting, pruning and harvesting trees, crops and other plants",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/8984a92c-416e-498f-abd3-a9dd819e5c03": {
+    "codes": [
+      "0732"
+    ],
+    "label_en": "installing floor and wall coverings",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/89f8435a-ebc1-42b6-bf5c-496999e99776": {
+    "codes": [
+      "1013"
+    ],
+    "label_en": "preparing food and drinks",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/8bde58aa-9d5b-422b-801c-ff9186dd648e": {
+    "codes": [
+      "1021"
+    ],
+    "label_en": "handling and disposing of hazardous materials",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/8bf9699c-f964-4e4b-ac3d-55aface09cbc": {
+    "codes": [
+      "0713"
+    ],
+    "label_en": "operating energy production or distribution equipment",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/8c298a9b-e9ea-4396-897d-9aba982df6a0": {
+    "codes": [
+      "011"
+    ],
+    "label_en": "advising on educational or vocational matters",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/8c49a3dc-f8d3-4ba6-beaa-31355213c1d5": {
+    "codes": [
+      "0211"
+    ],
+    "label_en": "remove photographic film from camera",
+    "matched_subject_terms": {
+      "0211": [
+        "photographic"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0211"
+    ]
+  },
+  "skill/8ddcb295-707e-459c-ba6a-66ffb37835c5": {
+    "codes": [
+      "0211"
+    ],
+    "label_en": "operating audio-visual equipment",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/8e77453d-3665-4d00-b887-2e9adb29cd15": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "operating rail vehicles",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/8ed41305-4abf-4b54-9f8f-0e043d26feba": {
+    "codes": [
+      "0421"
+    ],
+    "label_en": "developing policies and legislation",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/906211b3-afed-4a2b-b5e1-33f2885fee85": {
+    "codes": [
+      "0415"
+    ],
+    "label_en": "performing general clerical and administrative tasks",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/91860993-1a8b-4473-91f3-600aa1924bd0": {
+    "codes": [
+      "0031"
+    ],
+    "label_en": "taking a proactive approach",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/91b0b918-942e-4661-b88c-70b9396529e5": {
+    "codes": [
+      "0031"
+    ],
+    "label_en": "working with others",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/925af2b5-2f4d-4cce-92cc-79e1ff887c7d": {
+    "codes": [
+      "0031"
+    ],
+    "label_en": "following ethical code of conduct",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/92fc9726-5b5e-439e-a33c-06a8c63fbb9a": {
+    "codes": [
+      "0413"
+    ],
+    "label_en": "allocating and controlling resources",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/969845ce-6895-44a8-a3d2-b8c2d8b5de21": {
+    "codes": [
+      "0922"
+    ],
+    "label_en": "caring for children",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/977d2fd6-70f4-47b4-99d4-f7d516aff78e": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "conduct research in advanced nursing care",
+    "matched_subject_terms": {
+      "091": [
+        "nursing care"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "09",
+      "0912",
+      "0913",
+      "0914",
+      "0915",
+      "0921",
+      "0923"
+    ]
+  },
+  "skill/97ff8a90-ec21-4f13-9b58-22cc9fc47221": {
+    "codes": [
+      "0732"
+    ],
+    "label_en": "installing structural masonry materials",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/98fb499f-9155-412d-a8a0-95ba97126fec": {
+    "codes": [
+      "0611"
+    ],
+    "label_en": "using digital tools for collaboration and productivity",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/99286f86-2416-419f-afd6-2378d1b509b8": {
+    "codes": [
+      "0722"
+    ],
+    "label_en": "grade lumber",
+    "matched_subject_terms": {
+      "0722": [
+        "lumber"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0713",
+      "0714",
+      "0719",
+      "0722",
+      "0723",
+      "0731",
+      "0732"
+    ]
+  },
+  "skill/99b95aca-221d-415c-9de5-564e1a273701": {
+    "codes": [
+      "1013"
+    ],
+    "label_en": "welcome restaurant guests",
+    "matched_subject_terms": {
+      "1013": [
+        "restaurant"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "10",
+      "1021",
+      "1022"
+    ]
+  },
+  "skill/9adca63b-9c75-4804-8dab-d62872540a10": {
+    "codes": [
+      "0231"
+    ],
+    "label_en": "mastering languages",
+    "language_descendants": true,
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/9be4cfa6-53c3-424c-aeba-ee1eb6b7c2e4": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "write railway investigation reports",
+    "matched_subject_terms": {
+      "1041": [
+        "railway investigation"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "1022",
+      "1041"
+    ]
+  },
+  "skill/9d0d6866-cd91-490b-9e3a-d0914ad95a2e": {
+    "codes": [
+      "081",
+      "0841"
+    ],
+    "label_en": "handling animals",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/9d826cd5-12b5-4a49-914e-635810c1dde0": {
+    "codes": [
+      "092"
+    ],
+    "label_en": "apply quality standards in youth services",
+    "matched_subject_terms": {
+      "092": [
+        "youth services"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0913"
+    ]
+  },
+  "skill/9e406af9-6561-43ef-9138-e5befeefd856": {
+    "codes": [
+      "0416"
+    ],
+    "label_en": "pack merchandise for gifts",
+    "matched_subject_terms": {
+      "0416": [
+        "merchandise"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0416",
+      "0417"
+    ]
+  },
+  "skill/a08db331-526e-454f-820b-b59dff90a8b6": {
+    "codes": [
+      "0211"
+    ],
+    "label_en": "research new photographic procedures",
+    "matched_subject_terms": {
+      "0211": [
+        "photographic"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0211"
+    ]
+  },
+  "skill/a0ad9ea8-9620-4aba-a836-cbdd16e12880": {
+    "codes": [
+      "0723"
+    ],
+    "label_en": "operating machinery for the manufacture and treatment of textiles, fur and leather products",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/a550c4e9-5773-47a2-861d-e57ceb076eb6": {
+    "codes": [
+      "0731"
+    ],
+    "label_en": "determine property boundaries",
+    "matched_subject_terms": {
+      "0731": [
+        "property boundaries"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0731",
+      "0732"
+    ]
+  },
+  "skill/a556a3db-cd48-42a5-825c-f95f6f5ccbfe": {
+    "codes": [
+      "021"
+    ],
+    "label_en": "creating visual displays and decorations",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/a6a4c2aa-5118-4870-be76-401620e6fd1b": {
+    "codes": [
+      "0722"
+    ],
+    "label_en": "tally lumber",
+    "matched_subject_terms": {
+      "0722": [
+        "lumber"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0713",
+      "0714",
+      "0719",
+      "0722",
+      "0723",
+      "0731",
+      "0732"
+    ]
+  },
+  "skill/a6b0802f-4c20-4123-8a84-d6c8631fedb1": {
+    "codes": [
+      "0713",
+      "0714"
+    ],
+    "label_en": "installing, maintaining and repairing electrical, electronic and precision equipment",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/a7065828-10aa-4aba-b7d4-f23a30df5060": {
+    "codes": [
+      "0713",
+      "0714"
+    ],
+    "label_en": "installing and repairing electrical, electronic and precision equipment",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/a8c3186b-c791-4d57-8f4f-4d12c7a5c6a7": {
+    "codes": [
+      "0613"
+    ],
+    "label_en": "programming computer systems",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/a96b31dd-d72a-4c89-8947-524f14a16f82": {
+    "codes": [
+      "0724"
+    ],
+    "label_en": "operating mining, drilling and mineral processing machinery",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/a9703c5e-7fef-40d8-8fed-e5b31cc76818": {
+    "codes": [
+      "0715"
+    ],
+    "label_en": "maintaining mechanical machinery",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/aaa5c2f8-a9c5-44f9-8767-f717fbb23d0f": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "repackage medical equipment after sterilisation",
+    "matched_subject_terms": {
+      "091": [
+        "medical equipment"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "09",
+      "0914"
+    ]
+  },
+  "skill/aab9f44d-fe0e-46d8-a470-11ce82a64846": {
+    "codes": [
+      "0413"
+    ],
+    "label_en": "supervising a team or group",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/ab99d9a7-62eb-407b-92f2-bf7992a82004": {
+    "codes": [
+      "021"
+    ],
+    "label_en": "creating artistic designs or performances",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/ad326fa7-f2e9-4421-8426-bc0c2e167143": {
+    "codes": [
+      "0421"
+    ],
+    "label_en": "presenting information in legal proceedings",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/add4dd8b-b29e-4f6c-8c14-905d9162b6e2": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "prepare notices to airmen for pilots",
+    "matched_subject_terms": {
+      "1041": [
+        "airmen"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "10",
+      "1041"
+    ]
+  },
+  "skill/afa3b020-a48c-45a8-a2ff-77d0b9df5381": {
+    "codes": [
+      "092"
+    ],
+    "label_en": "apply holistic approach within social services",
+    "matched_subject_terms": {
+      "092": [
+        "social services"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0913",
+      "0923"
+    ]
+  },
+  "skill/b036eb5c-6a48-45b9-b2c6-f42f9e336204": {
+    "codes": [
+      "0413"
+    ],
+    "label_en": "advising on business or operational matters",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/b1115b14-fa16-4c1e-be6c-91fd49a1808b": {
+    "codes": [
+      "071"
+    ],
+    "label_en": "using computer aided design and drawing tools",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/b275643a-530a-476f-8e50-c95b4fefce48": {
+    "codes": [
+      "0716"
+    ],
+    "label_en": "monitor railway vehicles documentation",
+    "matched_subject_terms": {
+      "0716": [
+        "railway vehicles"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0715",
+      "0716",
+      "0732"
+    ]
+  },
+  "skill/b2c688b0-9106-466d-8b88-eafdfe608e7d": {
+    "codes": [
+      "073"
+    ],
+    "label_en": "designing structures or facilities",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/b309d4f5-56f5-41c6-b712-92d1ed85b965": {
+    "codes": [
+      "0415"
+    ],
+    "label_en": "performing administrative activities",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/b32ef8a5-e3f7-40ef-8b40-913c003e1f4e": {
+    "codes": [
+      "0411",
+      "0412"
+    ],
+    "label_en": "preparing financial documents, records, reports, or budgets",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/b55f61a4-5f9e-4741-ba95-9ac04b64119b": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "work in a multicultural environment in health care",
+    "matched_subject_terms": {
+      "091": [
+        "health care"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "09",
+      "0913"
+    ]
+  },
+  "skill/b590d4e5-7c62-4b4a-abc2-c270b482e0ce": {
+    "codes": [
+      "061"
+    ],
+    "label_en": "designing ict systems or applications",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/b593afe4-4179-4a83-9f05-21c8d32d8113": {
+    "codes": [
+      "1013"
+    ],
+    "label_en": "preparing and serving food and drinks",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/b5a8ce01-a4ae-43c1-b4e4-c44be6804691": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "distribute meals to patients",
+    "matched_subject_terms": {
+      "091": [
+        "patients"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "09",
+      "0913"
+    ]
+  },
+  "skill/b68c0c01-9b21-45b3-b645-d1dc0be50017": {
+    "codes": [
+      "1013"
+    ],
+    "label_en": "research visitor tours",
+    "matched_subject_terms": {
+      "1013": [
+        "visitor tours"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "10",
+      "1015",
+      "1022"
+    ]
+  },
+  "skill/b7c82b1b-cff9-4641-a62f-e4e28395eade": {
+    "codes": [
+      "081"
+    ],
+    "label_en": "cultivating land and crops",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/b85caa4a-f04b-4331-80df-11404fd71225": {
+    "codes": [
+      "0732"
+    ],
+    "label_en": "installing heating, ventilation and air conditioning equipment",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/b88bddd4-210e-405f-bbdf-729bb66605a0": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "prescribing and ordering medical tests, treatments or devices",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/b975836b-d9b9-4724-88da-9a82b856e74b": {
+    "codes": [
+      "0421"
+    ],
+    "label_en": "recording legal information",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/bb99f3ac-8db3-4342-bbf4-527dbeb6f42d": {
+    "codes": [
+      "0722"
+    ],
+    "label_en": "polish clay products",
+    "matched_subject_terms": {
+      "0722": [
+        "clay products"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0722"
+    ]
+  },
+  "skill/bd1242ec-6dd5-4c7d-bf79-8de6be3b3815": {
+    "codes": [
+      "0715"
+    ],
+    "label_en": "assembling mechanical products",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/bf257425-65f0-406d-a971-6500ae91a575": {
+    "codes": [
+      "0831"
+    ],
+    "label_en": "support fishery training procedures",
+    "matched_subject_terms": {
+      "0831": [
+        "fishery"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "08",
+      "0831"
+    ]
+  },
+  "skill/bf4196e4-839c-4f5f-b13b-eeed07ede160": {
+    "codes": [
+      "071"
+    ],
+    "label_en": "operating precision industrial equipment",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/bffa732b-12ab-4214-a4b3-498598820b1c": {
+    "codes": [
+      "0413"
+    ],
+    "label_en": "assigning work to others",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/c0b74374-39ff-43cf-a0a9-6220c7ec5097": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "implement efficiency plans for logistics operations",
+    "matched_subject_terms": {
+      "1041": [
+        "logistics"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "10"
+    ]
+  },
+  "skill/c1bd0ed6-053c-4703-981e-eaec5e57de18": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "maintaining or preparing medical documentation",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/c20ac175-3aab-4aaa-9b9e-784c2dfb59cd": {
+    "codes": [
+      "0412"
+    ],
+    "label_en": "executing financial transactions",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/c23e0a2f-f04b-45bc-b0dd-20571f6b502c": {
+    "codes": [
+      "0413"
+    ],
+    "label_en": "developing operational policies and procedures",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/c299c135-7cdf-4c06-ad9d-50da94ae2d21": {
+    "codes": [
+      "0721"
+    ],
+    "label_en": "keep up with innovations in food manufacturing",
+    "matched_subject_terms": {
+      "0721": [
+        "food manufacturing"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0721"
+    ]
+  },
+  "skill/c34b06c4-d164-4e49-a784-89d47de42ec2": {
+    "codes": [
+      "071"
+    ],
+    "label_en": "designing industrial materials, systems or products",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/c3533a36-2c6c-4b76-80d4-f3af8084f4db": {
+    "codes": [
+      "0831"
+    ],
+    "label_en": "use aquaculture heavy equipment",
+    "matched_subject_terms": {
+      "0831": [
+        "aquaculture"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "08",
+      "0811",
+      "0831"
+    ]
+  },
+  "skill/c4376e35-add7-43a0-8b2e-f5741f0df8fe": {
+    "codes": [
+      "1032"
+    ],
+    "label_en": "carrying out forensic and police investigations",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/c53a55a1-8b2b-4d2c-b12d-626742a3833a": {
+    "codes": [
+      "0211"
+    ],
+    "label_en": "using digital tools for processing sound and images",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/c54a0a94-9d45-4697-b7cb-f7eaef839031": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "driving heavy vehicles",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/c5b56e63-9cd6-470d-97aa-6e3148752312": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "arrange in-home services for patients",
+    "matched_subject_terms": {
+      "091": [
+        "patients"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0913",
+      "0923"
+    ]
+  },
+  "skill/c5ff50d7-97d3-401e-90ac-e5ae756a52de": {
+    "codes": [
+      "091",
+      "0841"
+    ],
+    "label_en": "monitoring health conditions of humans and animals",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/c6630414-123f-49e9-9838-5376ab24f75e": {
+    "codes": [
+      "081"
+    ],
+    "label_en": "manage time in forestry",
+    "matched_subject_terms": {
+      "081": [
+        "forestry"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0811",
+      "0821"
+    ]
+  },
+  "skill/c75655c3-ed29-441e-b403-4dd65bc891a5": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "providing medical advice",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/c8195036-dab3-4d87-b83b-395a59b18a42": {
+    "codes": [
+      "081"
+    ],
+    "label_en": "make decisions regarding forestry management",
+    "matched_subject_terms": {
+      "081": [
+        "forestry"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "08",
+      "082",
+      "0821"
+    ]
+  },
+  "skill/c8f14c32-7f24-41bb-9e8f-b24d6fd3ca86": {
+    "codes": [
+      "0413"
+    ],
+    "label_en": "follow production schedule",
+    "matched_subject_terms": {
+      "0413": [
+        "production schedule"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "04"
+    ]
+  },
+  "skill/c9956564-e281-4c1b-9d62-b412400fb0cb": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "respond to requests for logistics services from all over the world",
+    "matched_subject_terms": {
+      "1041": [
+        "logistics"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "1032"
+    ]
+  },
+  "skill/caede8f1-6658-4d78-9eb4-2ad2c7ebf09b": {
+    "codes": [
+      "011"
+    ],
+    "label_en": "teaching and training",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/ceca8bbe-cd58-49b4-8ef4-9a34a5ac0f75": {
+    "codes": [
+      "0721"
+    ],
+    "label_en": "operating food processing machinery",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/d12a1be6-d916-436d-8274-ad97b5f24415": {
+    "codes": [
+      "0215"
+    ],
+    "label_en": "composing music",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/d168d98c-b7bb-4b9a-b1dc-eac008af4df3": {
+    "codes": [
+      "052"
+    ],
+    "label_en": "implement biodiversity action plans",
+    "matched_subject_terms": {
+      "052": [
+        "biodiversity"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "05",
+      "0521"
+    ]
+  },
+  "skill/d2309723-3472-46d2-865a-db81db2269b6": {
+    "codes": [
+      "061"
+    ],
+    "label_en": "recognise blockchain risks",
+    "matched_subject_terms": {
+      "061": [
+        "blockchain"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "06",
+      "0611",
+      "0612",
+      "0613",
+      "0619",
+      "068"
+    ]
+  },
+  "skill/d3b2c894-33fb-47c4-aff0-27935a082bf6": {
+    "codes": [
+      "0711"
+    ],
+    "label_en": "operating petroleum, chemical or water processing systems or equipment",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/d46fce2d-11ab-4f8d-8025-d58269024f07": {
+    "codes": [
+      "0211"
+    ],
+    "label_en": "dry photographic film",
+    "matched_subject_terms": {
+      "0211": [
+        "photographic"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0211"
+    ]
+  },
+  "skill/d4eeb8f1-50d2-4a62-a405-f5eeaeec7f52": {
+    "codes": [
+      "081"
+    ],
+    "label_en": "research livestock production",
+    "matched_subject_terms": {
+      "081": [
+        "livestock"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0811"
+    ]
+  },
+  "skill/d519fadd-85bf-475f-bf14-c53a0290687d": {
+    "codes": [
+      "052"
+    ],
+    "label_en": "monitoring environmental conditions",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/d69e45d3-1f3f-4e6a-8933-82e949277811": {
+    "codes": [
+      "1011",
+      "1021"
+    ],
+    "label_en": "cleaning interior and exterior of buildings",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/d6a8a2a4-4e21-4ea6-b267-b5c63e687cfd": {
+    "codes": [
+      "0923"
+    ],
+    "label_en": "counselling on personal, family or social issues",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/d6c8dacb-b0c0-4544-b0b7-69b24df41ba1": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "managing transport and logistics activities",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/d6e97b91-b75d-45f5-8566-667798957b0f": {
+    "codes": [
+      "0312"
+    ],
+    "label_en": "applying civic skills and competences",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/d700aa7a-0ed8-4967-a32c-4cb6075ab3b9": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "diagnosing health conditions",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/d71a09e6-04a7-4588-9ae5-d2e205238c29": {
+    "codes": [
+      "0841"
+    ],
+    "label_en": "provide veterinary information to the public",
+    "matched_subject_terms": {
+      "0841": [
+        "veterinary"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "08",
+      "0811",
+      "0831",
+      "0841"
+    ]
+  },
+  "skill/d7d2a468-587b-4a03-a305-e0a399ba69e6": {
+    "codes": [
+      "0031"
+    ],
+    "label_en": "listening and asking questions",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/d94e1143-3a3a-4f6a-a881-df93bf56cf23": {
+    "codes": [
+      "0412",
+      "0311"
+    ],
+    "label_en": "analysing financial and economic data",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/d9be4ab0-f7d9-4b27-bd01-6cf1d43d1865": {
+    "codes": [
+      "0732"
+    ],
+    "label_en": "installing concrete components",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/db54693e-bcb0-4dae-8885-a43d510fb71f": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "developing health programmes",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/dbbbe31a-9b8c-4459-a830-84363648f52c": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "driving light vehicles",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/dc4b2c95-d807-414c-aed3-4d4fd55a30e8": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "keep up with current trends in psychotherapy",
+    "matched_subject_terms": {
+      "091": [
+        "psychotherapy"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0912",
+      "0913",
+      "0914",
+      "0915",
+      "0916",
+      "0923"
+    ]
+  },
+  "skill/dcb9c446-bb08-44de-89b6-851ac2903eaf": {
+    "codes": [
+      "0211"
+    ],
+    "label_en": "operating print and photographic production equipment",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/dd3518ef-691b-4f98-8fe1-52b79edd4b25": {
+    "codes": [
+      "0413"
+    ],
+    "label_en": "coordinate transport staff training",
+    "matched_subject_terms": {
+      "0413": [
+        "staff training"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "04",
+      "0413",
+      "0421"
+    ]
+  },
+  "skill/de5c97d3-ad28-49e8-bc97-fa5c7521d6f2": {
+    "codes": [
+      "092"
+    ],
+    "label_en": "establish connections with young people",
+    "matched_subject_terms": {
+      "092": [
+        "young people"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0913"
+    ]
+  },
+  "skill/deb31109-4bc6-4aa8-8ca1-d2c422403e03": {
+    "codes": [
+      "1013"
+    ],
+    "label_en": "follow ethical code of conduct in tourism",
+    "matched_subject_terms": {
+      "1013": [
+        "tourism"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "10",
+      "1015"
+    ]
+  },
+  "skill/deb3c1bc-d48a-42e6-b0cc-cb238534ec28": {
+    "codes": [
+      "03",
+      "02"
+    ],
+    "label_en": "apply knowledge of social sciences and humanities",
+    "origin": "ai_concept_proposal",
+    "rationale": "Explicit subject area named in the capability; broad candidate, not demonstrated expertise.",
+    "scope": "individual"
+  },
+  "skill/dfae80db-cf29-41e1-a48c-2bee901afff1": {
+    "codes": [
+      "0413"
+    ],
+    "label_en": "building and developing teams",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/e001ce62-78e7-4821-a7df-a08457c295ab": {
+    "codes": [
+      "0912"
+    ],
+    "label_en": "performing surgical procedures",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/e06f2d35-a160-46c2-89f1-9cae9c93c8b8": {
+    "codes": [
+      "0416"
+    ],
+    "label_en": "selling products or services",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/e0e86af6-ecb7-446b-acdd-d70cf2e7daad": {
+    "codes": [
+      "051"
+    ],
+    "label_en": "check the received biological samples",
+    "matched_subject_terms": {
+      "051": [
+        "biological samples"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0511",
+      "0531"
+    ]
+  },
+  "skill/e13d2b8f-fc81-4f60-8958-74b8be492ad0": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "contribute to the advancements in specialised nursing care",
+    "matched_subject_terms": {
+      "091": [
+        "nursing care"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "09",
+      "0912",
+      "0913",
+      "0914",
+      "0915",
+      "0921",
+      "0923"
+    ]
+  },
+  "skill/e162e52d-204c-41f6-91ad-8ea2654a1606": {
+    "codes": [
+      "0413"
+    ],
+    "label_en": "adhere to transportation work schedule",
+    "matched_subject_terms": {
+      "0413": [
+        "work schedule"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0421"
+    ]
+  },
+  "skill/e23c32a2-eff1-4d77-b2b0-724a3a600a95": {
+    "codes": [
+      "092"
+    ],
+    "label_en": "refer social service users",
+    "matched_subject_terms": {
+      "092": [
+        "social service users"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0923"
+    ]
+  },
+  "skill/e2bdf081-333a-414f-b8ac-93c76290f167": {
+    "codes": [
+      "011"
+    ],
+    "label_en": "coaching and mentoring",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/e434e71a-f068-44ed-8059-d1af9eb592d7": {
+    "codes": [
+      "0232"
+    ],
+    "label_en": "classical languages",
+    "language_descendants": true,
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/e52389a2-1a05-45b0-8db3-4bda0f0c0b48": {
+    "codes": [
+      "0031"
+    ],
+    "label_en": "responding to physical circumstances",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/e52cd6e7-f8dc-4f6f-b988-5554423f53fb": {
+    "codes": [
+      "0831"
+    ],
+    "label_en": "tending and breeding aquatic animals",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/e54dc9c5-0f7f-4503-9776-efff47902602": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "use techniques to increase patients' motivation",
+    "matched_subject_terms": {
+      "091": [
+        "patients"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "09",
+      "0912",
+      "0913",
+      "0914",
+      "0915"
+    ]
+  },
+  "skill/e6e784d0-38a2-4f0c-9fe9-d985a3269fd9": {
+    "codes": [
+      "0732"
+    ],
+    "label_en": "appyling textured or masonry coatings",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/e6eeb84c-ad99-42e2-b883-e6ce338aef59": {
+    "codes": [
+      "0413"
+    ],
+    "label_en": "planning production processes",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/e71ff70a-a357-4d62-a5b5-2a79c0f8ec5e": {
+    "codes": [
+      "0413"
+    ],
+    "label_en": "evaluate staff performance in social work",
+    "matched_subject_terms": {
+      "0413": [
+        "staff performance"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "04",
+      "0416",
+      "0421"
+    ]
+  },
+  "skill/e84d080a-ff6d-41a7-b7b9-133e97c7bf00": {
+    "codes": [
+      "0031"
+    ],
+    "label_en": "thinking creatively and innovatively",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/e8828961-9e8e-471f-bd24-0673a7e844ef": {
+    "codes": [
+      "092"
+    ],
+    "label_en": "communicate with social service users",
+    "matched_subject_terms": {
+      "092": [
+        "social service users"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "09"
+    ]
+  },
+  "skill/e94773c9-c4be-4a01-a81f-d033dfeb21d4": {
+    "codes": [
+      "092"
+    ],
+    "label_en": "support social service users with specific communication needs",
+    "matched_subject_terms": {
+      "092": [
+        "social service users"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0913",
+      "0921",
+      "0923"
+    ]
+  },
+  "skill/e963cf1f-dc3c-48b2-a0fa-274f5e7f50f6": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "storing goods and materials",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/e9eb9c23-c1f4-4ce9-83c9-2f6a211cc536": {
+    "codes": [
+      "1032"
+    ],
+    "label_en": "maintaining and enforcing physical security",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/ea0e069a-d1c1-4c11-b4aa-af9809815d3e": {
+    "codes": [
+      "0413"
+    ],
+    "label_en": "follow manufacturing work schedule",
+    "matched_subject_terms": {
+      "0413": [
+        "work schedule"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "04"
+    ]
+  },
+  "skill/eb2d56cf-4689-43d9-88c6-775c7bf6596d": {
+    "codes": [
+      "092"
+    ],
+    "label_en": "assist social service users in formulating complaints",
+    "matched_subject_terms": {
+      "092": [
+        "social service users"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0913",
+      "0921",
+      "0923"
+    ]
+  },
+  "skill/eb8babfb-ab91-4937-a032-6a79f82e9b7f": {
+    "codes": [
+      "0412"
+    ],
+    "label_en": "analyse financial risk",
+    "matched_subject_terms": {
+      "0412": [
+        "financial risk"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "04",
+      "0412"
+    ]
+  },
+  "skill/ec0401f1-f690-46be-934b-f6f5611085f5": {
+    "codes": [
+      "0713",
+      "0714"
+    ],
+    "label_en": "maintaining electrical, electronic and precision equipment",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/ec528c47-65f4-4187-9dc1-5a8889f84a06": {
+    "codes": [
+      "0413"
+    ],
+    "label_en": "analysing business operations",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/ec66b111-d8d0-4516-88ba-ee0b6fe6f695": {
+    "codes": [
+      "0416"
+    ],
+    "label_en": "process customer orders",
+    "matched_subject_terms": {
+      "0416": [
+        "customer orders"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "04",
+      "0413"
+    ]
+  },
+  "skill/ecf7869e-7d87-478d-9d80-edfdcd39ec52": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "manage emergency care situations",
+    "matched_subject_terms": {
+      "091": [
+        "emergency care"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0913"
+    ]
+  },
+  "skill/ed5bbc64-7017-4e2e-b44e-65df88013a84": {
+    "codes": [
+      "061"
+    ],
+    "label_en": "analyse information systems",
+    "matched_subject_terms": {
+      "061": [
+        "information systems"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0612",
+      "0613"
+    ]
+  },
+  "skill/edc72cfe-78a8-4531-b00f-92992a0bb8cb": {
+    "codes": [
+      "0021"
+    ],
+    "label_en": "working with numbers and measures",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/edcfd6ef-1a42-4e0a-97e2-2a2d61cac181": {
+    "codes": [
+      "081"
+    ],
+    "label_en": "tending and breeding animals",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/ee2576c0-1af5-44b5-8c0c-2002541d1ccc": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "training on health or medical topics",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/efb60300-0d55-4b2c-8038-8409587a4727": {
+    "codes": [
+      "0414"
+    ],
+    "label_en": "promoting products, services, or programs",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/efbb3d3b-a41c-4e0a-90a8-8e611eb1db9f": {
+    "codes": [
+      "0421"
+    ],
+    "label_en": "advising on legal, regulatory or procedural matters",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/f0f8ceea-304e-42e8-80cf-ff1535eb7068": {
+    "codes": [
+      "081"
+    ],
+    "label_en": "moving and herding animals",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/f289347f-a76d-4d03-a648-74b53ed1e636": {
+    "codes": [
+      "0721"
+    ],
+    "label_en": "fabricating food and related products",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/f2da762e-868c-4dff-a936-50a7cb56e44d": {
+    "codes": [
+      "092"
+    ],
+    "label_en": "work with social service users in a group",
+    "matched_subject_terms": {
+      "092": [
+        "social service users"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0913",
+      "0923"
+    ]
+  },
+  "skill/f4346da3-f6b2-4389-8a67-7c443b7e1609": {
+    "codes": [
+      "1014"
+    ],
+    "label_en": "practising sports",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/f5369f2f-e52b-43d8-8d31-79a6c11188d8": {
+    "codes": [
+      "0611"
+    ],
+    "label_en": "digital content creation",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/f55fac09-92a2-4a88-9a96-ee9fb5b18519": {
+    "codes": [
+      "041"
+    ],
+    "label_en": "determining values of goods or services",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/f5c9eef3-0495-4747-9519-d71a58d252bd": {
+    "codes": [
+      "0031"
+    ],
+    "label_en": "demonstrating willingness to learn",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/f5f15f9c-6334-4728-8dc5-3a20a00dfc37": {
+    "codes": [
+      "0541"
+    ],
+    "label_en": "performing calculations",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/f73c2c9e-b097-4fcb-95d1-659ea0bd54a3": {
+    "codes": [
+      "0413"
+    ],
+    "label_en": "allocating and controlling physical resources",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/f774131e-8f2d-43b6-8c20-7fe35fa0f0bd": {
+    "codes": [
+      "0611"
+    ],
+    "label_en": "using digital tools for collaboration, content creation and problem solving",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/f79b4e88-864f-4d59-ae1c-077af72a76dd": {
+    "codes": [
+      "1013"
+    ],
+    "label_en": "deliver presentations on tourism",
+    "matched_subject_terms": {
+      "1013": [
+        "tourism"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "1015"
+    ]
+  },
+  "skill/f7c70392-a261-42e9-86a6-fccf3709ac81": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "driving vehicles",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/f7fc7bf8-f41d-44af-81e3-09b88e9779e6": {
+    "codes": [
+      "0713",
+      "0715"
+    ],
+    "label_en": "testing electrical and mechanical systems or equipment",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/f839b1da-78b6-4466-86f4-a5798821ea20": {
+    "codes": [
+      "061"
+    ],
+    "label_en": "setting up computer systems",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/f8999197-a31f-410e-a0d4-ad654587844c": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "teach air traffic control",
+    "matched_subject_terms": {
+      "1041": [
+        "air traffic"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "1031",
+      "1041"
+    ]
+  },
+  "skill/f8c676de-c871-424f-9a65-77059d07910a": {
+    "codes": [
+      "1021"
+    ],
+    "label_en": "handling and disposing of waste and hazardous materials",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/f9807523-f807-40e4-83fa-4c2d28cefebe": {
+    "codes": [
+      "0841"
+    ],
+    "label_en": "implement veterinary clinical governance",
+    "matched_subject_terms": {
+      "0841": [
+        "veterinary"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "08",
+      "0811",
+      "0831",
+      "0841"
+    ]
+  },
+  "skill/fa6fdb80-265c-4931-a496-e6dfd0b816bc": {
+    "codes": [
+      "1032"
+    ],
+    "label_en": "coordinate with other emergency services",
+    "matched_subject_terms": {
+      "1032": [
+        "emergency services"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "10"
+    ]
+  },
+  "skill/fb01d224-882a-4346-99e2-bfd56f52d09c": {
+    "codes": [
+      "0414",
+      "0416"
+    ],
+    "label_en": "promoting, selling and purchasing",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/fbb861f7-2386-4d17-84f7-6e340a8e6cd9": {
+    "codes": [
+      "092",
+      "091"
+    ],
+    "label_en": "providing personal care",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/fdb44237-c0b0-4924-9439-911332e0d884": {
+    "codes": [
+      "092"
+    ],
+    "label_en": "build helping relationship with social service users",
+    "matched_subject_terms": {
+      "092": [
+        "social service users"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "09"
+    ]
+  },
+  "skill/fe29e658-7cad-4b70-a169-10a240ec0bef": {
+    "codes": [
+      "1041"
+    ],
+    "label_en": "work in a logistics team",
+    "matched_subject_terms": {
+      "1041": [
+        "logistics"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "10",
+      "1041"
+    ]
+  },
+  "skill/fe5eabaa-63f6-4c44-b405-fc3ded8d56cb": {
+    "codes": [
+      "0031"
+    ],
+    "label_en": "leading others",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  },
+  "skill/fe8d1b3e-795d-43fe-b8ac-441266a51c33": {
+    "codes": [
+      "091"
+    ],
+    "label_en": "provide feedback on patient's communication style",
+    "matched_subject_terms": {
+      "091": [
+        "patient"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "09",
+      "0912",
+      "0913",
+      "0914",
+      "0915",
+      "0917",
+      "0921",
+      "0923"
+    ]
+  },
+  "skill/feb330a2-791e-460d-9e58-83559081fcc8": {
+    "codes": [
+      "092"
+    ],
+    "label_en": "advise on humanitarian aid",
+    "matched_subject_terms": {
+      "092": [
+        "humanitarian"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "0913"
+    ]
+  },
+  "skill/ff207c62-ccd0-4788-b99a-996a14320fad": {
+    "codes": [
+      "0721"
+    ],
+    "label_en": "manage time in food processing operations",
+    "matched_subject_terms": {
+      "0721": [
+        "food processing"
+      ]
+    },
+    "origin": "ai_contextual_label_proposal",
+    "rationale": "Task label explicitly names these subject terms and the occupation context corroborates the broad field. Candidate only; action and context may require a different or additional domain.",
+    "scope": "individual",
+    "supporting_context_codes": [
+      "07",
+      "0721"
+    ]
+  },
+  "skill/fff1d675-c36a-4c12-9cd4-407f21ccd06a": {
+    "codes": [
+      "0031"
+    ],
+    "label_en": "processing information, ideas and concepts",
+    "origin": "ai_family_proposal",
+    "rationale": "Semantic subject of this ESCO task family; candidate for descendants, not an official mapping or demonstrated expertise."
+  }
+}

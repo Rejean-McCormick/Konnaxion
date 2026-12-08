@@ -1,0 +1,64 @@
+{
+  "source": "European Commission ESCO",
+  "release": "1.2.1",
+  "archive_sha256": "2f3d468ab42b9caea47fde4a39ef7e2638969254002d20958290c95477aa4b3f",
+  "member": "/esco-v1.2.1.ttl",
+  "scope": "Selected RDF subjects only; identity/type/status verified, example associations and performance synthetic. Not a catalogue or mapping validation.",
+  "attribution": "Ce service utilise la classification ESCO de la Commission européenne.",
+  "concepts": [
+    {
+      "uri": "http://data.europa.eu/esco/occupation/5df63943-f1bc-4438-90f1-92768a7a23c8",
+      "type": "occupation",
+      "status": "released",
+      "preferred_labels": {
+        "en": "industrial electrician",
+        "fr": "électricien d’équipements industriels/électricienne d’équipements industriels"
+      }
+    },
+    {
+      "uri": "http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798",
+      "type": "skill",
+      "status": "released",
+      "preferred_labels": {
+        "en": "operate a camera",
+        "fr": "utiliser une caméra"
+      }
+    },
+    {
+      "uri": "http://data.europa.eu/esco/skill/ab6265f2-a9bf-49e8-a9a5-67cbab4de38b",
+      "type": "skill",
+      "status": "released",
+      "preferred_labels": {
+        "en": "manage inventory",
+        "fr": "gérer des stocks"
+      }
+    },
+    {
+      "uri": "http://data.europa.eu/esco/skill/c8ac1986-38fa-43b2-89dc-50a4beeb420e",
+      "type": "knowledge",
+      "status": "released",
+      "preferred_labels": {
+        "en": "electricity",
+        "fr": "électricité"
+      }
+    },
+    {
+      "uri": "http://data.europa.eu/esco/skill/cb668e89-6ef5-4ff3-ab4a-506010e7e70b",
+      "type": "skill",
+      "status": "released",
+      "preferred_labels": {
+        "en": "manage a team",
+        "fr": "gérer une équipe"
+      }
+    },
+    {
+      "uri": "http://data.europa.eu/esco/skill/fd60bbcc-c3b6-4fa5-936c-eef5ae0a2d44",
+      "type": "skill",
+      "status": "released",
+      "preferred_labels": {
+        "en": "install low voltage wiring",
+        "fr": "installer des câbles basse tension"
+      }
+    }
+  ]
+}

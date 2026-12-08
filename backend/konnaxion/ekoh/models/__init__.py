@@ -10,3 +10,9 @@ from .access import (  # noqa: F401
     RatingScopeSubject,
     RatingVisibilitySetting,
 )
+
+from .experience import ExperienceRevision  # noqa: F401
+
+from .competence import CompetenceRevision  # noqa: F401
+
+from .consent import ExperienceConsent  # noqa: F401

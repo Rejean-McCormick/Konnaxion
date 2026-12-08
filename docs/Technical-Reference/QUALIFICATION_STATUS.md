@@ -195,3 +195,167 @@ Operator console evidence: Python 3.12.13, uv 0.10.9, RDFLib 7.5.0, Django 5.2.1
 The same qualification run imported and activated ESCO 1.2.1 in a disposable PostgreSQL database: 19,077 concepts, 1,110,220 terms, 487,602 descriptions, 1,302,271 edges, 120,374 associations, exactly matching the earlier RDF projection. Search `entretenir des equipements mecaniques` returned the French preferred exact match `http://data.europa.eu/esco/skill/8efb6150-2c43-4109-b3cd-41c3451698ea`. The script reported completion (disposable database only). No production import, real World runtime or personal-data test was performed.
 
 Fix02 adds progress output, locally verified reusable SQLite projection, seven synthetic cache tests and an updated operator qualification script using uv when needed. 17 targeted offline tests passed in the preparation environment; this is not evidence of the new cache path against PostgreSQL or the full official RDF. Windows Fix02 real import/replay and pinned Worlds integration remain to be qualified. The existing projection format and SQL schema are unchanged.
+
+## 2026-12-07 — EkoH GC1a (Conversation C)
+
+Operator Fix02 follow-up evidence (`Pasted text(20261206-212640).txt`, 2026-12-06): 17/17 autonomous and 4/4 PostgreSQL tests passed; no migration drift, official disposable import with unchanged counts, local cache published and verified, `imported` in 612.913 s and `replayed` in 9.135 s on the same database; French preferred exact search passed. GitSink subsequently reported commit `048327a` pushed to main. This does not qualify a production database or actual World.
+
+GC1a extends the reference-only search and navigation, direct source knowledge-to-ISCED-F classification, and a coverage report over the SQL projection. Preparation: 21/21 autonomous tests (including four new pure resolver tests), Python compilation and Worlds ownership check passed. PostgreSQL/DRF and PowerShell are unavailable in the preparation environment; new SQL fixture test, official V02 and coverage, HTTP routing and actual Worlds are not yet qualified. No score task, scoring service, taxonomy fixture, migration, projection/cache identity, or Smart Vote code is changed. The Worlds lock remains unchanged; prior sibling digest mismatch requires a live recheck before real World qualification.
+
+
+## 2026-12-07 — GC1a operator evidence / GC1b preparation
+
+GC1a operator log `Pasted text(20261207-135549).txt`: 21/21 autonomous and 5/5 isolated PostgreSQL tests passed; Django check and migration consistency passed; verified cache reused for new disposable database import (103.993 s), replay (8.215 s), unchanged official projection counts. Real French search and V02 (`0413`, `score_eligible=false`) passed. Coverage: 3,219 released knowledge, 3,145 direct paths, 3,055 compatible, 74 missing, 90 unresolved; 10,715 released know-how. This is not HTTP or real World qualification.
+
+GC1b preparation: 25 targeted autonomous tests passed, compilation passed. The bounded indirect path and coverage SQL, including negative cases and version isolation, require the operator's isolated PostgreSQL qualification; the source-record inspection is preliminary, not a replacement for SQL evidence. No score engine, projection, migration, taxonomy fixture or World engine change. Collector contract is a proposal; no scoring activation or personal admission. PowerShell and PostgreSQL execution are not available in the preparation environment. Actual World, HTTP and Smart Vote runtime regression gates remain open.
+
+## 2026-12-07 — GC1b operator evidence / ETF first-pass preparation
+
+GC1b operator log `Pasted text(20261207-150321)(1).txt`: 25/25 autonomous and 6/6 disposable PostgreSQL tests, checks/migrations passed, official projection counts unchanged, cache import 112.528 s and replay 10.384 s. Coverage: 3,650 released know-how with knowledge link, 3,603 with compatible path (2,909 unique/694 multiple), 47 unresolved, 7,065 no path; 93 essential and 5,457 optional semantic links. No personal expertise eligibility.
+
+GC1-ETF preparation: PDF SHA pinned, C3/C5/C7 data transcribed and verified independently against extracted text (250 rows), 30 autonomous tests passed; C7 excluded from 2013 interpretation. New SQL fixture and real coverage pending operator qualification; no production, HTTP or actual Worlds qualification. No score, taxonomy, migration, cache, or Worlds engine change.
+
+## 2026-12-07 — ETF operator evidence / GC1-enrichment preparation
+
+ETF operator log `Pasted text(20261207-155442).txt`: 30 autonomous and 7 PostgreSQL tests passed, PDF SHA verified, no migrations pending, real disposable import with cache (116.471 s) and replay (9.976 s). 1,724 occupations with ETF context; 6,658 skills with existing GC1 path, 6,192 additional context only, 1,089 neither. No production, real HTTP or World qualification.
+
+Second-pass preparation: source-derived reference enumerates all 13,939 released skills and 3,039 released occupations. 1,791 direct and 1,248 transitive ISCO unit links; 2,965 ETF context candidates, 3,038 professions with a signature. 12,004 skills with candidate codes (10,868 with a four-digit code), 1,928 context only, 2 generic tasks require context and 5 ambiguous types. 429 explicit AI candidate rules; no claim of expert-reviewed semantic correctness. 220 ESCO reference codes are retained separately from the scoring fixture. 35 offline tests, compilation and file overlay checks in preparation; eighth PostgreSQL fixture and exact SQL reproduction of the compressed reference remain pending operator execution. No taxonomy fixture, score, projection or cache change. No live HTTP, World or Smart Vote regression qualification.
+
+
+## 2026-12-07 — GC1-enrichment operator interruption / performance fix
+
+Operator evidence: 35 autonomous and 8 PostgreSQL tests passed, migration consistency passed, real cache import 109.296 s and replay 14.622 s. Full qualification interrupted in `fetch_indirect_rows` during indirect coverage: PostgreSQL active for more than 8 min 58 s, approximately one core, no blocking PIDs or wait event, then KeyboardInterrupt. Exact SQL reproduction of enrichment remains unqualified. Fix replaces the bulk multi-CTE join with two release-scoped reads and a deterministic URI join; single-concept query unchanged. Two new pure tests and SQL bulk/single parity assertion. Operator script analyzes reference tables after COPY, labels coverage stages and bounds report SQL statements. No change to candidate data, scores, migrations, or projection cache. PostgreSQL and PS7 validation of this fix remain pending.
+
+
+## 2026-12-07 — GC1 Fix01 operator qualification / GC2 preview preparation
+
+Operator evidence (`Pasted text(20261207-173848).txt`): 37 autonomous tests and 8 disposable PostgreSQL tests passed; Django check and migration consistency passed. Official cached import 148.864 s, identical replay 13.619 s; all five report stages completed. GC1 enrichment rebuilt from SQL with `sql_reproduction=identical`, SHA-256 `dee91dc2c46a0323849a885247e307ff47094a9047fa60e3597f03950bea086e`. 13,939 released skills, 12,004 with candidates, 10,868 with detailed candidates, 1,928 context only, 2 task-context required and 5 ambiguous. 3,039 ISCO-linked occupations, 2,965 ETF context candidates and 3,038 signatures. Source-derived and AI candidate correctness are not expert certification. No production import or personal score activation.
+
+GC2 preview preparation: six pure unit tests passed for scoped candidate selection, duplicate native proof grouping, conflicting revisions, withdrawal precedence and strict normalized metrics. The internal helper is not a transport schema, admission authority, authorization service, ledger, or scoring policy. It is not connected to a runtime endpoint or scorer; caller must eventually verify native records and authorization under actual World scope. `_collect_metrics()` unchanged. Final GA/GB handoffs absent from available snapshot; actual admission, sharing, UI, integration and live two-World qualification remain open. No migration, data-plane or Smart Vote change.
+
+## 2026-12-07 — GC2 Preview operator receipt / GA and GB consumer contracts
+
+Operator GC2-Preview receipt: 6/6 autonomous tests passed, Worlds ownership passed, no database or score changed. GA handoff ZIP received (SHA256 `24aaa0e29a56ee5e2b844dc287acba7819dedbf65ebfb3787b29a17a07bfcfad`); GA Windows 14 targeted, 103 passed of 107 full-suite tests, 4 skipped. GB qualification/passation received (SHA256 `324bee8e07e814f3d5a9e9230184640004b79c371bc2798fa5d317d4e7f33529`); 32 unit, 37 PGlite passed (1 skip), 38 native PG passed. These are producer-side receipts, not a Konnaxion runtime integration test. GA is expressly a non-normative candidate/preview, not the pinned native Kristal v7 reader; GB current authorized task reads are not immutable historical retrieval.
+
+GC2-Contracts preparation: exact GA 0.2 and excerpt 0.1 schemas and synthetic fixtures copied from handoff; 10 new autonomous test cases, 53/53 cumulative offline tests, compilation and Worlds ownership passed. Tests with a lookup double do not prove actual catalogue resolution. Two new SQL fixture tests and official catalogue resolution of six GA and three GB identifiers supplied, not yet executed in preparation (no Django/PG/PowerShell). Internal inspection only; no HTTP route, persistence, authentication, disclosure, score or native admission. Same-revision raw-byte identity, independent experience revision lineage, explicit withdrawal gate, subject binding comparison and exact authorized Orgo task revision comparison implemented as internal checks. World dependency live receipt still required. No new scoring policy or native identity mapping fabricated.
+
+## 2026-12-07 — GC2-Contracts receipt and GC2a preparation
+
+Operator `Pasted text(20261207-184921).txt`: GC2-Contracts applied (11 files), 53 autonomous and 10 disposable PostgreSQL tests passed, official import 94.018 s, five synthetic GA experiences, six GA and three GB resolved identifiers, one matching excerpt; `native_admission=false`, `share_authorized=false`, `score_eligible=false`. Worlds ownership PASS; version 0.3.7 installed, dependency digest mismatch previously recorded. Owner explicitly defers packaging/dependency fingerprints until delivery, not runtime isolation/security checks.
+
+GC2a preparation: 59/59 autonomous tests (six new), Python compilation and Worlds ownership passed. Private local declaration model, migration and self-only scoped API implemented. Five disposable PostgreSQL/DRF tests prepared using actual Worlds scoped migrations and runtime with synthetic auth model/request fixtures; not executed in preparation (Django, PostgreSQL and PS7 unavailable). Production custom user, actual middleware, real Worlds, upgrade path and frontend remain unqualified. No live migration or personal data write. World clone physical-copy caveat is documented in the plan; no use with release publication/export of private rows until addressed by owner. Kristal native, consent, Lens scoring and Konfid runtime remain open; no change to existing scores or Smart Vote.
+
+
+## 2026-12-07 — GC2a operator receipt / fixture cleanup correction
+
+Operator `Pasted text(20261207-194838).txt`: preflight and 13-file application succeeded, 59 autonomous tests and 10 catalogue/contract SQL tests passed; Worlds ownership, Django checks and migrations through `ekoh.0004` passed. The first dossier scenario passed its test body but Django TransactionTestCase flush failed: the legacy `ekoh_smartvote.confidentiality_setting` FK references `public.auth_user`; subsequent setup failed on duplicate `fixture-owner`. Five dossier tests ran with nine errors overall; GC2a is not yet qualified. Fix01 changes only the disposable test fixture cleanup: remove temporary release schemas, make legacy auxiliary and public tables visible to the standard Django flush in a transaction-local search path, require both sides of the FK to be introspectable, and restore normal scope on exit. No production migration, grant, score, constraint, or Worlds runtime change. Operator rerun required; physical clone exclusion and full middleware qualification remain open.
+
+
+## 2026-12-07 — GC2a Fix01 receipt / GC2b preparation
+
+Operator `Pasted text(20261207-195728).txt`: Fix01 preflight and three-file application passed; 59 autonomous, 10 catalogue SQL and five private dossier SQL tests passed (74/74). Django checks, migrations and Worlds ownership passed. No production migration. Scope: disposable test identities and runtime/DRF fixture; not full middleware or clone export qualification.
+
+GC2b preparation: private competence declarations and self valuations, exact ESCO type resolution, optional current experience revision linkage, unverified external assertion/source/evidence/validation references, GA candidate citation and internal authorized-read comparison. 66 autonomous tests (seven new) and Worlds ownership passed. Four additional SQL/DRF fixture cases prepared (nine dossier tests total); SQL, Django and PS7 not available in preparation. No external issuer authentication, native Kristal admission, actual third-party valuation ingestion, grant, score, or Smart Vote effect. The internal adapter is not a public admission path; real external trust binding remains open. Existing physical clone/export caveat extends to the competence table. No production data written.
+
+## 2026-12-07 — GC2b receipt / GC2c preparation
+
+Operator `Pasted text(20261207-201347).txt`: GC2b 13-file preflight and application passed, 66 autonomous, 10 catalogue SQL and nine dossier/competence SQL tests passed (85/85); Django check, migration 0005 consistency and Worlds ownership passed. Disposable databases only. No native third-party attestation qualification implied.
+
+GC2c preparation: migration 0006 owner-issued exact-revision consent with named human recipient, explicit purpose/fields, mandatory start and expiration, optional existing organizational scope, terminal revocation, minimal recipient projections. Legacy rating disclosure unchanged. World resolver reused for both identities, no staff personal-data bypass. Five new pure tests, 71 cumulative autonomous tests, compile and Worlds ownership passed; five additional SQL/DRF fixture scenarios (14 dossier tests) prepared but not executed here (no Django, PostgreSQL or PS7). No score or Smart Vote activation, public profile exposure, source dereference, native admission or Konfid runtime. Real middleware/production custom user qualification still open; consent metadata itself is private and covered by the physical-clone/export caveat. Receipt expected 71 + 10 + 14 = 95 tests. Do not treat these prepared SQL tests as passed before operator receipt.
+
+## 2026-12-07 — GC2c receipt / GC2d preparation
+
+Operator `Pasted text(20261207-202435).txt`: GC2c preflight and 13-file application succeeded, 71 autonomous, 10 catalogue SQL and 14 private dossier/consent SQL tests passed (95/95). Django check, migration 0006 consistency and Worlds ownership passed. No production data, real middleware or clone/export qualification implied.
+
+GC2d preparation: explicitly versioned `ekoh.expertise-lens/1` owner-only reading of currently authorized self-assessments. Exact method, scale, unit, scalar range or ordinal calibration, age cutoff, candidate mapping mode and Q/E/F weights are declared. One contribution per ESCO URI, latest admissible observation per axis, conflicting same-date measurements unresolved, all three axes required, equal-URI mean per exact installed domain, no automatic ancestor credit. Reuses the arithmetic extracted from the existing multidimensional scorer; no new canonical scoring engine, no legacy score writes, no recalc job changes or Smart Vote eligibility. Selection is bounded and re-authorized for each request, no derived cache. Returns source revision/consent refs, authorized valuations, mapping paths, normalized dimensions, policy/content digests and reading date. A self-assessed reading is not verified evidence nor a canonical score. No persisted Lens registry or reading archive yet. No external authority admission. Existing grant DTO activates only applicable private calculation permission, not rating publication. 78 autonomous tests (seven new) and Worlds ownership passed; three new SQL/DRF fixture tests prepared (17 dossier tests total), not run here. Expected 78 + 10 + 17 = 105. Django, PostgreSQL and PS7 unavailable in preparation. Real middleware, Kristal/Konfid, physical clone exclusion and integrated qualification remain open.
+
+## 2026-12-07 — GC2d receipt / GC2e preparation
+
+Operator `Pasted text(20261207-211857).txt`: GC2d 12-file preflight/application passed, 78 autonomous, 10 catalogue SQL and 17 dossier/consent/Lens SQL tests passed (105/105). Worlds ownership, Django checks and migration consistency passed, on disposable databases only. No native external admission or actual middleware qualification implied.
+
+GC2e preparation: private exact-reference discovery and Lens domain filtering for named recipients in the current WorldRelease. Only current authorized projections are grouped, ranked, counted and paginated; no index of private profiles or cached scores. Explicit external competence calculation permission is now allowed, but domain search requires matching discovery permission for the same subject, resource, revision, recipient and optional organization scope. Owner self reading remains self-only; Smart Vote processing remains disabled. Anonymous subjects excluded; pseudonym subjects receive an audience/release-local opaque alias, not uid/username. Five new pure tests (83 cumulative) and Worlds ownership passed; four additional SQL/DRF scenarios prepared (21 dossier tests, 10 catalogue tests, 114 expected total). Python compilation and local overlay checks passed; Django/PostgreSQL/PS7 unavailable in preparation. No new migration, no real data writes, no delivery fingerprint check. No group/inter-World discovery, native verified assertions or Konfid runtime. Real-host middleware and physical clone/export exclusion remain open; discovery is not invitation/assignment or a certification decision.
+
+
+## EkoH GC2f — Personal workspace (2026-12-07)
+
+GC2e operator qualification: 83 autonomous, 10 catalogue PostgreSQL, 21 dossier PostgreSQL, 114/114; ownership PASS. GC2f adds `/ekoh/personal` to the existing Next.js / Ant Design EkoH navigation (FR/EN), with owner-only dossier editing, exact revision history, typed ESCO selection, evidence citations, self-assessments, scoped consent/revocation, two on-demand personal Lens readings and authorized discovery. `GET me/context/` exposes only the authenticated subject and exact active WorldRelease through `personal_scope`; no new identity directory, no migration. No personal query cache or browser persistence. Snapshots are not live results.
+
+Preparation: 83 autonomous tests, 8 frontend serializer checks, six frontend payloads accepted by actual Python validators, isolated strict TypeScript check of contract helpers, TSX syntax, i18n and Worlds ownership PASS. Full project TypeScript compilation requires the installed frontend dependencies; browser, real HTTP/auth middleware and new PostgreSQL context scenario pending operator qualification. No native attestation, Konfid activation, audience groups or inter-World sharing. Existing physical private data clone/export issue remains open.
+
+
+### GC3a — Permanent EkoH qualification entry point
+
+`powershell` 7: `& ./scripts/Test-EkoH.ps1 -Suite All` runs the GC2f cumulative regression suite; the backend suite always uses a disposable local PostgreSQL container, the frontend suite uses installed dependencies, and the contracts suite checks actual frontend payloads against backend validators. No live import, deployment, migration, Git operation, or release fingerprint is requested. KonnaxionDiag campaign `ekoh-validation` delegates to these same suites in N02/N03/N04. GC2f operator report (2026-12-07): 83 offline, 32 PostgreSQL, 8 frontend and 6 payload checks passed; 9772 leaves per language, 124 route keys. The new orchestration remains to be qualified in the operator environment. HTTP with real middleware, browser workflows, physical private-data clone exclusion, native external evidence and Konfid remain open.
+
+
+## 2026-12-07 — EkoH GC3b: HTTP integration gate (prepared, execution pending)
+
+GC3a user-local evidence: KonnaxionDiag 4.2.5 `ekoh-validation` run
+`20261207T232830Z-f69f16b7`, N00/N02/N03/N04 PASS; seven diagnostic tests
+passed. The permanent runner now also executes `test_ekoh_http` under dedicated
+`http_qualification_settings` in the same disposable local PostgreSQL 16
+container. Existing 83 offline, 10 catalogue and 22 dossier SQL scenarios remain.
+
+GC3b adds three integrated Django-client scenarios, with actual `users.User`,
+DB-backed sessions, Django CSRF, DRF SessionAuthentication, real EkoH URLs,
+Worlds resolver/middleware, and two schema pairs provisioned by Worlds. The
+fixture mounts only the EkoH and Worlds runtime route modules on the canonical
+and legacy path shapes, not the whole host URL tree. Its CSRF bootstrap endpoint
+is fixture-only. Tests cover malformed input, denied requests, View As, private
+response caching, source revision and consent changes, discovery, Lens reading,
+no global fallback (including stale positive schema-readiness cache), and
+unchanged existing Smart Vote weight and vote row counts after EkoH operations.
+No mocked World access decision, forced DRF authentication, runtime injection,
+real users, real source data, or production database access. Non-human existing
+sessions are intentionally created by Django force_login to test dossier denial,
+not to qualify the login policy. Migration-ledger identity/canaries are normal
+World runtime requirements, not delivery artifact fingerprint checks.
+
+Status: implementation prepared; Python compilation, 83 offline tests and
+Worlds ownership check passed in the preparation environment. HTTP SQL tests
+remain unexecuted there (Django/PostgreSQL unavailable). A successful local
+KonnaxionDiag run is required before declaring GC3b qualified. This does not
+qualify full host URL routing, external OIDC/MFA, reverse proxy, browser behavior,
+physical private-data clone/export isolation, native Kristal admission, or Konfid.
+No application behavior, migrations or Worlds source changed in this lot.
+
+
+### GC3b-Fix01 — strict HTTP JSON parsing (local qualification pending)
+
+User-local GC3b run `20261207T235028Z-35c4a307`: N00/N03/N04 PASS;
+N02: catalogue 10/10, dossier 22/22, HTTP 2/3. The end-to-end
+scenario failed at the first POST expertise reading with 400
+`json_size_limit`, before consent or score evaluation. A valid small Lens
+payload is not oversized. DRF session CSRF can access `request.POST`,
+which invokes DRF parsing before the view reads the stream. The previous
+manual second read can therefore observe an empty body. Fix01 registers a
+strict bounded JSON parser on PrivateDossierView and reuses `request.data`
+for all five JSON write/read commands. The original `parse_json` limits,
+duplicate-key and nonfinite-number checks remain; no permission, consent,
+Lens semantics, CSRF or database changes. Empty bodies remain refused.
+Added a fourth HTTP scenario for both POST endpoints, including valid
+session requests, missing CSRF, duplicate keys, nonfinite values, oversized
+JSON and unsupported content types. Existing end-to-end assertions are
+unchanged. Permanent KonnaxionDiag N02 runs the same test module, now four
+HTTP scenarios. Runtime confirmation on user-local disposable PostgreSQL
+is still required; this environment has no Django/DRF/PostgreSQL.
+
+
+## GC3c — Physical clone row isolation (local qualification pending)
+
+GC3b-Fix01: user-local campaign `20261208T002857Z-84754d5f`, all four
+levels PASS. GC3c changes the canonical sibling Worlds clone engine first,
+then marks ExperienceRevision, CompetenceRevision and ExperienceConsent
+as `worlds_clone_rows = False`. Their schemas are still provisioned normally;
+no rows (including historical, withdrawn or revoked records) are transferred
+by fork, snapshot, restore or rollback. Source rows remain untouched; the
+private dossier of each new release starts empty. The host private dossier
+refuses access with an older engine that does not expose the policy.
+Two permanent HTTP-settings PostgreSQL tests exercise physical counts across
+four clone paths, ordinary taxonomy copying, dirty targets and cross-plane FK
+conflicts. No migrations or delivery locks. This does not purge pre-existing
+physical copies, change the visibility of an existing release, or certify
+external backups, raw SQL exports, arbitrary host seed fixtures or other
+products' personal tables. Do not use real personal data until qualification
+passes and all clone-capable processes have been updated/restarted. Existing
+release data remains scoped to its original release; no automatic migration.

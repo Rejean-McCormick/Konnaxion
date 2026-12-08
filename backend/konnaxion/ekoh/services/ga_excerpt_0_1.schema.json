@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kristal EkoH \u2014 non-authorizing excerpt preview",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "state_ref",
+    "revision",
+    "subject_ref",
+    "esco_release",
+    "synthetic",
+    "format",
+    "experiences"
+  ],
+  "properties": {
+    "state_ref": {
+      "type": "string",
+      "pattern": "^urn:kristal:state:[a-z0-9][a-z0-9-]*$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "subject_ref": {
+      "$ref": "#/$defs/reference"
+    },
+    "esco_release": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "format": {
+      "const": "arketype.kristal-ekoh.excerpt-preview/0.1"
+    },
+    "experiences": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "experience_ref",
+          "revision",
+          "semantic_refs",
+          "performance_state"
+        ],
+        "properties": {
+          "experience_ref": {
+            "$ref": "#/$defs/reference"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "semantic_refs": {
+            "$ref": "#/$defs/esco_refs"
+          },
+          "performance_state": {
+            "enum": [
+              "declared",
+              "assigned",
+              "performed_claimed",
+              "contribution_unknown"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "reference": {
+      "type": "string",
+      "pattern": "^urn:[^\\s]+$",
+      "maxLength": 512
+    },
+    "esco_refs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "occupation_refs",
+        "skill_refs",
+        "knowledge_refs"
+      ],
+      "properties": {
+        "occupation_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^http://data\\.europa\\.eu/esco/occupation/[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$"
+          }
+        },
+        "skill_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^http://data\\.europa\\.eu/esco/skill/[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$"
+          }
+        },
+        "knowledge_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^http://data\\.europa\\.eu/esco/skill/[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$"
+          }
+        }
+      }
+    }
+  }
+}

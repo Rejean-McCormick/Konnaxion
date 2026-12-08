@@ -22,9 +22,10 @@ from konnaxion.ekoh.models.scores import UserExpertiseScore
 from konnaxion.ekoh.models.taxonomy import ExpertiseCategory
 from konnaxion.worlds.services.cache import require_world_cache_scope_token
 
+from .score_math import AXES, combine_normalized_axes
+
 LOGGER = logging.getLogger(__name__)
 
-AXES = ("quality", "expertise", "frequency")
 ZERO = Decimal("0")
 ONE = Decimal("1")
 HUNDRED = Decimal("100")
@@ -119,10 +120,7 @@ def _compute_user_domain_score_core(
     normalized = {axis: _normalise_metric(metrics[axis]) for axis in AXES}
     axis_weights = _normalised_axis_weights()
 
-    score = sum(
-        axis_weights[axis] * normalized[axis]
-        for axis in AXES
-    ).quantize(Decimal("0.0001"))
+    score = combine_normalized_axes(normalized, axis_weights)
 
     if flush:
         # raw_score remains an explainable aggregate of normalized evidence

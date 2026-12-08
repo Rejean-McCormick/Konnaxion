@@ -12,6 +12,7 @@ import React from 'react';
 import type { Route } from './types';
 
 export const EKOH_ROUTES = {
+  personal: '/ekoh/personal',
   dashboard: '/ekoh/dashboard',
   score: '/ekoh/overview-analytics/current-ekoh-score',
   expertise: '/ekoh/expertise-areas/view-current-expertise',
@@ -64,6 +65,8 @@ const influenceGroup: Route = {
   ],
 };
 
-const routes: Route[] = [overview, reputationGroup, influenceGroup];
+const personal: Route = { path: EKOH_ROUTES.personal, name: 'My EkoH', labelKey: 'navigation.ekohPersonal', icon: <DeploymentUnitOutlined /> };
+
+const routes: Route[] = [overview, personal, reputationGroup, influenceGroup];
 
 export default routes;

@@ -2,8 +2,10 @@
 'use client';
 
 import { useLanguage } from '@/context/LanguageContext';
-import { Alert, Card, Col, Empty, List, Progress, Row, Space, Statistic, Tag, Typography } from 'antd';
+import { Alert, Button, Card, Col, Empty, List, Progress, Row, Space, Statistic, Tag, Typography } from 'antd';
 import React from 'react';
+import Link from 'next/link';
+import { useWorld } from '@/context/WorldContext';
 
 import EkohPageShell from '@/app/ekoh/EkohPageShell';
 import useReputationEvents from '@/hooks/useReputationEvents';
@@ -17,6 +19,7 @@ function percent(score: number): number {
 
 export default function EkohDashboard(): JSX.Element {
   const { t: i18nT } = useLanguage();
+  const { href } = useWorld();
   const { data, isLoading, isError, error } = useReputationEvents();
   const profile = data?.ekohProfile ?? null;
   const expertise = profile?.expertise ?? [];
@@ -25,6 +28,7 @@ export default function EkohDashboard(): JSX.Element {
   return (
     <EkohPageShell
       title={i18nT("ui.ekoh.dashboard.ekohDashboard")}
+      primaryAction={<Link href={href("/ekoh/personal")}><Button type="primary">{i18nT("ui.ekoh.personal.title")}</Button></Link>}
       subtitle={i18nT("ui.ekoh.dashboard.domainSpecificExpertiseAndTrustContextUsed")}
     >
       {isError && (

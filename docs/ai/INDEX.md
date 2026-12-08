@@ -208,7 +208,7 @@ Logical Korum concepts may be physically implemented inside `konnaxion.ethikos`;
 
 ### Start here
 
-- `docs/Technical-Reference/EkoH Smart Vote/EkoH - ESCO and Kristal EkoH - Implementation Plan.md` — candidate personal extension and implemented source preflight, RDF projection and reference catalogue API; disposable PostgreSQL import/search qualified before Fix02; real World qualification pending; not a personal admission contract.
+- `docs/Technical-Reference/EkoH Smart Vote/EkoH - ESCO and Kristal EkoH - Implementation Plan.md` — candidate personal extension and implemented source preflight, RDF projection and reference catalogue API; disposable PostgreSQL import/search/cache/replay qualified through Fix02; real World qualification pending; not a personal admission contract.
 
 - `docs/Technical-Reference/EkoH Smart Vote/EkoH and Smart Vote - Technical Specification.md`
 - `docs/Technical-Reference/BOUNDARIES_AND_OWNERSHIP.md`
@@ -225,7 +225,7 @@ Important current areas include:
 - `backend/konnaxion/ekoh/views/`
 - `backend/konnaxion/ekoh/tasks/`
 
-- `backend/konnaxion/ekoh/catalog/esco_source.py` — implemented source preflight only; `tests/test_esco_source.py` verifies it. For the target skills model and boundaries, use the data model, system overview and technical specification; for actual evidence use `QUALIFICATION_STATUS.md`. No native Kristal v11 admission, SQL catalogue or skills discovery exists yet.
+- `backend/konnaxion/ekoh/catalog/` — source preflight, projection/cache, SQL reference catalogue; GC1a adds typed search, `navigation.py` and `domains.py` for reference relations and direct ISCED-F candidates (disposable SQL qualified); GC1b adds `indirect.py` for bounded indirect candidates and coverage (new SQL qualification pending). For target experience and boundaries use the implementation plan and canonical specifications; evidence is in `QUALIFICATION_STATUS.md`. No personal experience admission, sharing or people discovery in GC1a.
 
 ### Verification
 
@@ -552,3 +552,10 @@ historical document conflicts with current source?
 → do not reconcile silently
 → establish authority first
 ```
+### EkoH ETF occupation context (GC1-ETF)
+
+- `backend/konnaxion/ekoh/catalog/etf_2022_source.md`, `etf_2022.csv`, `etf.py`, `occupation_context.py`: source-backed ISCO-08 / ISCED-F 2013 broad context; see implementation plan and qualification ledger. Separate contextual reach from compatible direct/indirect paths. No automatic expertise, free enrichment deferred.
+
+### EkoH GC1-enrichment (second pass)
+
+- `catalog/semantic_enrichment.py`, `family_proposals_1_2_1.json`, `enrichment_service.py`, `enrichment_1_2_1.json.gz`: reference-only candidate bridge, source identity and exact SQL reproduction; see implementation plan and qualification ledger. `mode=enriched` is opt-in; no candidate implies expertise or score.

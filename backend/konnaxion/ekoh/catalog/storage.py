@@ -139,7 +139,21 @@ def _locale(value):
     return value.split('-')[0]
 
 
-def search_catalogue(*, query, locale='fr', version=None, limit=25, offset=0):
+def select_version(cursor, version):
+    """Resolve one immutable release for an entire read operation."""
+    if version:
+        cursor.execute('SELECT version FROM public.ekoh_catalog_release WHERE version=%s', [version])
+    else:
+        cursor.execute('SELECT version FROM public.ekoh_catalog_release WHERE active')
+    selected = cursor.fetchone()
+    if not selected:
+        if version:
+            raise UnknownCatalogueVersion('Unknown ESCO catalogue version')
+        raise CatalogueUnavailable('No active ESCO catalogue')
+    return selected[0]
+
+
+def search_catalogue(*, query, locale='fr', version=None, limit=25, offset=0, kind='skill'):
     """Public vocabulary only; exact URI, preferred exact, alternative exact, prefix.
 
     Use an explicit returned version for subsequent pages; no cross-World lookup.
@@ -152,6 +166,20 @@ def search_catalogue(*, query, locale='fr', version=None, limit=25, offset=0):
         raise ValueError('Invalid query or pagination')
     if offset and not version:
         raise ValueError('Explicit version required for subsequent pages')
+    if kind not in ('skill', 'know-how', 'knowledge', 'occupation'):
+        raise ValueError('Unknown catalogue kind')
+    # Legacy skill search includes both knowledge and know-how. Refined filters
+    # require an unambiguous source skillType; no inference from labels.
+    kind_sql = 'c.kind=%s'
+    kind_params = ['occupation' if kind == 'occupation' else 'skill']
+    if kind in ('knowledge', 'know-how'):
+        kind_sql += """ AND EXISTS (SELECT 1 FROM public.ekoh_catalog_edge e
+            WHERE e.concept_id=c.id AND e.predicate=%s AND e.target=%s)
+            AND NOT EXISTS (SELECT 1 FROM public.ekoh_catalog_edge e
+            WHERE e.concept_id=c.id AND e.predicate=%s AND e.target<>%s)"""
+        predicate = 'http://data.europa.eu/esco/model#skillType'
+        target = 'http://data.europa.eu/esco/skill-type/' + ('knowledge' if kind == 'knowledge' else 'skill')
+        kind_params += [predicate, target, predicate, target]
     uri_query = query.startswith(('http://', 'https://'))
     norm = normalize(query)
     if not uri_query and (not norm or len(norm) > 128):
@@ -160,25 +188,16 @@ def search_catalogue(*, query, locale='fr', version=None, limit=25, offset=0):
     prefix = norm.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_') + '%'
     with connection.cursor() as cursor:
         _ready(cursor)
-        if version:
-            cursor.execute('SELECT version FROM public.ekoh_catalog_release WHERE version=%s', [version])
-        else:
-            cursor.execute('SELECT version FROM public.ekoh_catalog_release WHERE active')
-        selected = cursor.fetchone()
-        if not selected:
-            if version:
-                raise UnknownCatalogueVersion('Unknown ESCO catalogue version')
-            raise CatalogueUnavailable('No active ESCO catalogue')
-        version = selected[0]
+        version = select_version(cursor, version)
         if uri_query:
-            matches = 'SELECT id, 0 AS rank FROM public.ekoh_catalog_concept WHERE release_id=%s AND kind=\'skill\' AND uri=%s'
-            params = [version, query]
+            matches = f'SELECT c.id, 0 AS rank FROM public.ekoh_catalog_concept c WHERE c.release_id=%s AND {kind_sql} AND c.uri=%s'
+            params = [version, *kind_params, query]
         else:
-            matches = '''SELECT c.id, min(CASE WHEN t.normalized=%s AND t.kind='preferred' THEN 1 WHEN t.normalized=%s AND t.kind='alternative' THEN 2 ELSE 3 END) AS rank
+            matches = f'''SELECT c.id, min(CASE WHEN t.normalized=%s AND t.kind='preferred' THEN 1 WHEN t.normalized=%s AND t.kind='alternative' THEN 2 ELSE 3 END) AS rank
                 FROM public.ekoh_catalog_concept c JOIN public.ekoh_catalog_term t ON t.concept_id=c.id
-                WHERE c.release_id=%s AND c.kind='skill' AND c.status='released' AND t.locale=%s AND t.kind IN ('preferred','alternative') AND t.search_key LIKE %s ESCAPE chr(92)
+                WHERE c.release_id=%s AND {kind_sql} AND c.status='released' AND t.locale=%s AND t.kind IN ('preferred','alternative') AND t.search_key LIKE %s ESCAPE chr(92)
                 GROUP BY c.id'''
-            params = [norm, norm, version, locale, prefix]
+            params = [norm, norm, version, *kind_params, locale, prefix]
         # Immutable versions ensure stable ordering and pagination without leaking person data.
         cursor.execute(f'''WITH matches AS ({matches})
             SELECT c.uri,c.status,m.rank,label.value,label.locale

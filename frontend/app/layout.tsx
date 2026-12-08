@@ -3,6 +3,11 @@
 import type { Metadata } from 'next';
 
 import '@/styles/tailwind.css';
+import '@/design/facet/dist/tokens.css';
+import '@/design/facet/components/facet-workspace.css';
+import '@/design/facet/components/facet-shared.css';
+import '@/design/facet/adapters/react/facet-tailwind-compat.css';
+import '@/styles/theme-profiles.css';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { WorldProvider } from '@/context/WorldContext';
@@ -31,8 +36,8 @@ export default async function RootLayout({
   const language = await getServerLanguage();
 
   return (
-    <html lang={LANGUAGE_LOCALES[language]}>
-      <body className="min-h-screen bg-neutral-50 antialiased">
+    <html lang={LANGUAGE_LOCALES[language]} className="koa-facet-workspace" suppressHydrationWarning>
+      <body className="min-h-screen antialiased">
         <AppFreshnessProvider>
           <LanguageProvider initialLanguage={language}>
             <ThemeProvider>

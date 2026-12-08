@@ -41,7 +41,8 @@ const ResponsiveHeader = styled(Header)`
     line-height: normal;
     container-type: inline-size;
     background: var(--ant-color-bg-container);
-    box-shadow: var(--ant-box-shadow-secondary);
+    box-shadow: none;
+    border-bottom: 1px solid var(--koa-line);
   }
 `;
 
@@ -355,7 +356,7 @@ export default function HeaderBar({
   );
 
   return (
-    <ResponsiveHeader>
+    <ResponsiveHeader className="facet-workspace-topbar">
       <NavBar>
         <div onClick={handleToggle} style={{ cursor: 'pointer', marginRight: 4 }}>
           {collapsed ? (

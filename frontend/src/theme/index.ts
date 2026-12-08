@@ -9,6 +9,10 @@ import neonCircuitTheme from "./theme06";
 import candyCarnivalTheme from "./theme07";
 import mauveAuroraTheme from "./theme08";
 import type { Theme, ThemeId } from "./types";
+import { facetColors } from '@/design/facet/adapters/react/FacetAntd';
+
+export const facetLightTheme: Theme = { id: 'facetLight', name: 'Facet Light', label: 'Facet Light', icon: '☀️', isDark: false, colors: facetColors('light') };
+export const facetDarkTheme: Theme = { id: 'facetDark', name: 'Facet Dark', label: 'Facet Dark', icon: '🌙', isDark: true, colors: facetColors('dark') };
 
 export const allThemes: Theme[] = [
   sandstoneTheme,
@@ -19,6 +23,8 @@ export const allThemes: Theme[] = [
   neonCircuitTheme,
   candyCarnivalTheme,
   mauveAuroraTheme,
+  facetLightTheme,
+  facetDarkTheme,
 ];
 
 export const defaultTheme = sandstoneTheme;
@@ -32,6 +38,8 @@ export const themeById: Record<ThemeId, Theme> = {
   neonCircuit: neonCircuitTheme,
   candyCarnival: candyCarnivalTheme,
   mauveAurora: mauveAuroraTheme,
+  facetLight: facetLightTheme,
+  facetDark: facetDarkTheme,
 };
 
 export {

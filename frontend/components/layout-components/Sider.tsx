@@ -15,7 +15,8 @@ const FixedSider = styled(Sider)`
   height: 100vh;
   position: fixed;
   left: 0;
-  box-shadow: var(--ant-box-shadow-secondary, 2px 0 6px rgba(0, 21, 41, 0.35));
+  box-shadow: none;
+  border-inline-end: 1px solid var(--koa-line);
   transition: background 0.3s ease;
 
   @media (max-width: 575.98px) {
@@ -36,6 +37,7 @@ export default function SiderWrapper({
 }: Props) {
   return (
     <FixedSider
+      className="facet-workspace-sider"
       trigger={null}
       width={256}
       collapsible

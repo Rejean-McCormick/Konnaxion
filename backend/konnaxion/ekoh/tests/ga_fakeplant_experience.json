@@ -1,0 +1,202 @@
+{
+  "format": "arketype.kristal-ekoh.experience-candidate/0.2",
+  "state_ref": "urn:kristal:state:fakeplant-demo-karim-ekoh-experience",
+  "revision": 1,
+  "subject_ref": "urn:fakeplant:demo:karim",
+  "esco_release": "1.2.1",
+  "synthetic": true,
+  "experiences": {
+    "urn:fakeplant:demo:experience:wiring": {
+      "revision": 1,
+      "asserted_by": "urn:fakeplant:demo:karim",
+      "asserted_on": "2026-12-05",
+      "context": {
+        "kind": "employment",
+        "conditions": "Atelier de maintenance, selon les consignes locales.",
+        "organization_ref": "urn:fakeplant:demo:employer",
+        "organization_label": "FakePlant",
+        "department": "Maintenance industrielle",
+        "role_ref": "urn:fakeplant:demo:role:maintenance",
+        "role_title": "Électricien industriel"
+      },
+      "task": "Installer le câblage basse tension de machines industrielles.",
+      "contribution": "Installation personnelle déclarée.",
+      "performance_state": "performed_claimed",
+      "semantic_refs": {
+        "occupation_refs": [
+          "http://data.europa.eu/esco/occupation/5df63943-f1bc-4438-90f1-92768a7a23c8"
+        ],
+        "skill_refs": [
+          "http://data.europa.eu/esco/skill/fd60bbcc-c3b6-4fa5-936c-eef5ae0a2d44"
+        ],
+        "knowledge_refs": [
+          "http://data.europa.eu/esco/skill/c8ac1986-38fa-43b2-89dc-50a4beeb420e"
+        ]
+      },
+      "provenance_refs": [
+        "urn:fakeplant:demo:employer"
+      ],
+      "evidence_refs": [],
+      "validation_refs": [],
+      "valuations": [
+        {
+          "dimension": "mastery",
+          "value_semantics": "ordinal",
+          "value_state": "known",
+          "assessed_by": "urn:fakeplant:demo:karim",
+          "assessed_on": "2026-12-05",
+          "basis": "self_assessed",
+          "context": "Contexte de cette tâche fictive.",
+          "value": "autonomous",
+          "method": "synthetic self report",
+          "scale": "urn:fakeplant:demo:scale:descriptive:v0.1"
+        },
+        {
+          "dimension": "complexity",
+          "value_semantics": "ordinal",
+          "value_state": "not_measured",
+          "assessed_by": "urn:fakeplant:demo:karim",
+          "assessed_on": "2026-12-05",
+          "basis": "self_assessed",
+          "context": "Contexte de cette tâche fictive."
+        },
+        {
+          "dimension": "ability_to_teach",
+          "value_semantics": "boolean",
+          "value_state": "unknown",
+          "assessed_by": "urn:fakeplant:demo:karim",
+          "assessed_on": "2026-12-05",
+          "basis": "self_assessed",
+          "context": "Contexte de cette tâche fictive."
+        }
+      ]
+    },
+    "urn:fakeplant:demo:experience:inventory": {
+      "revision": 1,
+      "asserted_by": "urn:fakeplant:demo:karim",
+      "asserted_on": "2026-12-05",
+      "context": {
+        "kind": "employment",
+        "conditions": "Atelier de maintenance, selon les consignes locales.",
+        "organization_ref": "urn:fakeplant:demo:employer",
+        "organization_label": "FakePlant",
+        "department": "Maintenance industrielle",
+        "role_ref": "urn:fakeplant:demo:role:maintenance",
+        "role_title": "Électricien industriel"
+      },
+      "task": "Gérer l’inventaire de pièces de maintenance.",
+      "contribution": "Tenue de l’inventaire déclarée.",
+      "performance_state": "performed_claimed",
+      "semantic_refs": {
+        "occupation_refs": [
+          "http://data.europa.eu/esco/occupation/5df63943-f1bc-4438-90f1-92768a7a23c8"
+        ],
+        "skill_refs": [
+          "http://data.europa.eu/esco/skill/ab6265f2-a9bf-49e8-a9a5-67cbab4de38b"
+        ],
+        "knowledge_refs": []
+      },
+      "provenance_refs": [
+        "urn:fakeplant:demo:employer"
+      ],
+      "evidence_refs": [],
+      "validation_refs": [],
+      "valuations": []
+    },
+    "urn:fakeplant:demo:experience:team": {
+      "revision": 1,
+      "asserted_by": "urn:fakeplant:demo:karim",
+      "asserted_on": "2026-12-05",
+      "context": {
+        "kind": "employment",
+        "conditions": "Atelier de maintenance, selon les consignes locales.",
+        "organization_ref": "urn:fakeplant:demo:employer",
+        "organization_label": "FakePlant",
+        "department": "Maintenance industrielle",
+        "role_ref": "urn:fakeplant:demo:role:maintenance",
+        "role_title": "Électricien industriel"
+      },
+      "task": "Coordonner une équipe de maintenance.",
+      "contribution": "Contribution individuelle non établie.",
+      "performance_state": "contribution_unknown",
+      "semantic_refs": {
+        "occupation_refs": [
+          "http://data.europa.eu/esco/occupation/5df63943-f1bc-4438-90f1-92768a7a23c8"
+        ],
+        "skill_refs": [
+          "http://data.europa.eu/esco/skill/cb668e89-6ef5-4ff3-ab4a-506010e7e70b"
+        ],
+        "knowledge_refs": []
+      },
+      "provenance_refs": [
+        "urn:fakeplant:demo:employer"
+      ],
+      "evidence_refs": [],
+      "validation_refs": [],
+      "valuations": []
+    },
+    "urn:fakeplant:demo:experience:community-inventory": {
+      "revision": 1,
+      "asserted_by": "urn:fakeplant:demo:karim",
+      "asserted_on": "2026-12-05",
+      "context": {
+        "kind": "volunteering",
+        "conditions": "Activité bénévole de quartier."
+      },
+      "task": "Gérer les stocks d’un événement communautaire.",
+      "contribution": "Suivi bénévole déclaré.",
+      "performance_state": "performed_claimed",
+      "semantic_refs": {
+        "occupation_refs": [],
+        "skill_refs": [
+          "http://data.europa.eu/esco/skill/ab6265f2-a9bf-49e8-a9a5-67cbab4de38b"
+        ],
+        "knowledge_refs": []
+      },
+      "provenance_refs": [
+        "urn:fakeplant:demo:source:community"
+      ],
+      "evidence_refs": [],
+      "validation_refs": [],
+      "valuations": []
+    },
+    "urn:fakeplant:demo:experience:camera": {
+      "revision": 1,
+      "asserted_by": "urn:fakeplant:demo:karim",
+      "asserted_on": "2026-12-05",
+      "context": {
+        "kind": "volunteering",
+        "conditions": "Activité bénévole de quartier."
+      },
+      "task": "Filmer des matchs de quartier.",
+      "contribution": "Réalisation personnelle déclarée.",
+      "performance_state": "performed_claimed",
+      "semantic_refs": {
+        "occupation_refs": [],
+        "skill_refs": [
+          "http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798"
+        ],
+        "knowledge_refs": []
+      },
+      "provenance_refs": [
+        "urn:fakeplant:demo:source:community"
+      ],
+      "evidence_refs": [],
+      "validation_refs": [],
+      "valuations": [
+        {
+          "dimension": "mastery",
+          "value_semantics": "ordinal",
+          "value_state": "known",
+          "assessed_by": "urn:fakeplant:demo:karim",
+          "assessed_on": "2026-12-05",
+          "basis": "self_assessed",
+          "context": "Contexte de cette tâche fictive.",
+          "value": "autonomous",
+          "method": "synthetic self report",
+          "scale": "urn:fakeplant:demo:scale:descriptive:v0.1"
+        }
+      ]
+    }
+  }
+}

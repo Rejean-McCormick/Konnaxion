@@ -11,11 +11,13 @@ import React, {
   useEffect,
   useLayoutEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react'
 
 import { useLanguage } from '@/context/LanguageContext'
-import { defaultTheme, themeById } from '@/theme'
+import { allThemes, defaultTheme, themeById } from '@/theme'
+import { konnaxionThemeConfig, profileCssVariables } from '@/theme/profile'
 import type { ThemeColors, ThemeId, Theme as ThemeModel } from '@/theme/types'
 
 /** Theme ids from the registry */
@@ -39,11 +41,12 @@ type TokenBag = ThemeColors & {
 }
 
 /** Custom CSS variables to export on <html> */
-const cssVars = ['bgMain', 'bgLight', 'bgDark', 'textMain', 'accent', 'brand', 'brandText'] as const
+const cssVars = ['bgMain', 'bgLight', 'bgDark', 'textMain', 'brand', 'brandText'] as const
 type CssVarKey = (typeof cssVars)[number]
 
 /** All known theme keys from the registry */
 const THEME_KEYS = Object.keys(themeById) as ThemeType[]
+const PROFILE_KEYS = allThemes.map(t => t.id)
 
 interface ThemeContextProps {
   token: Readonly<Partial<TokenBag>>
@@ -62,19 +65,14 @@ export const useTheme = (): ThemeContextProps => {
   return ctx
 }
 
-/** Strip keys whose value is an empty object */
-const pruneEmptyObjects = <T extends Record<string, unknown>>(obj: T): T =>
-  Object.fromEntries(
-    Object.entries(obj).filter(
-      ([, v]) => v && (typeof v !== 'object' || Object.keys(v).length > 0),
-    ),
-  ) as T
-
 export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const { language } = useLanguage()
 
   /** Current theme id */
   const [themeType, setThemeType] = useState<ThemeType>(defaultTheme.id)
+
+  const [restored, setRestored] = useState(false)
+  const projectedKeys = useRef<string[]>([])
 
   /** Restore from localStorage on client */
   useLayoutEffect(() => {
@@ -86,6 +84,8 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       }
     } catch {
       // Storage unavailable: ignore
+    } finally {
+      setRestored(true)
     }
   }, [])
 
@@ -135,11 +135,19 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
 
     // data-theme attribute
     html.setAttribute('data-theme', themeType)
+    html.dataset.koaTheme = currentTheme.isDark ? 'dark' : 'light'
+    html.classList.toggle('dark', currentTheme.isDark)
     html.style.colorScheme = currentTheme.isDark ? 'dark' : 'light'
 
     // Normalized classes
     THEME_KEYS.forEach(k => html.classList.remove(`theme-${k}`))
     html.classList.add(`theme-${themeType}`)
+
+    // Remove the previous personal projection before applying the next one.
+    projectedKeys.current.forEach(key => html.style.removeProperty(key))
+    const projection = profileCssVariables(currentTheme)
+    Object.entries(projection).forEach(([key, value]) => html.style.setProperty(key, value))
+    projectedKeys.current = Object.keys(projection)
 
     // Custom CSS variables
     const cssValues: Record<CssVarKey, string | undefined> = {
@@ -147,7 +155,6 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       bgLight: tokenBag.bgLight,
       bgDark: tokenBag.bgDark,
       textMain: tokenBag.textMain,
-      accent: tokenBag.accent,
       brand: tokenBag.brand,
       brandText: tokenBag.textOnBrand,
     }
@@ -161,132 +168,36 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         html.style.removeProperty(name)
       }
     })
-  }, [currentTheme.isDark, themeType, tokenBag])
+  }, [currentTheme, themeType, tokenBag])
 
-  /** Persist current theme id */
+  /** Persist only after storage restoration; never overwrite an unread preference. */
   useEffect(() => {
-    if (typeof window === 'undefined') return
+    if (!restored || typeof window === 'undefined') return
     try {
       localStorage.setItem('themeType', themeType)
     } catch {
       // Storage unavailable: ignore
     }
-  }, [themeType])
+  }, [themeType, restored])
 
   /** Cycle through themes in THEME_KEYS order */
   const cycleTheme = () => {
-    const keys = THEME_KEYS.length > 0 ? THEME_KEYS : ([defaultTheme.id] as ThemeType[])
+    const keys = PROFILE_KEYS
     const idx = keys.indexOf(themeType)
     const next = keys[(idx + 1) % keys.length] ?? defaultTheme.id
     setThemeType(next)
   }
 
-  /** Light vs dark algorithm for AntD */
-  const algorithm =
-    currentTheme.isDark ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm
-
-  /** Global AntD token overrides derived from palette */
-  const tokenOverrides = useMemo(() => {
-    const c = colors
-    return {
-      // Core semantic colors
-      colorPrimary: c.primary ?? c.brand,
-      colorPrimaryHover: c.primaryHover ?? c.primary ?? c.brand,
-      colorPrimaryActive: c.primaryActive ?? c.primary ?? c.brand,
-      colorPrimaryBg: c.primarySubtle ?? c.surfaceAlt ?? c.surface,
-      colorPrimaryBorder: c.primarySoft ?? c.primary ?? c.brand,
-      colorInfo: c.info,
-      colorSuccess: c.success,
-      colorWarning: c.warning,
-      colorError: c.danger,
-
-      // Backgrounds
-      colorBgBase: c.background,
-      colorBgLayout: c.background,
-      colorBgContainer: c.surface,
-      colorBgElevated: c.surfaceAlt ?? c.surface,
-
-      // Text
-      colorTextBase: c.text,
-      colorText: c.text,
-      colorTextSecondary: c.textMuted ?? c.text,
-      colorTextTertiary: c.textMuted ?? c.text,
-      colorTextPlaceholder: c.textMuted ?? c.text,
-      colorTextDisabled: c.textMuted ?? c.text,
-
-      // Borders: controls get the stronger edge; separators stay quieter.
-      colorBorder: c.borderStrong ?? c.border,
-      colorBorderSecondary: c.border,
-      colorSplit: c.border,
-
-      // Consistent geometry/elevation across palettes.
-      borderRadius: 8,
-      borderRadiusLG: 12,
-      controlHeight: 34,
-      boxShadow: currentTheme.isDark
-        ? '0 8px 24px rgba(0, 0, 0, 0.28)'
-        : '0 8px 24px rgba(24, 45, 43, 0.08)',
-      boxShadowSecondary: currentTheme.isDark
-        ? '0 4px 16px rgba(0, 0, 0, 0.34)'
-        : '0 4px 16px rgba(24, 45, 43, 0.10)',
-      controlOutline: c.focusRing,
-    }
-  }, [colors, currentTheme.isDark])
-
-  /** Component-level overrides from palette */
-  const componentsOverrides = useMemo(
-    () =>
-      pruneEmptyObjects({
-        Layout: {
-          siderBg: colors.backgroundAlt ?? colors.background,
-        },
-        Menu: pruneEmptyObjects({
-          itemBg: colors.surface,
-          itemColor: colors.textMuted ?? colors.text,
-          itemHoverBg: colors.backgroundAlt ?? colors.surfaceAlt ?? colors.surface,
-          itemSelectedBg:
-            colors.menuSelectedBg ??
-            colors.primarySubtle ??
-            colors.accent1 ??
-            colors.surfaceAlt ??
-            colors.surface,
-          itemSelectedColor:
-            colors.menuSelectedText ??
-            colors.textOnBrand ??
-            '#ffffff',
-        }),
-        Dropdown: pruneEmptyObjects({
-          colorBgElevated: colors.surfaceAlt ?? colors.surface,
-          controlItemBgHover:
-            colors.primarySubtle ??
-            colors.accent1 ??
-            colors.surfaceAlt ??
-            colors.surface,
-        }),
-        Popconfirm: pruneEmptyObjects({
-          colorBgElevated: colors.surfaceAlt ?? colors.surface,
-        }),
-        Table: pruneEmptyObjects({
-          headerBg: colors.surfaceAlt ?? colors.surface,
-        }),
-      }),
-    [colors],
-  )
+  const facetConfig = useMemo(() => konnaxionThemeConfig(antdTheme, currentTheme), [currentTheme])
 
   return (
     <ThemeContext.Provider
-      value={{ token: safeToken, themeType, setThemeType, cycleTheme }}
+      value={{ token: safeToken, themeType, setThemeType: t => { if (THEME_KEYS.includes(t)) setThemeType(t) }, cycleTheme }}
     >
       <ConfigProvider
         locale={language === 'fr' ? frFR : enUS}
         componentSize="middle"
-        theme={{
-          algorithm,
-          cssVar: true,
-          hashed: false,
-          token: tokenOverrides,
-          components: componentsOverrides,
-        }}
+        theme={facetConfig}
       >
         <AntdApp>{children}</AntdApp>
       </ConfigProvider>

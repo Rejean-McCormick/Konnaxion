@@ -1,0 +1,524 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kristal EkoH — experience candidate (non-normative)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "state_ref",
+    "revision",
+    "subject_ref",
+    "esco_release",
+    "synthetic",
+    "experiences"
+  ],
+  "properties": {
+    "format": {
+      "const": "arketype.kristal-ekoh.experience-candidate/0.2"
+    },
+    "state_ref": {
+      "type": "string",
+      "pattern": "^urn:kristal:state:[a-z0-9][a-z0-9-]*$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "subject_ref": {
+      "$ref": "#/$defs/reference"
+    },
+    "esco_release": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "experiences": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^urn:[^\\s]+$",
+        "maxLength": 512
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/experience"
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "reference": {
+      "type": "string",
+      "pattern": "^urn:[^\\s]+$",
+      "maxLength": 512
+    },
+    "refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/reference"
+      }
+    },
+    "esco_refs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "occupation_refs",
+        "skill_refs",
+        "knowledge_refs"
+      ],
+      "properties": {
+        "occupation_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^http://data\\.europa\\.eu/esco/occupation/[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$"
+          }
+        },
+        "skill_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^http://data\\.europa\\.eu/esco/skill/[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$"
+          }
+        },
+        "knowledge_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^http://data\\.europa\\.eu/esco/skill/[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$"
+          }
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "conditions"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "practice",
+            "employment",
+            "training",
+            "mentoring",
+            "volunteering",
+            "other"
+          ]
+        },
+        "organization_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "organization_label": {
+          "$ref": "#/$defs/text"
+        },
+        "department": {
+          "$ref": "#/$defs/text"
+        },
+        "role_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "role_title": {
+          "$ref": "#/$defs/text"
+        },
+        "start": {
+          "type": "string",
+          "format": "date"
+        },
+        "end": {
+          "type": "string",
+          "format": "date"
+        },
+        "conditions": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "employment"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "organization_ref",
+              "role_title"
+            ]
+          }
+        }
+      ]
+    },
+    "task_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "owner_ref",
+        "world_ref",
+        "organization_ref",
+        "task_ref",
+        "revision"
+      ],
+      "properties": {
+        "owner_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "world_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "organization_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "task_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "event_ref": {
+          "$ref": "#/$defs/reference"
+        }
+      }
+    },
+    "valuation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimension",
+        "value_semantics",
+        "value_state",
+        "assessed_by",
+        "assessed_on",
+        "basis",
+        "context"
+      ],
+      "properties": {
+        "dimension": {
+          "enum": [
+            "mastery",
+            "complexity",
+            "autonomy",
+            "responsibility",
+            "frequency",
+            "duration",
+            "ability_to_teach"
+          ]
+        },
+        "value_semantics": {
+          "enum": [
+            "ordinal",
+            "scalar",
+            "boolean",
+            "categorical",
+            "temporal"
+          ]
+        },
+        "value_state": {
+          "enum": [
+            "known",
+            "unknown",
+            "not_applicable",
+            "indeterminate",
+            "not_measured"
+          ]
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ],
+          "maxLength": 500
+        },
+        "unit": {
+          "$ref": "#/$defs/text"
+        },
+        "method": {
+          "$ref": "#/$defs/text"
+        },
+        "scale": {
+          "$ref": "#/$defs/reference"
+        },
+        "assessed_by": {
+          "$ref": "#/$defs/reference"
+        },
+        "assessed_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "basis": {
+          "enum": [
+            "self_assessed",
+            "observed",
+            "attested"
+          ]
+        },
+        "context": {
+          "$ref": "#/$defs/text"
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "validation_refs": {
+          "$ref": "#/$defs/refs"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "value_state": {
+                "const": "known"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "value",
+              "method",
+              "scale"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "value"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "enum": [
+                  "observed",
+                  "attested"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "evidence_refs"
+            ],
+            "properties": {
+              "evidence_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "value_state": {
+                "const": "known"
+              },
+              "value_semantics": {
+                "const": "scalar"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "value_state": {
+                "const": "known"
+              },
+              "value_semantics": {
+                "const": "boolean"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "value_state": {
+                "const": "known"
+              },
+              "value_semantics": {
+                "const": "ordinal"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "value_state": {
+                "const": "known"
+              },
+              "value_semantics": {
+                "const": "categorical"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "value_state": {
+                "const": "known"
+              },
+              "value_semantics": {
+                "const": "temporal"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "experience": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision",
+        "asserted_by",
+        "asserted_on",
+        "context",
+        "task",
+        "contribution",
+        "performance_state",
+        "semantic_refs",
+        "provenance_refs",
+        "evidence_refs",
+        "validation_refs",
+        "valuations"
+      ],
+      "properties": {
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "supersedes_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "asserted_by": {
+          "$ref": "#/$defs/reference"
+        },
+        "asserted_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "task": {
+          "$ref": "#/$defs/text"
+        },
+        "contribution": {
+          "$ref": "#/$defs/text"
+        },
+        "outcome": {
+          "$ref": "#/$defs/text"
+        },
+        "performance_state": {
+          "enum": [
+            "declared",
+            "assigned",
+            "performed_claimed",
+            "contribution_unknown"
+          ]
+        },
+        "orgo_task": {
+          "$ref": "#/$defs/task_ref"
+        },
+        "semantic_refs": {
+          "$ref": "#/$defs/esco_refs"
+        },
+        "provenance_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "validation_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "valuations": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/valuation"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "revision": {
+                "minimum": 2
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "supersedes_revision"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "supersedes_revision"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -7,7 +7,9 @@ export type ThemeId =
   | "sunburst"
   | "neonCircuit"
   | "candyCarnival"
-  | "mauveAurora";
+  | "mauveAurora"
+  | "facetLight"
+  | "facetDark";
 
 export interface ThemeColors {
   // Brand + primary action system
@@ -64,7 +66,8 @@ export interface Theme {
   colors: ThemeColors;
 }
 
-export const BRAND_HEX = "#1e6864";
+import { facetAppearance } from '@/design/facet/adapters/react/FacetAntd';
+export const BRAND_HEX = facetAppearance.brand.primary.toLowerCase();
 
 /**
  * Status colors are intentionally different in light and dark themes.

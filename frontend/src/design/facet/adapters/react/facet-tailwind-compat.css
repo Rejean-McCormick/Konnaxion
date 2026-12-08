@@ -1,0 +1,49 @@
+/* Generated from canonical Facet tokens; legacy Tailwind HSL compatibility. */
+:root {
+  --background: 60.000 5.000% 92.157%;
+  --foreground: 188.571 9.589% 14.314%;
+  --card: 60.000 16.667% 97.647%;
+  --card-foreground: 188.571 9.589% 14.314%;
+  --popover: 100.000 5.882% 90.000%;
+  --popover-foreground: 188.571 9.589% 14.314%;
+  --secondary: 100.000 5.882% 90.000%;
+  --secondary-foreground: 188.571 9.589% 14.314%;
+  --muted: 100.000 5.882% 90.000%;
+  --muted-foreground: 190.000 6.593% 35.686%;
+  --accent: 158.182 22.449% 90.392%;
+  --accent-foreground: 188.571 9.589% 14.314%;
+  --border: 140.000 3.448% 82.941%;
+  --input: 174.000 3.937% 50.196%;
+  --ring: 176.757 55.224% 26.275%;
+  --primary: 176.757 55.224% 26.275%;
+  --primary-foreground: 0.000 0.000% 100.000%;
+  --destructive: 352.195 62.437% 38.627%;
+  --destructive-foreground: 60.000 5.000% 92.157%;
+  --radius: var(--koa-facet-control-radius);
+  --brand: var(--koa-brand-primary);
+  --brand-text: var(--koa-brand-on-primary);
+}
+:root[data-koa-theme="dark"] {
+  --background: 200.000 11.111% 10.588%;
+  --foreground: 160.000 10.345% 94.314%;
+  --card: 197.143 9.091% 15.098%;
+  --card-foreground: 160.000 10.345% 94.314%;
+  --popover: 195.000 7.692% 20.392%;
+  --popover-foreground: 160.000 10.345% 94.314%;
+  --secondary: 195.000 7.692% 20.392%;
+  --secondary-foreground: 160.000 10.345% 94.314%;
+  --muted: 195.000 7.692% 20.392%;
+  --muted-foreground: 180.000 6.475% 72.745%;
+  --accent: 170.769 24.074% 21.176%;
+  --accent-foreground: 160.000 10.345% 94.314%;
+  --border: 192.000 7.143% 27.451%;
+  --input: 180.000 4.803% 55.098%;
+  --ring: 173.333 50.943% 68.824%;
+  --primary: 176.757 55.224% 26.275%;
+  --primary-foreground: 0.000 0.000% 100.000%;
+  --destructive: 354.878 100.000% 83.922%;
+  --destructive-foreground: 200.000 11.111% 10.588%;
+  --radius: var(--koa-facet-control-radius);
+  --brand: var(--koa-brand-primary);
+  --brand-text: var(--koa-brand-on-primary);
+}

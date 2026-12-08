@@ -138,7 +138,7 @@ export default function MainLayout({
     <Layout
       style={{
         minHeight: '100vh',
-        background: 'var(--ant-layout-color-bg-layout)',
+        background: 'var(--koa-canvas)',
       }}
     >
       <FixedSider collapsed={collapsed} setCollapsed={setCollapsed}>
@@ -158,10 +158,9 @@ export default function MainLayout({
           selectedSidebar={suite}
         />
         <Content
+          className="facet-workspace-content"
           style={{
-            margin: '20px 16px 15px 16px',
-            background: 'var(--ant-color-bg-container)',
-            borderRadius: 8,
+            margin: '16px',
           }}
         >
           {children}
