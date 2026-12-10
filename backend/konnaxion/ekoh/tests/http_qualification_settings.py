@@ -3,8 +3,11 @@
 No production settings, .env, external identity provider, or DATABASE_URL.
 Kreative is installed because users.User has a real FK to its artwork model.
 Smart Vote migrations are installed to exercise actual schema readiness and
-check the legacy weight boundary. The rest of the host remains outside this
-focused HTTP integration; the full browser/server deployment is a later gate.
+check the legacy weight boundary. The incident recovery regression uses the
+real ethiKos topic, argument and typed demo-import ledger, so ethiKos and its
+existing kollective_intelligence migration dependency must be installed here.
+The rest of the host remains outside this focused HTTP integration; the full
+browser/server deployment is a later gate.
 """
 from konnaxion.ekoh.catalog.qualification_settings import *  # noqa: F403
 
@@ -14,6 +17,9 @@ INSTALLED_APPS = [
     'konnaxion.worlds.apps.WorldsConfig', 'konnaxion.ekoh.apps.EkohConfig',
     'konnaxion.ekoh.catalog.apps.EscoCatalogueConfig',
     'konnaxion.smart_vote.apps.SmartVoteConfig',
+    # Owner models and migrations required by the physical recovery fixture.
+    'konnaxion.kollective_intelligence.apps.KollectiveIntelligenceConfig',
+    'konnaxion.ethikos.apps.EthikosConfig',
 ]
 AUTH_USER_MODEL = 'users.User'
 AUTHENTICATION_BACKENDS = ['django.contrib.auth.backends.ModelBackend']
