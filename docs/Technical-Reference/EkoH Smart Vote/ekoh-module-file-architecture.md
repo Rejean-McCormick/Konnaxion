@@ -1,5 +1,9 @@
 # EkoH — active module file architecture (GC4)
 
+<!-- ekoh-local-20261210:begin -->
+**Complément du 10 décembre 2026 :** [carte des modules du lecteur SQLite et de la simulation FakePlant](EkoH%20-%20Local%20Catalogue%20and%20FakePlant%20-%202026-12-10.md). Les chemins historiques ci-dessous restent valides pour le mode PostgreSQL, les dossiers et les contrats.
+<!-- ekoh-local-20261210:end -->
+
 Current canonical owner: `backend/konnaxion/ekoh/` (not `modules/ekoh-smartvote/` or the compatibility `kollective_intelligence` package). This is a focused implementation map, not an exhaustive file inventory.
 
 | Concern | Active path under `backend/konnaxion/ekoh/` |

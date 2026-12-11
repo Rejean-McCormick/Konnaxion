@@ -5,6 +5,7 @@ control schema. Never change search_path or read a person table here.
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
 import hashlib
 import json
 import sqlite3
@@ -15,6 +16,7 @@ from django.db import connection, transaction
 
 from .esco_source import ATTRIBUTION, RELEASE
 from .projection import FORMAT, normalize
+from . import sqlite_reader
 
 
 class CatalogueUnavailable(RuntimeError):
@@ -40,7 +42,19 @@ TABLES = {
 }
 
 
+@contextmanager
+def catalogue_cursor():
+    if sqlite_reader.enabled():
+        with sqlite_reader.open_reference() as cursor:
+            yield cursor
+    else:
+        with connection.cursor() as cursor:
+            yield cursor
+
+
 def _ready(cursor):
+    if getattr(cursor, 'sqlite_reference', False):
+        return
     for table in ('public.ekoh_catalog_release', *TABLES.values()):
         cursor.execute('SELECT to_regclass(%s)', [table])
         if cursor.fetchone()[0] is None:
@@ -70,6 +84,8 @@ def install_projection(stage: Path, report: dict, *, activate=False, progress=No
     Lock the release registry; COPY and optional activation commit together.
     A failed copy/count check leaves all previously committed versions intact.
     """
+    if sqlite_reader.enabled():
+        raise ValueError('Disable SQLite catalogue mode before PostgreSQL import')
     emit = progress or (lambda message: None)
     emit("ESCO: PostgreSQL import / release lock")
     require_control()
@@ -186,7 +202,7 @@ def search_catalogue(*, query, locale='fr', version=None, limit=25, offset=0, ki
         raise ValueError('Invalid normalized search length (1–128)')
     # Escape LIKE wildcards. Backslash is the explicit escape character.
     prefix = norm.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_') + '%'
-    with connection.cursor() as cursor:
+    with catalogue_cursor() as cursor:
         _ready(cursor)
         version = select_version(cursor, version)
         if uri_query:
@@ -199,14 +215,27 @@ def search_catalogue(*, query, locale='fr', version=None, limit=25, offset=0, ki
                 GROUP BY c.id'''
             params = [norm, norm, version, *kind_params, locale, prefix]
         # Immutable versions ensure stable ordering and pagination without leaking person data.
-        cursor.execute(f'''WITH matches AS ({matches})
-            SELECT c.uri,c.status,m.rank,label.value,label.locale
-            FROM matches m JOIN public.ekoh_catalog_concept c ON c.id=m.id
-            LEFT JOIN LATERAL (SELECT t.value,t.locale FROM public.ekoh_catalog_term t
-                WHERE t.concept_id=c.id AND t.kind='preferred' AND t.value<>''
-                ORDER BY CASE WHEN t.locale=%s THEN 0 WHEN t.locale='en' THEN 1 ELSE 2 END,
-                    t.locale COLLATE "C",t.value COLLATE "C" LIMIT 1) label ON true
-            ORDER BY m.rank,c.uri COLLATE "C" LIMIT %s OFFSET %s''', [*params, locale, limit+1, offset])
-        rows = cursor.fetchall()
+        if getattr(cursor, 'sqlite_reference', False):
+            cursor.execute(f'''WITH matches AS ({matches})
+                SELECT c.uri,c.status,m.rank,
+                    (SELECT json_array(t.value,t.locale) FROM public.ekoh_catalog_term t
+                     WHERE t.concept_id=c.id AND t.kind='preferred' AND t.value<>''
+                     ORDER BY CASE WHEN t.locale=%s THEN 0 WHEN t.locale='en' THEN 1 ELSE 2 END,
+                         t.locale COLLATE "C",t.value COLLATE "C" LIMIT 1)
+                FROM matches m JOIN public.ekoh_catalog_concept c ON c.id=m.id
+                ORDER BY m.rank,c.uri COLLATE "C" LIMIT %s OFFSET %s''',
+                [*params, locale, limit+1, offset])
+            rows = [(uri, status, rank, *(json.loads(label) if label else (None, None)))
+                    for uri, status, rank, label in cursor.fetchall()]
+        else:
+            cursor.execute(f'''WITH matches AS ({matches})
+                SELECT c.uri,c.status,m.rank,label.value,label.locale
+                FROM matches m JOIN public.ekoh_catalog_concept c ON c.id=m.id
+                LEFT JOIN LATERAL (SELECT t.value,t.locale FROM public.ekoh_catalog_term t
+                    WHERE t.concept_id=c.id AND t.kind='preferred' AND t.value<>''
+                    ORDER BY CASE WHEN t.locale=%s THEN 0 WHEN t.locale='en' THEN 1 ELSE 2 END,
+                        t.locale COLLATE "C",t.value COLLATE "C" LIMIT 1) label ON true
+                ORDER BY m.rank,c.uri COLLATE "C" LIMIT %s OFFSET %s''', [*params, locale, limit+1, offset])
+            rows = cursor.fetchall()
     names = ('uri_exact', 'preferred_exact', 'alternative_exact', 'prefix')
     return {'version': version, 'locale': locale, 'attribution': ATTRIBUTION, 'results': [{'uri': uri, 'status': status, 'match': names[rank], 'label': label, 'label_locale': lang} for uri, status, rank, label, lang in rows[:limit]], 'next_offset': offset+limit if len(rows)>limit else None}

@@ -1,5 +1,9 @@
 # EkoH and Smart Vote — Data Model
 
+<!-- ekoh-local-20261210:begin -->
+**Complément de stockage local (10 décembre 2026).** Les tables historiques du catalogue PostgreSQL restent décrites ci-dessous ; le lecteur opt-in SQLite sert une projection publique hors World, sans migrer les dossiers et consentements. [Architecture, identité et limites](EkoH%20-%20Local%20Catalogue%20and%20FakePlant%20-%202026-12-10.md).
+<!-- ekoh-local-20261210:end -->
+
 ## Canonical EkoH models
 
 ```text

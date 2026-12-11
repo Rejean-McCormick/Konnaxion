@@ -1,12 +1,11 @@
 """Read-only institutional ETF context over the same-release ESCO catalogue."""
 from collections import Counter, defaultdict
-from django.db import connection
 
 from .domains import BROADER, ISCED, TYPE, KNOWLEDGE, taxonomy_codes
 from .esco_source import ATTRIBUTION
 from .etf import ISCO, TRANSITIVE, load_rows, occupation_result, reference
 from .indirect import FORWARD, INVERSE, ASSOCIATIONS, fetch_indirect_rows, indirect_domains
-from .storage import _ready, require_control, select_version
+from .storage import catalogue_cursor, _ready, require_control, select_version
 
 
 def _occupation_rows(cursor, version, uri=None):
@@ -27,7 +26,7 @@ def _occupation_rows(cursor, version, uri=None):
 def occupation_context(*, uri, version=None):
     from .navigation import _concept
     require_control()
-    with connection.cursor() as cursor:
+    with catalogue_cursor() as cursor:
         _ready(cursor)
         version = select_version(cursor, version)
         _,kind,status = _concept(cursor,version,uri)
@@ -43,7 +42,7 @@ def etf_coverage(*, version=None):
     """Count contextual reach separately from existing direct/indirect mappings."""
     require_control()
     rows = load_rows(); codes = taxonomy_codes()
-    with connection.cursor() as cursor:
+    with catalogue_cursor() as cursor:
         _ready(cursor)
         version = select_version(cursor,version)
         grouped = _occupation_rows(cursor,version)

@@ -3,6 +3,7 @@
 import { Alert, Button, Card, List, Space, Spin } from 'antd';
 import Link from 'next/link';
 import { useRef, useState } from 'react';
+import { get } from '@/services/_request';
 import KeenPageShell from '@/app/keenkonnect/KeenPageShell';
 import { useLanguage } from '@/context/LanguageContext';
 import { useWorld } from '@/context/WorldContext';
@@ -46,6 +47,109 @@ const copy = {
 } as const;
 
 type Copy = typeof copy[keyof typeof copy];
+type SimulationPhase = 'before' | 'shared' | 'revoked';
+type SimulationPerson = {
+    employee_code: string;
+    display_name: string;
+    canonical_name: string;
+    canonical_role: string;
+    matches: { task: string; context_kind: string; experience_ref: string;
+        valuations: { dimension: string; value_state: string; value?: unknown; context?: string }[] }[];
+    synthetic: true;
+};
+type SimulationResult = {
+    synthetic: true;
+    world_id: number;
+    release_id: number;
+    phase: SimulationPhase;
+    results: SimulationPerson[];
+};
+
+function SimulationSearch({ language, worldId, releaseId }: {
+    language: 'fr' | 'en'; worldId: number; releaseId: number;
+}) {
+    const fr = language === 'fr';
+    const levelLabel: Record<string, string> = fr
+        ? { assisted: 'Accompagné', autonomous: 'Autonome', advanced: 'Avancé' }
+        : { assisted: 'Assisted', autonomous: 'Autonomous', advanced: 'Advanced' };
+    const contextLabel: Record<string, string> = fr
+        ? { employment: 'Travail', practice: 'Pratique personnelle', training: 'Formation', mentoring: 'Mentorat', volunteering: 'Bénévolat', other: 'Autre' }
+        : { employment: 'Work', practice: 'Personal practice', training: 'Training', mentoring: 'Mentoring', volunteering: 'Volunteering', other: 'Other' };
+    const phaseLabel = fr
+        ? { before: 'Avant le partage', shared: 'Partage actif', revoked: 'Après révocation' }
+        : { before: 'Before sharing', shared: 'Sharing active', revoked: 'After revocation' };
+    const [result, setResult] = useState<SimulationResult | null>(null);
+    const [busy, setBusy] = useState(false);
+    const [failed, setFailed] = useState(false);
+    const inFlight = useRef(false);
+    async function search(phase: SimulationPhase) {
+        if (inFlight.current) return;
+        inFlight.current = true;
+        setBusy(true);
+        setFailed(false);
+        setResult(null);
+        try {
+            const next = await get<SimulationResult>('v1/ekoh/simulation/expertise/', {
+                params: { uri: cameraUri, locale: language, phase },
+            });
+            if (!next.synthetic || next.world_id !== worldId || next.release_id !== releaseId || next.phase !== phase) {
+                throw new Error('simulation_scope_mismatch');
+            }
+            setResult(next);
+        } catch {
+            setFailed(true);
+        } finally {
+            setBusy(false);
+            inFlight.current = false;
+        }
+    }
+    return (
+        <Card title={fr ? 'Simulation FakePlant — personnes fictives' : 'FakePlant simulation — fictional people'}>
+            <Space direction="vertical" className="w-full">
+                <Alert type="info" showIcon message={fr
+                    ? 'Autorisations scénarisées. Aucun consentement personnel réel n’est créé.'
+                    : 'Scripted sharing. No real personal consent is created.'} />
+                <p>{fr ? 'Rechercher la compétence caméra avant le partage de Karim, pendant le partage, puis après sa révocation simulée.'
+                    : 'Search for camera skills before Karim shares, while sharing, and after simulated revocation.'}</p>
+                <Space wrap>
+                    <Button disabled={busy} onClick={() => void search('before')}>{fr ? 'Avant le partage' : 'Before sharing'}</Button>
+                    <Button type="primary" disabled={busy} onClick={() => void search('shared')}>{fr ? 'Partage actif' : 'Sharing active'}</Button>
+                    <Button disabled={busy} onClick={() => void search('revoked')}>{fr ? 'Après révocation' : 'After revocation'}</Button>
+                </Space>
+                {busy && <Spin />}
+                {failed && <Alert type="error" showIcon message={fr ? 'Simulation indisponible dans ce World.' : 'Simulation unavailable in this World.'} />}
+                {result && (
+                    <>
+                    <strong>{phaseLabel[result.phase]} · {result.results.length} {fr ? 'personne(s)' : 'people'}</strong>
+                    <List dataSource={result.results} rowKey={person => person.employee_code}
+                        locale={{ emptyText: fr ? 'Aucun résultat simulé.' : 'No simulated results.' }}
+                        renderItem={person => (
+                            <List.Item>
+                                <List.Item.Meta
+                                    title={person.display_name + ' · ' + person.canonical_name}
+                                    description={<Space direction="vertical" size="small">
+                                        <span>{person.employee_code + ' · ' + person.canonical_role}</span>
+                                        {person.matches.map(match => {
+                                            const mastery = match.valuations.find(v => v.dimension === 'mastery' && v.value_state === 'known');
+                                            return <div key={match.experience_ref}>
+                                                <span>{match.task}</span>
+                                                <div>{contextLabel[match.context_kind] ?? match.context_kind} · {mastery
+                                                    ? (levelLabel[String(mastery.value)] ?? String(mastery.value)) + (fr ? ' (autoévaluation fictive)' : ' (fictional self-assessment)')
+                                                    : (fr ? 'Niveau non évalué' : 'Level not assessed')}</div>
+                                                {mastery?.context && <div>{mastery.context}</div>}
+                                            </div>;
+                                        })}
+                                    </Space>}
+                                />
+                            </List.Item>
+                        )} />
+                    </>
+                )}
+            </Space>
+        </Card>
+    );
+}
+
 
 function CameraSearch({ labels, language, worldId, releaseId }: {
     labels: Copy;
@@ -145,6 +249,8 @@ export default function FakePlantTrainingVideoPage() {
         <KeenPageShell title={labels.title} description={labels.brief}>
             {w.loadingRuntime ? <Spin /> : eligible && runtime ? (
                 <Space direction="vertical" className="w-full" size="middle">
+                    <SimulationSearch key={`simulation:${runtime.world.id}:${runtime.release.id}:${language}`}
+                        language={language} worldId={runtime.world.id} releaseId={runtime.release.id} />
                     <CameraSearch key={`${runtime.world.id}:${runtime.release.id}:${language}`}
                         labels={labels} language={language} worldId={runtime.world.id} releaseId={runtime.release.id} />
                     <Link href={w.href("/ekoh/personal")}>{labels.share}</Link>

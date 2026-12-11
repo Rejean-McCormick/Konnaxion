@@ -1,5 +1,9 @@
 # Konnaxion — Code Alignment Notes
 
+<!-- ekoh-local-20261210:begin -->
+**Extension locale du 10 décembre 2026 :** [écarts et état EkoH / ESCO / FakePlant](EkoH%20Smart%20Vote/EkoH%20-%20Local%20Catalogue%20and%20FakePlant%20-%202026-12-10.md). Le mode SQLite est opt-in ; historique PostgreSQL conservé. La simulation ne crée pas de consentement réel. Les intégrations natives et intersystèmes non qualifiées ne sont pas considérées livrées.
+<!-- ekoh-local-20261210:end -->
+
 ## Purpose
 
 This note identifies code areas that should be changed so the implementation matches the current Konnaxion architecture. It is an architecture/code-alignment ledger, not a release-status report. Current executable qualification evidence is recorded in `QUALIFICATION_STATUS.md`.

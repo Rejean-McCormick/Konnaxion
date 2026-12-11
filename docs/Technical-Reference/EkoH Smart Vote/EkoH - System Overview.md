@@ -1,5 +1,9 @@
 # EkoH — System Overview
 
+<!-- ekoh-local-20261210:begin -->
+**Stockage et usage actualisés (10 décembre 2026).** EkoH peut consommer le catalogue public ESCO compact en SQLite, indépendant des dossiers privés du WorldRelease, et chercher des savoir-faire dans le scénario FakePlant. Voir [état et frontières](EkoH%20-%20Local%20Catalogue%20and%20FakePlant%20-%202026-12-10.md). Les invariants de scores, provenance, contextualisation et consentement restent inchangés.
+<!-- ekoh-local-20261210:end -->
+
 ## Purpose
 
 EkoH is Konnaxion's contextual expertise, ethics/reliability and rating-access domain.

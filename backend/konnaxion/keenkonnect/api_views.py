@@ -58,6 +58,18 @@ class ProjectViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         return visible_projects(super().get_queryset(), self.request.user)
 
+    @action(detail=True, methods=["get"], url_path="katalyse-context",
+            permission_classes=[permissions.IsAuthenticated])
+    def katalyse_context(self, request, pk=None):
+        from .katalyse_context import project_context
+        return project_context(request, self)
+
+    @action(detail=True, methods=["post"], url_path="katalyse-ik",
+            permission_classes=[permissions.IsAuthenticated])
+    def katalyse_ik(self, request, pk=None):
+        from .katalyse_ik import endpoint_action
+        return endpoint_action(request, self)
+
     def perform_create(self, serializer):
         if str(serializer.validated_data.get("category", "")).casefold() == SCHOOL_CATEGORY and not is_staff_or_superuser(self.request.user):
             raise PermissionDenied("School project creation requires staff authorization.")
@@ -88,7 +100,23 @@ class ProjectResourceViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         return visible_project_children(super().get_queryset(), self.request.user)
 
+    def _reject_ik_record(self, title, description):
+        from .katalyse_ik import reserved
+        if reserved(title) or reserved(description):
+            raise PermissionDenied("IK development records are owner-adapter managed.")
+
+    def perform_update(self, serializer):
+        obj = self.get_object()
+        self._reject_ik_record(obj.title, obj.description)
+        self._reject_ik_record(serializer.validated_data.get("title"), serializer.validated_data.get("description"))
+        serializer.save()
+
+    def perform_destroy(self, instance):
+        self._reject_ik_record(instance.title, instance.description)
+        instance.delete()
+
     def perform_create(self, serializer):
+        self._reject_ik_record(serializer.validated_data.get("title"), serializer.validated_data.get("description"))
         project = serializer.validated_data.get("project")
         if not user_can_manage_project(self.request.user, project):
             raise PermissionDenied("Project owner permission is required to add resources.")

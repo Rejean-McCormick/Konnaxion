@@ -1,5 +1,9 @@
 # Konnaxion — Documentation
 
+<!-- ekoh-local-20261210:begin -->
+**EkoH — mise à jour locale du 10 décembre 2026 :** [catalogue ESCO SQLite et FakePlant](Technical-Reference/EkoH%20Smart%20Vote/EkoH%20-%20Local%20Catalogue%20and%20FakePlant%20-%202026-12-10.md). Ce complément précise la projection six langues, la séparation des stockages et le scénario qualifié ; les preuves sont bornées dans le registre de qualification.
+<!-- ekoh-local-20261210:end -->
+
 ## Scope
 
 Konnaxion is an **ecosystem system** of the kOA Digital Ecosystem and a **platform** in its own product scope. It owns its civic/public domain state and its application surfaces. It is not the kOA Digital Ecosystem itself, and it does not absorb the authority of Orgo, Kristal, SemantiK Architect or kOA-Linux when integrated with them.

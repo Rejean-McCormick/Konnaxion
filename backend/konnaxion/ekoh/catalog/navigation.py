@@ -1,10 +1,11 @@
 """Read-only, version-bound navigation of the existing public projection."""
-from django.db import connection
+
+import json
 
 from .domains import BASE, BROADER, ISCED, KNOWLEDGE, TYPE, direct_domains, taxonomy_codes
 from .esco_source import ATTRIBUTION
 from .indirect import KNOW_HOW, fetch_indirect_rows, indirect_domains, coverage_from_rows
-from .storage import _ready, require_control, select_version
+from .storage import catalogue_cursor, _ready, require_control, select_version
 
 SKOS = 'http://www.w3.org/2004/02/skos/core#'
 PREDICATES = (BROADER, SKOS + 'narrower', SKOS + 'related', SKOS + 'broaderTransitive',
@@ -30,7 +31,7 @@ def relations(*, uri, version=None, limit=25, offset=0):
     require_control()
     if not 1 <= limit <= 100 or not 0 <= offset <= 100000 or (offset and not version):
         raise ValueError('Invalid pagination; pin version for subsequent pages')
-    with connection.cursor() as cursor:
+    with catalogue_cursor() as cursor:
         _ready(cursor)
         version = select_version(cursor, version)
         cid, kind, status = _concept(cursor, version, uri)
@@ -67,7 +68,7 @@ def resolve_domains(*, uri, version=None, mode='direct', occupation_uri=None):
     if mode not in ('direct', 'expanded'):
         raise ValueError('Unknown domain resolution mode')
     require_control()
-    with connection.cursor() as cursor:
+    with catalogue_cursor() as cursor:
         _ready(cursor)
         version = select_version(cursor, version)
         cid, kind, status = _concept(cursor, version, uri)
@@ -87,7 +88,7 @@ def resolve_domains(*, uri, version=None, mode='direct', occupation_uri=None):
 def domain_coverage(*, version=None):
     """Reproducible SQL coverage of direct source paths, not score eligibility."""
     require_control()
-    with connection.cursor() as cursor:
+    with catalogue_cursor() as cursor:
         _ready(cursor)
         version = select_version(cursor, version)
         cursor.execute('''WITH typed AS (
@@ -97,6 +98,9 @@ def domain_coverage(*, version=None):
             FROM public.ekoh_catalog_concept c WHERE c.release_id=%s AND c.kind IN ('skill','occupation')
         ) SELECT kind,status,types,paths FROM typed''', [TYPE, BROADER, ISCED+'%', version])
         rows = cursor.fetchall()
+        if getattr(cursor, 'sqlite_reference', False):
+            rows = [(kind, status, json.loads(types), json.loads(paths))
+                    for kind, status, types, paths in rows]
     groups = {}
     codes = taxonomy_codes()
     for kind, status, types, paths in rows:
@@ -116,7 +120,7 @@ def indirect_coverage(*, version=None):
     """Administrative coverage on the pinned reference release, not person data."""
     require_control()
     codes = taxonomy_codes()
-    with connection.cursor() as cursor:
+    with catalogue_cursor() as cursor:
         _ready(cursor)
         version = select_version(cursor, version)
         cursor.execute('''SELECT count(*) FROM public.ekoh_catalog_concept c

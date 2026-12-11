@@ -1,5 +1,11 @@
 # EkoH — catalogue ESCO et Kristal EkoH
 
+<!-- ekoh-local-20261210:begin -->
+## Actualisation locale — 10 décembre 2026
+
+[Catalogue local ESCO et découverte FakePlant](EkoH%20-%20Local%20Catalogue%20and%20FakePlant%20-%202026-12-10.md) : le lecteur SQLite six langues est installé et qualifié localement, avec référence d’enrichissement reconstruite. Les 28 langues désignent la source officielle complète et la référence historique ; la projection opérationnelle est de/en/es/fi/fr/it. Le scénario FakePlant a passé Playwright sur la release 132. Cela ne valide ni l’admission native ni une qualification globale. Les sections GC1–GC4 ci-dessous restent historiques.
+<!-- ekoh-local-20261210:end -->
+
 Statut : chantier local GC1–GC3c livré et qualifié ; admission native et intégration globale distinctes. Ce document complète les contrats EkoH et Smart Vote ; il ne les remplace pas.
 
 ## État consolidé — clôture GC4 (7 décembre 2026)

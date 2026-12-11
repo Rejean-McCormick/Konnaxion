@@ -1,5 +1,9 @@
 # EkoH and Smart Vote — Technical Specification
 
+<!-- ekoh-local-20261210:begin -->
+**Complément d’implémentation (10 décembre 2026).** [Lecteur ESCO SQLite et recherche FakePlant](EkoH%20-%20Local%20Catalogue%20and%20FakePlant%20-%202026-12-10.md) documente le mode local opt-in, les empreintes, la portée et les preuves. Ce changement de référence publique ne change pas le calcul ni le contrat Smart Vote, ni les tables privées.
+<!-- ekoh-local-20261210:end -->
+
 ## 1. Ownership
 
 ```text

@@ -25,6 +25,18 @@ const baseConfig: NextConfig = {
   // (remets à false quand le lint sera corrigé)
   eslint: { ignoreDuringBuilds: true },
 
+  // Local allauth lives on Django, not the Next app router.
+  async redirects() {
+    if (process.env.NODE_ENV === 'production' ||
+        !/^http:\/\/(localhost|127\.0\.0\.1):21131\/api$/.test(API_PROXY_BASE)) {
+      return [];
+    }
+    const authOrigin = API_PROXY_BASE.replace(/\/api$/, '');
+    return [
+      { source: '/accounts/:path*', destination: authOrigin + '/accounts/:path*/', permanent: false },
+    ];
+  },
+
   async rewrites() {
     return [
       // Universe/World UI URLs are canonical in the browser while existing App

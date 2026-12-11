@@ -210,6 +210,12 @@ Konnaxion DB → immutable export/snapshot → IK → Da’at → Kristal Exchan
 
 The return arrow carries identity/linkage and consumable artifacts; it does not authorize reverse synchronization of Kristal/Runtime-Pack mutations into Konnaxion source tables.
 
+<!-- operations-documentary-20261211:begin -->
+### Organisation-operations: candidate recovery boundary (2026-12-11)
+
+The common Arketype usage design is descriptive only. Its semantic artifacts and any independently verified recovery references retain separate owners and scopes. See [KRISTAL_V7_INTEGRATION.md](KRISTAL_V7_INTEGRATION.md) for the proposed use case. Konnaxion owns authorized domain export; Worlds owns lifecycle/isolation; Capsule Manager and Agent own managed recovery. Orgo, Da’at, Kristal and Koali do not acquire direct mutation or recovery authority over Konnaxion data. No change to the existing non-clonable private-row policy or implemented status is made by this proposal.
+<!-- operations-documentary-20261211:end -->
+
 ## 5. Konnaxion ↔ SemantiK Architect
 
 No SemantiK Architect integration is implemented in the current Konnaxion code snapshot.

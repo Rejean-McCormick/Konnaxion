@@ -1,8 +1,7 @@
 """On-demand private Lens, never a write to the existing score tables."""
-from django.db import connection
 from django.utils import timezone
 from konnaxion.ekoh.catalog.navigation import resolve_domains, UnknownConcept
-from konnaxion.ekoh.catalog.storage import require_control, _ready, select_version, CatalogueUnavailable
+from konnaxion.ekoh.catalog.storage import catalogue_cursor, require_control, _ready, select_version, CatalogueUnavailable
 from konnaxion.ekoh.models.taxonomy import ExpertiseCategory
 from konnaxion.ekoh.models.consent import ExperienceConsent
 from .experience_dossier import personal_scope, DossierDenied
@@ -13,7 +12,7 @@ from .source_contracts import ContractError, RELEASE
 
 def catalogue_identity():
     require_control()
-    with connection.cursor() as c:
+    with catalogue_cursor() as c:
         _ready(c); select_version(c, RELEASE)
         c.execute('''SELECT version,archive_sha256,turtle_sha256,ontology_sha256,projection_format
                      FROM public.ekoh_catalog_release WHERE version=%s''', [RELEASE])

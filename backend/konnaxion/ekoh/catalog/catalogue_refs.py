@@ -1,10 +1,9 @@
 """Bounded public-catalogue lookup for GA/GB consumer references."""
 from collections import defaultdict
 
-from django.db import connection
 
 from .domains import TYPE
-from .storage import _ready, require_control, select_version
+from .storage import catalogue_cursor, _ready, require_control, select_version
 
 
 def lookup_reference_types(version, uris):
@@ -12,7 +11,7 @@ def lookup_reference_types(version, uris):
     if not isinstance(version, str) or not version or len(uris) > 4096:
         raise ValueError('Explicit release and bounded URI list required')
     require_control()
-    with connection.cursor() as cursor:
+    with catalogue_cursor() as cursor:
         _ready(cursor)
         version = select_version(cursor, version)
         if not uris:

@@ -4,6 +4,10 @@
 
 # Konnaxion AI Navigation Index
 
+<!-- ekoh-local-20261210:begin -->
+**EkoH (10 décembre 2026) :** lire [l’état local ESCO / FakePlant](../Technical-Reference/EkoH%20Smart%20Vote/EkoH%20-%20Local%20Catalogue%20and%20FakePlant%20-%202026-12-10.md) avant d’intervenir sur le catalogue, les Kristals de compétences ou la découverte. La documentation GC4 antérieure reste historique pour les points explicitement complétés. Préserver les contrats privés et le propriétaire Worlds.
+<!-- ekoh-local-20261210:end -->
+
 This index routes an agent to the smallest useful set of authoritative sources for a task.
 
 It is not a repository overview and does not replace `docs/README.md`.
@@ -565,3 +569,9 @@ historical document conflicts with current source?
 ### EkoH GC1-enrichment (second pass)
 
 - `catalog/semantic_enrichment.py`, `family_proposals_1_2_1.json`, `enrichment_service.py`, `enrichment_1_2_1.json.gz`: reference-only candidate bridge, source identity and exact SQL reproduction; see implementation plan and qualification ledger. `mode=enriched` is opt-in; no candidate implies expertise or score.
+
+<!-- operations-documentary-20261211:begin -->
+## Organisation-operations — documentary design route (2026-12-11)
+
+Read [KRISTAL_V7_INTEGRATION.md](../Technical-Reference/KRISTAL_V7_INTEGRATION.md) and [BOUNDARIES_AND_OWNERSHIP.md](../Technical-Reference/BOUNDARIES_AND_OWNERSHIP.md) for the common Arketype candidate. Reconcile Worlds private-row policy and Capsule Manager DOC-09 before defining recovery contracts. Distinguish semantic export, Backup Set and World lifecycle snapshot; no new permission, implementation or qualified restore is implied.
+<!-- operations-documentary-20261211:end -->

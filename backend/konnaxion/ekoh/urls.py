@@ -19,10 +19,12 @@ from konnaxion.ekoh.views.consent import (ConsentListView, ConsentDetailView, Sh
 from konnaxion.ekoh.views.expertise_lens import ExpertiseReadingView
 
 from konnaxion.ekoh.views.discovery import ExpertiseDiscoveryView
+from konnaxion.ekoh.views.fakeplant_simulation import FakePlantSimulationDiscoveryView
 
 app_name = "ekoh"
 
 urlpatterns = [
+    path("simulation/expertise/", FakePlantSimulationDiscoveryView.as_view(), name="fakeplant-simulation-discovery"),
     path("me/context/", DossierContextView.as_view(), name="dossier-context"),
     path("me/expertise-discovery/", ExpertiseDiscoveryView.as_view(), name="expertise-discovery"),
     path("me/expertise-reading/", ExpertiseReadingView.as_view(), name="expertise-reading"),

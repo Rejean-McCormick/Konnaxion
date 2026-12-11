@@ -6,13 +6,12 @@ import hashlib
 import json
 from pathlib import Path
 
-from django.db import connection
 
 from .domains import BASE, taxonomy_codes
 from .esco_source import ATTRIBUTION, ARCHIVE_SHA256, MODEL_SHA256, RELEASE
 from .indirect import FORWARD, INVERSE, ASSOCIATIONS
 from .semantic_enrichment import POLICY, PREDICATES, build, load_proposals, short
-from .storage import CatalogueUnavailable, _ready, require_control, select_version
+from .storage import catalogue_cursor, CatalogueUnavailable, _ready, require_control, select_version
 
 SOURCE_IDENTITY = {
     'version': RELEASE, 'archive_sha256': ARCHIVE_SHA256,
@@ -78,7 +77,7 @@ def build_from_catalogue(cursor, version, *, bundled, proposals, etf_rows=None):
 def qualify_enrichment(*, version=None):
     """Recompute from the installed graph and compare every canonical result."""
     require_control()
-    with connection.cursor() as cursor:
+    with catalogue_cursor() as cursor:
         _ready(cursor); version=select_version(cursor,version)
         _check_identity(cursor,version)
         actual=build_from_catalogue(cursor,version,bundled=taxonomy_codes(),proposals=load_proposals())
@@ -105,7 +104,7 @@ def _occupation_link(cursor, version, skill, occupation):
 def resolve_enriched(*, uri, version=None, occupation_uri=None):
     from .navigation import _concept
     require_control()
-    with connection.cursor() as cursor:
+    with catalogue_cursor() as cursor:
         _ready(cursor); version=select_version(cursor,version)
         _,kind,status=_concept(cursor,version,uri)
         if kind not in ('skill','occupation'):

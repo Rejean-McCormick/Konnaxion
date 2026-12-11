@@ -1,5 +1,18 @@
 # Konnaxion — Engineering & Qualification Status
 
+<!-- ekoh-local-20261210:begin -->
+## Operator evidence — EkoH local catalogue and FakePlant (2026-12-09 / 2026-12-10)
+
+**Focused local evidence only**, detailed in [consolidated implementation and operations note](EkoH%20Smart%20Vote/EkoH%20-%20Local%20Catalogue%20and%20FakePlant%20-%202026-12-10.md).
+
+- SQLite build: complete five-table parity, integrity and references, 18 local searches; 252,268,544 bytes, pinned SHA-256. Six-language catalogue read checks, 35 comparative cases in disposable PostgreSQL/SQLite and HTTP consent test reported PASS.
+- Installed reader: canonical enrichment rebuilt, local settings activated, six-language camera labels, 25 relations, indirect/published candidate states PASS. Existing PostgreSQL catalogue storage not removed.
+- FakePlant six active release schemas PASS (132–137). Playwright discovery on release 132 PASS: 5/6/5, target visibility false/true/false. This proves the bounded simulated discovery route, not global browser qualification nor a native Kristal import.
+- 44 historical release plans, disposable PostgreSQL rollback/UUID/CITE-F 52+61/replay PASS; pilot 69 applied and replay already_ready. No blanket completion assertion.
+
+Earlier GC4 and global diagnostic verdicts are historical within their named scope. No production, external transfer, full-suite or delivery lock promotion claimed.
+<!-- ekoh-local-20261210:end -->
+
 **Evidence date:** 2026-09-15  
 **Release line:** `v0.8.0`  
 **Qualification state:** remediation in progress; not all engineering qualification gates are green.
