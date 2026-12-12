@@ -1,7 +1,5 @@
 """Read-only, release-bound fictitious sharing; no personal or scoring records."""
 from functools import lru_cache
-import hashlib
-import json
 import re
 from pathlib import Path
 
@@ -10,25 +8,22 @@ from konnaxion.ekoh.catalog.storage import search_catalogue
 from konnaxion.ekoh.catalog.domains import BASE
 from konnaxion.ekoh.services.experience_dossier import personal_scope, DossierDenied, DossierUnavailable
 from konnaxion.ekoh.services.source_contracts import ContractError
+from konnaxion.ekoh.services.native_dossier import project_fixture
 from konnaxion.worlds.runtime import get_world_runtime
 
 CAMERA = 'http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798'
-PIN = '543176d1bf5f3e8fb34fd9b9c53612b7fd58b914bab6a707ae84486d4d84c4ad'
 PHASES = ('before', 'shared', 'revoked')
 
 
 @lru_cache(maxsize=1)
 def fixture():
-    path = Path(__file__).resolve().parents[1]/'fixtures/fakeplant_expertise_simulation.json'
+    folder = Path(__file__).resolve().parents[1] / 'fixtures'
     try:
-        raw = path.read_bytes()
-        if hashlib.sha256(raw).hexdigest() != PIN:
-            raise ValueError('Wrong fixture pin')
-        data = json.loads(raw)
-        if data['format'] != 'ekoh.fakeplant-simulation/1' or data['synthetic'] is not True:
-            raise ValueError('Wrong simulation fixture')
-        return data
-    except (OSError, ValueError, KeyError) as exc:
+        return project_fixture(
+            (folder / 'fakeplant_expertise_simulation.json').read_bytes(),
+            (folder / 'fakeplant_native_fixture.json').read_bytes(),
+        )
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         raise DossierUnavailable() from exc
 
 
