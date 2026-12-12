@@ -21,7 +21,7 @@ function ScopedWorkspace({ worldId, releaseId }: {
         setFailed(true); }); return () => { active = false; }; }, [worldId, releaseId, attempt]);
     if (failed)
         return <Alert type="error" showIcon message={t('ui.ekoh.personal.context_error')} action={<Button onClick={() => setAttempt(v => v + 1)}>{t('ui.ekoh.personal.refresh')}</Button>}/>;
-    return identity === null ? <Spin /> : <PersonalWorkspace key={`${worldId}:${releaseId}:${identity}`} ownerId={identity}/>;
+    return identity === null ? <Spin /> : <PersonalWorkspace key={`${worldId}:${releaseId}:${identity}`} ownerId={identity} worldId={worldId} releaseId={releaseId}/>;
 }
 export default function PersonalPage() {
     const { t, language } = useLanguage();

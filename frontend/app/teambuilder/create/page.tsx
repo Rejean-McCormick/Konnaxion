@@ -3,6 +3,7 @@ import { Spin } from 'antd';
 import React, { Suspense } from 'react';
 
 import CreateSessionClient from './CreateSessionClient';
+import EkohComposition from '@/modules/teambuilder/EkohComposition';
 
 // Avoid static pre-render issues when using useSearchParams in the shell
 export const dynamic = 'force-dynamic';
@@ -22,7 +23,7 @@ export default function CreateSessionPage() {
         </div>
       }
     >
-      <CreateSessionClient />
+      <EkohComposition><CreateSessionClient /></EkohComposition>
     </Suspense>
   );
 }

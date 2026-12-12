@@ -25,7 +25,13 @@ app_name = "ekoh"
 
 from konnaxion.ekoh.views.native_preview import NativeContextView, NativePreviewView
 
+from konnaxion.ekoh.views.native_admission import NativeAdmissionView
+
+from konnaxion.ekoh.views.native_draft import NativeDraftView
+
 urlpatterns = [
+    path("me/native-dossier/draft/", NativeDraftView.as_view(), name="native-dossier-draft"),
+    path("me/native-dossier/admission/", NativeAdmissionView.as_view(), name="native-dossier-admission"),
     path("me/native-dossier/context/", NativeContextView.as_view(), name="native-dossier-context"),
     path("me/native-dossier/preview/", NativePreviewView.as_view(), name="native-dossier-preview"),
     path("simulation/expertise/", FakePlantSimulationDiscoveryView.as_view(), name="fakeplant-simulation-discovery"),

@@ -4,6 +4,7 @@ import { Alert, Button, Card, Empty, Space, Spin, Tabs, Tag } from 'antd';
 import { useLanguage } from '@/context/LanguageContext';
 import * as api from '@/services/ekohPersonal';
 import * as c from './contracts';
+import NativeDossierPanel from './NativeDossierPanel';
 const prefix = 'ui.ekoh.personal.';
 const useLabels = () => { const { t } = useLanguage(); return (key: string) => t(prefix + key, undefined, key); };
 const box = 'rounded border border-solid border-gray-400 bg-transparent p-2 w-full';
@@ -178,16 +179,18 @@ function SearchPanel() {
         void a.run(() => load(query, Math.max(0, offset - 25))); }}>{l('previous')}</Button><Button disabled={a.busy || result.next_offset == null || !query} onClick={() => { if (query)
         void a.run(() => load(query, result.next_offset ?? 0)); }}>{l('next')}</Button><Button onClick={() => { setResult(null); setQuery(null); }}>{l('clear')}</Button></Space></>}</Space>;
 }
-export default function PersonalWorkspace({ ownerId }: {
+export default function PersonalWorkspace({ ownerId, worldId, releaseId }: {
     ownerId: number;
+    worldId: number;
+    releaseId: number;
 }) {
     const l = useLabels();
-    const [tab, setTab] = useState('experience'), [selection, setSelection] = useState<{
+    const [tab, setTab] = useState('native'), [selection, setSelection] = useState<{
         resource: c.Resource;
         row: c.RecordRow;
     } | null>(null);
     const share = (resource: c.Resource, row: c.RecordRow) => { setSelection({ resource, row }); setTab('consent'); };
     // Render only the active panel: private data never enters the global query
     // cache, localStorage, or other World. Unmount clears forms/results.
-    return <Space direction="vertical" className="w-full" size="middle"><Alert type="info" message={l('private_notice')}/><Tabs activeKey={tab} onChange={key => { setSelection(null); setTab(key); }} items={['experience', 'competence', 'consent', 'lens', 'discovery'].map(k => ({ key: k, label: l(k) }))}/>{tab === 'experience' && <Dossier key="experience" resource="experience" onShare={share}/>} {tab === 'competence' && <Dossier key="competence" resource="competence" onShare={share}/>} {tab === 'consent' && <Consent selection={selection} ownerId={ownerId} onClear={() => setSelection(null)}/>} {tab === 'lens' && <LensPanel />} {tab === 'discovery' && <SearchPanel />}<p className="text-xs">{l('attribution')}</p></Space>;
+    return <Space direction="vertical" className="w-full" size="middle"><Alert type="info" message={l('private_notice')}/><Tabs activeKey={tab} onChange={key => { setSelection(null); setTab(key); }} items={[{ key: 'native', label: 'Kristal EkoH' }, ...['experience', 'competence', 'consent', 'lens', 'discovery'].map(k => ({ key: k, label: l(k) }))]}/>{tab === 'native' && <NativeDossierPanel scope={{ world_id: worldId, release_id: releaseId }} onExperiences={() => setTab('experience')}/>}{tab === 'experience' && <Dossier key="experience" resource="experience" onShare={share}/>} {tab === 'competence' && <Dossier key="competence" resource="competence" onShare={share}/>} {tab === 'consent' && <Consent selection={selection} ownerId={ownerId} onClear={() => setSelection(null)}/>} {tab === 'lens' && <LensPanel />} {tab === 'discovery' && <SearchPanel />}<p className="text-xs">{l('attribution')}</p></Space>;
 }

@@ -16,3 +16,5 @@ from .experience import ExperienceRevision  # noqa: F401
 from .competence import CompetenceRevision  # noqa: F401
 
 from .consent import ExperienceConsent  # noqa: F401
+
+from .native_dossier import NativeDossierRevision  # noqa: F401

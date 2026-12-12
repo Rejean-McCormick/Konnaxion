@@ -30,7 +30,10 @@ urlpatterns = [
 ]
 
 if getattr(settings, "KONNAXION_WORLDS_DATA_PLANE_ENABLED", False):
+    from konnaxion.keenkonnect.ekoh_team import EkohTeamView
+
     urlpatterns += [
+        path("v1/keenkonnect/ekoh-team/", EkohTeamView.as_view(), name="ekoh-team"),
         # Canonical DRF resources, excluding explicitly global/control routes.
         path("", include("config.world_api_router")),
         # App-local routes not fully represented in the central router.
