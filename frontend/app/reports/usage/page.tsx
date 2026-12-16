@@ -1,6 +1,7 @@
 'use client';
 
 import type { TranslateFunction } from '@/i18n/runtime';
+import '../../renderops-v4.css';
 import { useLanguage } from '@/context/LanguageContext';
 import {
   BarChartOutlined,
@@ -157,9 +158,8 @@ const moduleColumns = (i18nT: TranslateFunction): ColumnsType<ModuleRow> => ([
       <Space size="small">
         <Progress
           type="circle"
-          width={40}
+          size={40}
           percent={value}
-          size="small"
           format={(p) => `${p}%`}
         />
         <Tag color={value >= 80 ? 'green' : value >= 70 ? 'blue' : 'gold'}>
@@ -329,7 +329,7 @@ export default function ReportsUsagePage(): JSX.Element {
       subtitle={shellDescription}
       secondaryActions={headerExtra}
     >
-      <PageContainer ghost>
+      <PageContainer ghost className="kx-ro4-contained">
         <Space direction="vertical" size="large" style={{ width: '100%' }}>
           {!!error && (
             <ProCard ghost>
@@ -484,6 +484,7 @@ export default function ReportsUsagePage(): JSX.Element {
               rowKey="key"
               columns={moduleColumns(i18nT)}
               dataSource={data.modules}
+              scroll={{ x: 760 }}
               pagination={{ pageSize: 8 }}
             />
           </ProCard>

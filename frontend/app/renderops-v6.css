@@ -1,0 +1,19 @@
+/* KeenKonnect only: explicit normal-flow stack between ProCard and its nested cards. */
+.kx-ro5-keen .kx-ro6-today-stack {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px;
+  width: 100%; max-width: 100%; min-width: 0; flex: 1 1 100%; box-sizing: border-box;
+}
+.kx-ro5-keen .kx-ro6-today-stack > * { min-width: 0; width: 100%; max-width: 100%; box-sizing: border-box; }
+.kx-ro5-keen .kx-ro6-today-stack > .ant-divider { margin-block: 4px !important; }
+.kx-ro5-keen .kx-ro6-today-stack .ant-pro-card-body { display: block; min-width: 0; width: 100%; box-sizing: border-box; }
+.kx-ro5-keen .kx-ro6-today-stack .ant-pro-card-header { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.kx-ro5-keen .kx-ro6-today-stack :is(.ant-pro-card-title,.ant-pro-core-label-tip,.ant-pro-core-label-tip-subtitle) { width: 100%; min-width: 0; max-width: 100%; white-space: normal; }
+.kx-ro5-keen .kx-ro6-today-stack .ant-list-item { display: block; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
+.kx-ro5-keen .kx-ro6-today-stack :is(.ant-list-item-meta,.ant-list-item-meta-content,.ant-space-vertical,.ant-list-item-meta-title) { width: 100%; min-width: 0; max-width: 100%; }
+.kx-ro5-keen .kx-ro6-today-stack .ant-list-item-meta-title .ant-space-horizontal { display: flex; flex-direction: column; align-items: flex-start; gap: 4px !important; }
+.kx-ro5-keen .kx-ro6-today-stack .ant-space-item { min-width: 0; max-width: 100%; }
+.kx-ro5-keen .kx-ro6-today-stack :is(.ant-typography,.ant-tag,.ant-pro-core-label-tip-subtitle) { white-space: normal; overflow-wrap: break-word; word-break: normal; }
+/* The stack is not dependent on a viewport breakpoint. */
+@container (max-width: 700px) {
+ .kx-ro5-keen .kx-ro6-today-stack :is(.ant-pro-card-body,.ant-pro-card-header) { padding-inline: 8px; }
+}

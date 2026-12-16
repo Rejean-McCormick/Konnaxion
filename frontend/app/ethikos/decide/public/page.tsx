@@ -39,6 +39,7 @@ import Link from 'next/link';
 import React, { useCallback, useMemo, useState } from 'react';
 
 import EthikosPageShell from '@/app/ethikos/EthikosPageShell';
+import '../../../renderops-v4.css';
 import {
   fetchPublicBallots,
   type PublicBallot,
@@ -374,7 +375,7 @@ export default function PublicVotingPage(): JSX.Element {
         </Link>
       }
       secondaryActions={
-        <Space>
+        <Space wrap>
           <Link href="/ethikos/decide/methodology?sidebar=ethikos" prefetch={false}>
             <Button icon={<InfoCircleOutlined />}>{i18nT("ui.ethikos.decide.public.methodology")}</Button>
           </Link>
@@ -384,7 +385,7 @@ export default function PublicVotingPage(): JSX.Element {
         </Space>
       }
     >
-      <PageContainer ghost loading={loading}>
+      <PageContainer ghost loading={loading} className="kx-ro4-contained">
         <Space direction="vertical" size="middle" style={{ width: '100%' }}>
           <Alert
             type="info"
@@ -423,12 +424,13 @@ export default function PublicVotingPage(): JSX.Element {
               <Input.Search
                 placeholder={i18nT("ui.ethikos.decide.public.searchConsultations")}
                 allowClear
-                style={{ width: 280 }}
+                style={{ width: 280, maxWidth: '100%' }}
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
               />
 
               <Radio.Group
+                className="kx-ro4-radio"
                 size="small"
                 value={quickFilter}
                 onChange={(event) =>
@@ -473,6 +475,7 @@ export default function PublicVotingPage(): JSX.Element {
               search={false}
               options={false}
               toolBarRender={false}
+              scroll={{ x: 1180 }}
             />
           )}
 

@@ -1,0 +1,278 @@
+{
+  "format": "fakeplant.ekoh-demo-test-accounts/1",
+  "synthetic_test_assertions": true,
+  "esco_release": "1.2.1",
+  "skills": {
+    "camera": {
+      "uri": "http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798",
+      "fr": "utiliser une caméra",
+      "en": "operate a camera"
+    },
+    "montage": {
+      "uri": "http://data.europa.eu/esco/skill/5ce80f97-b385-4a41-9339-a6593d0709c1",
+      "fr": "effectuer un montage vidéo",
+      "en": "perform video editing"
+    },
+    "pedagogie": {
+      "uri": "http://data.europa.eu/esco/skill/b6d14ab8-3441-4cbe-8a0e-5b4f7f994730",
+      "fr": "concevoir du matériel pédagogique numérique",
+      "en": "develop digital educational materials"
+    },
+    "stocks": {
+      "uri": "http://data.europa.eu/esco/skill/ab6265f2-a9bf-49e8-a9a5-67cbab4de38b",
+      "fr": "gérer des stocks",
+      "en": "manage inventory"
+    },
+    "equipe": {
+      "uri": "http://data.europa.eu/esco/skill/cb668e89-6ef5-4ff3-ab4a-506010e7e70b",
+      "fr": "gérer une équipe",
+      "en": "manage a team"
+    },
+    "cablage": {
+      "uri": "http://data.europa.eu/esco/skill/fd60bbcc-c3b6-4fa5-936c-eef5ae0a2d44",
+      "fr": "installer des câbles basse tension",
+      "en": "install low voltage wiring"
+    }
+  },
+  "profiles": [
+    {
+      "key": "noor",
+      "name": "Noor — qualification",
+      "share": true,
+      "experiences": [
+        {
+          "skill": "equipe",
+          "task": "Coordonner une équipe de bénévoles lors d’un changement d’horaire.",
+          "level": "autonomous"
+        },
+        {
+          "skill": "camera",
+          "task": "Filmer un concert depuis un point fixe.",
+          "level": "advanced"
+        },
+        {
+          "skill": "pedagogie",
+          "task": "Créer une fiche d’initiation numérique pour un atelier.",
+          "level": "assisted"
+        }
+      ]
+    },
+    {
+      "key": "renaud",
+      "name": "Renaud — qualification",
+      "share": true,
+      "experiences": [
+        {
+          "skill": "stocks",
+          "task": "Réconcilier le comptage en fin de quart.",
+          "level": "autonomous"
+        },
+        {
+          "skill": "camera",
+          "task": "Filmer des matchs de volleyball.",
+          "level": "advanced"
+        },
+        {
+          "skill": "montage",
+          "task": "Assembler les séquences et titres d’un résumé sportif.",
+          "level": "assisted"
+        }
+      ]
+    },
+    {
+      "key": "mei",
+      "name": "Mei — qualification",
+      "share": true,
+      "experiences": [
+        {
+          "skill": "camera",
+          "task": "Filmer une démonstration sur établi.",
+          "level": "autonomous"
+        },
+        {
+          "skill": "stocks",
+          "task": "Suivre les entrées et sorties des échantillons.",
+          "level": "advanced"
+        },
+        {
+          "skill": "montage",
+          "task": "Monter une courte capsule de contrôle qualité.",
+          "level": "assisted"
+        }
+      ]
+    },
+    {
+      "key": "sarah",
+      "name": "Sarah — qualification",
+      "share": true,
+      "experiences": [
+        {
+          "skill": "camera",
+          "task": "Filmer un exercice de prise en main.",
+          "level": "autonomous"
+        },
+        {
+          "skill": "pedagogie",
+          "task": "Concevoir un guide numérique pour débutants.",
+          "level": "advanced"
+        }
+      ]
+    },
+    {
+      "key": "arthur",
+      "name": "Arthur — qualification",
+      "share": true,
+      "experiences": [
+        {
+          "skill": "camera",
+          "task": "Filmer une présentation de projet.",
+          "level": "autonomous"
+        },
+        {
+          "skill": "montage",
+          "task": "Monter un clip de présentation avec sous-titres.",
+          "level": "advanced"
+        },
+        {
+          "skill": "equipe",
+          "task": "Répartir les rôles durant un atelier communautaire.",
+          "level": "assisted"
+        }
+      ]
+    },
+    {
+      "key": "amina",
+      "name": "Amina — qualification",
+      "share": true,
+      "experiences": [
+        {
+          "skill": "stocks",
+          "task": "Rapprocher les comptages des quantités enregistrées.",
+          "level": "autonomous"
+        },
+        {
+          "skill": "equipe",
+          "task": "Répartir les postes de distribution de paniers.",
+          "level": "advanced"
+        },
+        {
+          "skill": "pedagogie",
+          "task": "Créer une fiche numérique de formation des bénévoles.",
+          "level": "assisted"
+        }
+      ]
+    },
+    {
+      "key": "clara",
+      "name": "Clara — qualification",
+      "share": true,
+      "experiences": [
+        {
+          "skill": "equipe",
+          "task": "Coordonner les bénévoles d’un atelier de réparation.",
+          "level": "autonomous"
+        },
+        {
+          "skill": "stocks",
+          "task": "Préparer les demandes de réapprovisionnement.",
+          "level": "advanced"
+        }
+      ]
+    },
+    {
+      "key": "luis",
+      "name": "Luis — qualification",
+      "share": true,
+      "experiences": [
+        {
+          "skill": "cablage",
+          "task": "Réaliser un montage basse tension sur banc pédagogique.",
+          "level": "autonomous"
+        },
+        {
+          "skill": "camera",
+          "task": "Filmer une répétition associative.",
+          "level": "advanced"
+        }
+      ]
+    },
+    {
+      "key": "ines",
+      "name": "Inès — qualification",
+      "share": true,
+      "experiences": [
+        {
+          "skill": "cablage",
+          "task": "Installer un câblage basse tension sur montage d’essai.",
+          "level": "autonomous"
+        },
+        {
+          "skill": "stocks",
+          "task": "Tenir à jour le stock de pièces d’essai.",
+          "level": "advanced"
+        },
+        {
+          "skill": "pedagogie",
+          "task": "Préparer un support numérique de procédure.",
+          "level": "assisted"
+        }
+      ]
+    },
+    {
+      "key": "zoe",
+      "name": "Zoé — qualification",
+      "share": true,
+      "experiences": [
+        {
+          "skill": "equipe",
+          "task": "Coordonner l’accueil des familles lors de portes ouvertes.",
+          "level": "autonomous"
+        },
+        {
+          "skill": "stocks",
+          "task": "Tenir le registre des prêts et retours.",
+          "level": "advanced"
+        },
+        {
+          "skill": "montage",
+          "task": "Assembler les séquences d’une courte rétrospective.",
+          "level": "assisted"
+        }
+      ]
+    },
+    {
+      "key": "diego",
+      "name": "Diego — qualification",
+      "share": true,
+      "experiences": [
+        {
+          "skill": "cablage",
+          "task": "Réaliser le câblage d’un banc pédagogique.",
+          "level": "autonomous"
+        },
+        {
+          "skill": "stocks",
+          "task": "Contrôler les pièces nécessaires à l’atelier.",
+          "level": "advanced"
+        }
+      ]
+    },
+    {
+      "key": "vincent",
+      "name": "Vincent — qualification",
+      "share": false,
+      "experiences": [
+        {
+          "skill": "camera",
+          "task": "Filmer des prestations depuis la scène.",
+          "level": "autonomous"
+        },
+        {
+          "skill": "montage",
+          "task": "Assembler les captations d’une représentation.",
+          "level": "advanced"
+        }
+      ]
+    }
+  ]
+}

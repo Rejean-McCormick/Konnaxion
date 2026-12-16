@@ -1,0 +1,17 @@
+[
+  {
+    "path": "frontend/app/keenkonnect/dashboard/page.tsx",
+    "before": "40ed093907746cad9de0be02cef365b4e014f4a49d95b2c162463c6233f83e64",
+    "after": "b16e0ce3c360d3ab24e7c1e31a5a4277b1e42414f083454845fb656e5aa907c6"
+  },
+  {
+    "path": "frontend/app/ethikos/insights/page.tsx",
+    "before": "16d2df1b375bf69cac43e1a45c05fd4685890ef167e1557bc4ec91f2257dd354",
+    "after": "30397e87f9beb1c7f8ba040e439729a179e3d801150bd464d70401476fe3ad04"
+  },
+  {
+    "path": "frontend/app/renderops-v5.css",
+    "before": null,
+    "after": "26491078eff05efa6bcf7d6a6aafab9b8dcb17e5eee68bea51f2d4706d53563a"
+  }
+]

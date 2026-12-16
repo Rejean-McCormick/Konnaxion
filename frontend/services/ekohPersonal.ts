@@ -19,5 +19,5 @@ export const saveConsent = (id: string, body: Json) => put<Json>(`${me}consents/
 export const revokeConsent = (id: string) => del<ConsentRow>(`${me}consents/${idPath(id)}/`);
 export const sharedProjection = (id: string, purpose: 'discovery' | 'consultation') => get<Json>(`${base}shared/${purpose}/${idPath(id)}/`);
 export const readExpertise = (body: Json) => post<Reading>(me + 'expertise-reading/', body);
-export const discoverExpertise = (body: Json) => post<Discovery>(me + 'expertise-discovery/', body);
+export const discoverExpertise = (body: Json) => post<Discovery>(me + 'expertise-discovery/', body, { timeout: 60000 });
 export const searchCatalogue = (q: string, kind: Kind, locale: string, offset = 0) => get<Page<CatalogueRow>>(base + 'catalogue/', { params: { q, kind, locale, version: '1.2.1', limit: 25, offset } });

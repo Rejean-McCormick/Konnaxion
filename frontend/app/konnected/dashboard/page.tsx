@@ -3,6 +3,7 @@
 
 import { apiFetch } from '@/api';
 import { useLanguage } from '@/context/LanguageContext';
+import '../../renderops-v4.css';
 import {
   CheckCircleOutlined,
   ExclamationCircleOutlined,
@@ -1366,7 +1367,7 @@ export default function KonnectedDashboardPage() {
         </Button>
       }
       secondaryActions={
-        <Space>
+        <Space wrap>
           <Button href="/konnected/certifications/certification-programs">
             {i18nT("ui.konnected.dashboard.certifications")}
           </Button>
@@ -1376,7 +1377,7 @@ export default function KonnectedDashboardPage() {
         </Space>
       }
     >
-      <PageContainer>
+      <PageContainer className="kx-ro4-contained">
         <Row gutter={[16, 16]}>
           <Col xs={24} xl={16}>
             <CertificationsTile />

@@ -20,3 +20,21 @@ owner-controlled. No new migration or World release change.
 The exact installed IK draft profile/schema/runtime file SHA-256 values are
 pinned; no implicit index activation. Production remains blocked until
 peer identity and authorization are adopted and independently tested.
+
+
+<!-- ekoh-video-p7-20261213:begin -->
+## Extension de qualification FakePlant : projet vidéo p7
+
+Le périmètre historique Atlas-47 (p4) reste disponible. La nouvelle
+qualification permet de sélectionner explicitement, pour une seule lane
+de développement à la fois, p4 ou p7, sur la release 132 du même World
+FakePlant. Le contrôle du propriétaire, les signatures, l'expiration et
+les profils IK draft restent obligatoires.
+
+Le scénario vidéo p7 vérifie en lecture les trois références Task
+canoniques Orgo et leurs références sources KeenKonnect. Les statuts
+de chaque système restent distincts. Katalyse reçoit un instantané minimal
+des tâches et de leurs références, sans dossiers personnels ni identifiants
+d'accès Orgo. La proposition et la décision de retour non acceptante sont
+des preuves de qualification de développement, pas une admission en production.
+<!-- ekoh-video-p7-20261213:end -->

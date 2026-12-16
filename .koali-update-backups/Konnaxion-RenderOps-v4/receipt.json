@@ -1,0 +1,52 @@
+{
+  "files": [
+    {
+      "path": "frontend/app/keenkonnect/dashboard/page.tsx",
+      "before": "86c7ae1de415e1003b2478114b895e191222df40407ca8dd36114e46bba6805b",
+      "after": "40ed093907746cad9de0be02cef365b4e014f4a49d95b2c162463c6233f83e64",
+      "changed": true
+    },
+    {
+      "path": "frontend/app/keenkonnect/projects/project-workspace/page.tsx",
+      "before": "74ff94bc5c428e7ff86b6083cec239b626adefb8e050a991d3d13157583aa2da",
+      "after": "fd8a1b265abdf3ad8049ec0ecbad1b1fe2b35571d453c916830672129680c0b0",
+      "changed": true
+    },
+    {
+      "path": "frontend/app/keenkonnect/KeenPageShell.tsx",
+      "before": "ab7c27599239a307dd95c2bba757432cdfc6c6b0ee8993d45e7b18b3237d7bd8",
+      "after": "78175b8300819a1b586a90a13b3cd3c6703833e8479ae6d2bb83555fcb3f2df5",
+      "changed": true
+    },
+    {
+      "path": "frontend/app/ethikos/decide/public/page.tsx",
+      "before": "16c34d1df6927c8114b087d459c6d95cd77e6751d18e43d7b931d0091d530dbc",
+      "after": "a3ef656925a04c9abcc46d41e2ea09a1d4bf8c710e37c3eceaa84ae00b99c526",
+      "changed": true
+    },
+    {
+      "path": "frontend/app/reports/usage/page.tsx",
+      "before": "3dc887d5003a062296bcc98f46a102d1ebf7572ba5dfe60d8fcfcb9900fdc597",
+      "after": "eda9fac8243c526c7dede16c0b25f5fcf8962ee5bcb3fcd700fd26db97521063",
+      "changed": true
+    },
+    {
+      "path": "frontend/app/konnected/dashboard/page.tsx",
+      "before": "4727031a077d53cad08d81b3cef7ccd32f66a8eaef5e32f2646273343265895a",
+      "after": "09f763f9873d0ad0d91b1b13d3b45aeadc18cb5dc2de3bd932363f6884248f86",
+      "changed": true
+    },
+    {
+      "path": "frontend/app/ethikos/deliberate/elite/page.tsx",
+      "before": "169bdf3aa1f2301df957519e70e3d75e3a76f180e4373a8d9ced590be311d8e1",
+      "after": "c629d29fc6978ad4fe708647fb749da0e875f052011288942a2d8adb260f44c3",
+      "changed": true
+    },
+    {
+      "path": "frontend/app/renderops-v4.css",
+      "before": null,
+      "after": "9a8161051759582a1f33467f0922ee7d75ac1f318257867733d0a2e269f89e7f",
+      "changed": true
+    }
+  ]
+}

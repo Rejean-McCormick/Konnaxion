@@ -33,6 +33,9 @@ import Link from 'next/link';
 import React from 'react';
 
 import KeenPageShell from '@/app/keenkonnect/KeenPageShell';
+import '../../renderops-v5.css';
+import '../../renderops-v6.css';
+import '../../renderops-v7.css';
 
 const { Text, Paragraph } = Typography;
 
@@ -304,10 +307,11 @@ export default function KeenKonnectDashboard(): JSX.Element {
   const { t: i18nT } = useLanguage();
   return (
     <KeenPageShell
+      responsive
       title={i18nT("ui.keenkonnect.dashboard.keenkonnectDashboard")}
       description={i18nT("ui.keenkonnect.dashboard.orchestrateProjectsWorkspacesAndKnowledgeAcrossYour")}
       toolbar={
-        <Space>
+        <Space wrap>
           <Link href="/keenkonnect/projects/my-projects">
             <Button>{i18nT("ui.keenkonnect.dashboard.viewProjects")}</Button>
           </Link>
@@ -319,6 +323,7 @@ export default function KeenKonnectDashboard(): JSX.Element {
         </Space>
       }
     >
+      <div className="kx-ro5-keen">
       <Alert
         type="info"
         showIcon
@@ -343,10 +348,10 @@ export default function KeenKonnectDashboard(): JSX.Element {
       </ProCard>
 
       {/* Main columns: projects/workspaces vs today-at-a-glance */}
-      <ProCard split="vertical" gutter={16} style={{ marginBottom: 16 }}>
+      <div className="kx-ro4-grid kx-ro4-grid-main">
         {/* Projects & Workspaces */}
         <ProCard
-          colSpan={{ xs: 24, xl: 16 }}
+          className="kx-ro7-projects-card"
           title={i18nT("ui.keenkonnect.dashboard.projectsWorkspaces")}
           subTitle={i18nT("ui.keenkonnect.dashboard.collaborationSubtitle")}
         >
@@ -455,10 +460,10 @@ export default function KeenKonnectDashboard(): JSX.Element {
 
         {/* Today at a Glance */}
         <ProCard
-          colSpan={{ xs: 24, xl: 8 }}
           title={i18nT("ui.keenkonnect.dashboard.todayAtAGlance")}
           extra={<Badge count={notifications.length} offset={[8, 0]} />}
         >
+          <div className="kx-ro6-today-stack">
           {/* My Tasks */}
           <ProCard
             title={i18nT("ui.keenkonnect.dashboard.myTasks")}
@@ -529,14 +534,14 @@ export default function KeenKonnectDashboard(): JSX.Element {
               )}
             />
           </ProCard>
+          </div>{/* kx-ro6-today-stack */}
         </ProCard>
-      </ProCard>
+      </div>
 
       {/* Knowledge Hub & Recent Activity */}
-      <ProCard gutter={16} split="vertical" style={{ marginBottom: 16 }}>
+      <div className="kx-ro4-grid kx-ro4-grid-pair">
         {/* Knowledge Hub */}
         <ProCard
-          colSpan={{ xs: 24, md: 12 }}
           title={i18nT("ui.keenkonnect.dashboard.knowledgeHub")}
           subTitle={i18nT("ui.keenkonnect.dashboard.knowledgeHubSubtitle")}
           extra={
@@ -586,7 +591,6 @@ export default function KeenKonnectDashboard(): JSX.Element {
 
         {/* Recent Activity */}
         <ProCard
-          colSpan={{ xs: 24, md: 12 }}
           title={i18nT("ui.keenkonnect.dashboard.recentActivity")}
           subTitle={i18nT("ui.keenkonnect.dashboard.recentActivitySubtitle")}
         >
@@ -604,13 +608,12 @@ export default function KeenKonnectDashboard(): JSX.Element {
             }))}
           />
         </ProCard>
-      </ProCard>
+      </div>
 
       {/* AI matching + Ethikos Profile & Quick Actions */}
-      <ProCard gutter={16} split="vertical">
+      <div className="kx-ro4-grid kx-ro4-grid-pair kx-ro4-grid-ai">
         {/* AI Team Matching */}
         <ProCard
-          colSpan={{ xs: 24, md: 12 }}
           title={i18nT("ui.keenkonnect.dashboard.aiTeamMatching_d9ae77")}
           subTitle={i18nT("ui.keenkonnect.dashboard.aiMatchingSubtitle")}
           extra={
@@ -649,7 +652,6 @@ export default function KeenKonnectDashboard(): JSX.Element {
 
         {/* Ethikos Profile & Quick Actions */}
         <ProCard
-          colSpan={{ xs: 24, md: 12 }}
           title={i18nT("ui.keenkonnect.dashboard.ethikosProfileImpact")}
           subTitle={i18nT("ui.keenkonnect.dashboard.ethikosImpactSubtitle")}
         >
@@ -696,7 +698,7 @@ export default function KeenKonnectDashboard(): JSX.Element {
               style={{ padding: 0 }}
             >
               <List
-                grid={{ gutter: 16, xs: 1, sm: 2 }}
+                grid={{ gutter: 12, column: 1 }}
                 dataSource={quickActions(i18nT)}
                 renderItem={(action) => (
                   <List.Item key={action.key}>
@@ -716,7 +718,8 @@ export default function KeenKonnectDashboard(): JSX.Element {
             </ProCard>
           </Space>
         </ProCard>
-      </ProCard>
+      </div>
+      </div>{/* kx-ro5-keen */}
     </KeenPageShell>
   );
 }

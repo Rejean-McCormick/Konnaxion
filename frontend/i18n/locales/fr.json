@@ -1634,6 +1634,7 @@
     "yourVote": "Votre vote"
   },
   "header": {
+    "toggleNavigation": "Basculer le menu de navigation",
     "myProfile": "Mon profil",
     "signIn": "Se connecter",
     "signOut": "Se déconnecter",

@@ -1,0 +1,15 @@
+/* RenderOps v7: only the Projects & Workspaces card header, in a narrow dashboard. */
+@container (max-width: 480px) {
+  .kx-ro5-keen .kx-ro7-projects-card > .ant-pro-card-header > .ant-pro-card-title {
+    flex: 1 1 100%; width: 100%; min-width: 0; max-width: 100%;
+    white-space: normal;
+  }
+  .kx-ro5-keen .kx-ro7-projects-card > .ant-pro-card-header > .ant-pro-card-title .ant-pro-core-label-tip {
+    display: flex; flex-direction: column; align-items: stretch;
+    gap: 4px; width: 100%; min-width: 0; max-width: 100%;
+  }
+  .kx-ro5-keen .kx-ro7-projects-card > .ant-pro-card-header > .ant-pro-card-title .ant-pro-core-label-tip > * {
+    flex: 0 1 auto; width: 100%; min-width: 0; max-width: 100%;
+    margin-inline-start: 0; white-space: normal; overflow-wrap: break-word; word-break: normal;
+  }
+}

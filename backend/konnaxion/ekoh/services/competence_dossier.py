@@ -19,6 +19,13 @@ def link_state(scope, data):
     if link is None:
         return 'not_linked'
     row = ExperienceRevision.objects.filter(**scope, experience_id=link['experience_id']).order_by('-revision').first()
+    return link_state_from_row(data, row)
+
+
+def link_state_from_row(data, row):
+    link = data.get('experience')
+    if link is None:
+        return 'not_linked'
     if row is None:
         return 'unavailable'
     if row.withdrawn:
@@ -69,12 +76,13 @@ def get_competence(request, competence_id, *, revision=None):
         return dto(scope, row)
 
 
-def lock_competence(scope, competence_id):
-    lock = int.from_bytes(hashlib.sha256(
+def competence_lock_key(scope, competence_id):
+    return int.from_bytes(hashlib.sha256(
         f"ekoh-competence:{scope['owner_id']}:{scope['world_id']}:{scope['release_id']}:{competence_id}".encode()
     ).digest()[:8], 'big', signed=True)
+def lock_competence(scope, competence_id):
     with connection.cursor() as cursor:
-        cursor.execute('SELECT pg_advisory_xact_lock(%s::bigint)', [lock])
+        cursor.execute('SELECT pg_advisory_xact_lock(%s::bigint)', [competence_lock_key(scope, competence_id)])
 
 
 def write_competence(request, competence_id, command):

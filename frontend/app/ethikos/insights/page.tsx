@@ -51,6 +51,7 @@ import React, { useMemo, useState } from 'react';
 
 import EthikosPageShell from '@/app/ethikos/EthikosPageShell';
 import ChartCard from '@/components/charts/ChartCard';
+import '../../renderops-v5.css';
 import {
   type DecisionResult,
   type DecisionScope,
@@ -62,6 +63,26 @@ import {
   fetchPulseLiveData,
   fetchPulseOverview,
 } from '@/services/pulse';
+
+function InsightSparkline({ data }: { data: React.ComponentProps<typeof ChartCard>['data'] }) {
+  const host = React.useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(0);
+  React.useEffect(() => {
+    const node = host.current;
+    if (!node) return;
+    const measure = () => setWidth(Math.floor(node.clientWidth));
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div ref={host} className="kx-ro5-sparkline">
+      {width > 0 && <ChartCard type="line" data={data} width={width} autoFit={false}
+        height={44} axis={{ x: false, y: false }} padding={0} legend={false} />}
+    </div>
+  );
+}
 
 const { RangePicker } = DatePicker;
 const { Option } = Select;
@@ -407,7 +428,7 @@ export default function EthikosOverviewPage(): JSX.Element {
 
   return (
     <EthikosPageShell {...shellProps}>
-      <PageContainer ghost>
+      <PageContainer ghost className="kx-ro5-insights">
         {data?.errors.length ? (
           <Alert
             showIcon
@@ -435,7 +456,7 @@ export default function EthikosOverviewPage(): JSX.Element {
           }
           style={{ marginBottom: 16 }}
         >
-          <ProCard gutter={[16, 16]} wrap ghost>
+          <ProCard className="kx-ro5-insights-grid kx-ro5-four" ghost>
             {workflowCards.map((item) => (
               <ProCard
                 key={item.title}
@@ -463,8 +484,7 @@ export default function EthikosOverviewPage(): JSX.Element {
 
         <ProCard
           title={i18nT("ui.ethikos.insights.currentSnapshot")}
-          gutter={[16, 16]}
-          wrap
+          className="kx-ro5-insights-grid kx-ro5-four"
           style={{ marginBottom: 16 }}
         >
           {overviewKpis.length > 0 ? (
@@ -498,7 +518,7 @@ export default function EthikosOverviewPage(): JSX.Element {
           )}
         </ProCard>
 
-        <ProCard gutter={[16, 16]} wrap style={{ marginBottom: 16 }}>
+        <ProCard className="kx-ro5-insights-grid kx-ro5-three" style={{ marginBottom: 16 }}>
           <ProCard
             colSpan={{ xs: 24, xl: 8 }}
             title={
@@ -594,17 +614,10 @@ export default function EthikosOverviewPage(): JSX.Element {
                       precision: 0,
                     }}
                     chart={
-                      <ChartCard
-                        type="line"
-                        data={counter.history.map((point) => ({
-                          x: point.x,
-                          y: point.y,
-                        }))}
-                        height={44}
-                        axis={{ x: false, y: false }}
-                        padding={0}
-                        legend={false}
-                      />
+                      <InsightSparkline data={counter.history.map((point) => ({
+                        x: point.x,
+                        y: point.y,
+                      }))} />
                     }
                   />
                 ))}
@@ -703,8 +716,7 @@ export default function EthikosOverviewPage(): JSX.Element {
 
         <ProCard
           title={i18nT("ui.ethikos.insights.deepDiveAreas")}
-          gutter={[16, 16]}
-          wrap
+          className="kx-ro5-insights-grid kx-ro5-four"
         >
           <ProCard
             colSpan={{ xs: 24, md: 12, xl: 6 }}

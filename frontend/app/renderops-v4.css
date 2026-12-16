@@ -1,0 +1,26 @@
+/* RenderOps v4: opt-in page layout; no document overflow masking. */
+.kx-keen-responsive, .kx-ro4-contained { min-width: 0; max-width: 100%; }
+.kx-ro4-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; margin-bottom: 16px; align-items: start; }
+.kx-ro4-grid > * { min-width: 0; width: 100%; max-width: 100%; }
+@container (min-width: 960px) {
+ .kx-ro4-grid-main { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+ .kx-ro4-grid-pair { grid-template-columns: repeat(2,minmax(0,1fr)); }
+ .kx-ro4-grid-workspace { grid-template-columns: minmax(220px, 1fr) minmax(0, 3fr); }
+}
+:is(.kx-keen-responsive,.kx-ro4-contained) :is(.ant-pro-card,.ant-pro-card-col,.ant-pro-card-body,.ant-pro-card-header,.ant-pro-card-title,.ant-pro-card-extra,.ant-pro-core-label-tip,.ant-pro-core-label-tip-subtitle,.ant-list,.ant-list-item,.ant-list-item-meta-content,.ant-space,.ant-space-item,.ant-tabs,.ant-tabs-content-holder,.ant-pro-page-container,.ant-pro-page-container-children-container,.ant-pro-table,.ant-table-wrapper,.ant-spin-nested-loading,.ant-spin-container,.ant-table,.ant-table-container,.ant-row,.ant-col) { min-width: 0; max-width: 100%; }
+:is(.kx-keen-responsive,.kx-ro4-contained) :is(.ant-pro-card-header,.ant-pro-card-title,.ant-pro-core-label-tip,.ant-space-horizontal,.ant-list-item,.ant-radio-group,.ant-pagination) { flex-wrap: wrap; }
+:is(.kx-keen-responsive,.kx-ro4-contained) :is(.ant-pro-card-title,.ant-pro-card-extra,.ant-pro-core-label-tip-subtitle,.ant-typography,.ant-tag,.ant-badge-status-text,.ant-btn,.ant-radio-button-wrapper) { white-space: normal; overflow-wrap: anywhere; }
+:is(.kx-keen-responsive,.kx-ro4-contained) .ant-pro-core-label-tip { display: flex; align-items: baseline; gap: 4px 8px; }
+:is(.kx-keen-responsive,.kx-ro4-contained) .ant-pro-core-label-tip-subtitle { margin-inline-start: 0; }
+:is(.kx-keen-responsive,.kx-ro4-contained) .ant-pro-card-header { gap: 8px; }
+:is(.kx-keen-responsive,.kx-ro4-contained) .ant-space-item > * { max-width: 100%; }
+:is(.kx-keen-responsive,.kx-ro4-contained) .ant-btn { max-width: 100%; height: auto; min-height: 32px; }
+:is(.kx-keen-responsive,.kx-ro4-contained) :is(.ant-table-content,.ant-table-body) { max-width: 100%; overflow-x: auto; }
+.kx-ro4-contained .kx-ro4-radio { display: flex; gap: 4px; }
+.kx-ro4-contained .kx-ro4-radio .ant-radio-button-wrapper { height: auto; min-height: 28px; }
+@media (max-width: 575px) {
+ .kx-keen-responsive { padding-inline: 12px; }
+ .kx-ro4-contained .ant-pro-page-container-children-container { padding-inline: 0; }
+ :is(.kx-keen-responsive,.kx-ro4-contained) :is(.ant-pro-card-header,.ant-pro-card-body) { padding-inline: 12px; }
+ :is(.kx-keen-responsive,.kx-ro4-contained) .ant-pro-card-extra { flex: 0 1 100%; }
+}

@@ -5,6 +5,8 @@ import Head from 'next/head';
 import React, { type ReactNode } from 'react';
 
 import usePageTitle from '@/hooks/usePageTitle';
+import './renderops-responsive.css';
+import '../renderops-v4.css';
 
 type KeenPageProps = {
   /** Gros titre de la page, affiché en <h1> */
@@ -27,6 +29,7 @@ type KeenPageProps = {
 
   /** Largeur max de la zone centrale */
   maxWidth?: number | string;
+  responsive?: boolean;
 };
 
 export default function KeenPage({
@@ -36,6 +39,7 @@ export default function KeenPage({
   children,
   toolbar,
   maxWidth = 1200,
+  responsive = false,
 }: KeenPageProps): JSX.Element {
   const finalMetaTitle = metaTitle ?? `KeenKonnect · ${title}`;
 
@@ -48,7 +52,7 @@ export default function KeenPage({
         <title>{finalMetaTitle}</title>
       </Head>
 
-      <div className="container mx-auto p-5" style={{ maxWidth }}>
+      <div className={`container mx-auto p-5${responsive ? " kx-keen-responsive" : ""}`} style={{ maxWidth }}>
         {/* Header de page standardisé */}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -58,7 +62,7 @@ export default function KeenPage({
             )}
           </div>
 
-          {toolbar && <div className="flex items-center gap-2">{toolbar}</div>}
+          {toolbar && <div className="flex min-w-0 flex-wrap items-center gap-2">{toolbar}</div>}
         </div>
 
         {/* Contenu spécifique à la page */}

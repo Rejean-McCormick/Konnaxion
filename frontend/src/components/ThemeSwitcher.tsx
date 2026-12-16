@@ -24,8 +24,8 @@ const ThemeSwitcher: React.FC = () => {
     <Dropdown trigger={['click']} menu={{ items, selectable: true, selectedKeys: [themeType], onClick: ({ key }) => {
       if (Object.prototype.hasOwnProperty.call(themeById, key)) setThemeType(key as ThemeId);
     } }}>
-      <Button aria-label={`${t('theme.change')}: ${token.label ?? t('theme.fallbackLabel')}`} aria-haspopup="menu">
-        <span aria-hidden="true">{token.icon}</span>{token.label ?? t('theme.fallbackLabel')}
+      <Button className="k-theme-switcher" aria-label={`${t('theme.change')}: ${token.label ?? t('theme.fallbackLabel')}`} aria-haspopup="menu">
+        <span aria-hidden="true">{token.icon}</span><span className="k-theme-label">{token.label ?? t('theme.fallbackLabel')}</span>
       </Button>
     </Dropdown>
   );

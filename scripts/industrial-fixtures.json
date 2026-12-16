@@ -1,0 +1,218 @@
+{
+  "format": "fakeplant.ekoh-demo-specialized/1",
+  "synthetic_test_assertions": true,
+  "esco_release": "1.2.1",
+  "skills": {
+    "automatisation": {
+      "uri": "http://data.europa.eu/esco/skill/df12fd50-55dc-4cfd-a021-818880668789",
+      "fr": "entretenir les systèmes de commande d'équipements automatisés",
+      "en": "maintain control systems for automated equipment"
+    },
+    "schemas": {
+      "uri": "http://data.europa.eu/esco/skill/fe96f581-4905-4282-819c-922c68bda989",
+      "fr": "interpréter des schémas électriques",
+      "en": "interpret electrical diagrams"
+    },
+    "metrologie": {
+      "uri": "http://data.europa.eu/esco/skill/6a72c057-499f-4fe4-b425-0fbe2a50ce07",
+      "fr": "étalonner des instruments mécatroniques",
+      "en": "calibrate mechatronic instruments"
+    },
+    "essais": {
+      "uri": "http://data.europa.eu/esco/skill/a917fd91-866d-4ecf-a70e-894b755f9baf",
+      "fr": "élaborer des procédures d’essai mécatronique",
+      "en": "develop mechatronic test procedures"
+    },
+    "capteurs": {
+      "uri": "http://data.europa.eu/esco/skill/6e34b68e-0d61-49f2-bc4d-571c0326d857",
+      "fr": "tester des capteurs",
+      "en": "test sensors"
+    },
+    "hydraulique": {
+      "uri": "http://data.europa.eu/esco/skill/8eebf05f-4495-4fd5-b1f0-cb85750295be",
+      "fr": "entretenir des systèmes hydrauliques",
+      "en": "maintain hydraulic systems"
+    },
+    "pneumatique": {
+      "uri": "http://data.europa.eu/esco/skill/82da5835-1759-4eeb-9d58-a834ee80384e",
+      "fr": "installer des systèmes pneumatiques",
+      "en": "install pneumatic systems"
+    }
+  },
+  "profiles": [
+    {
+      "key": "leonie",
+      "name": "Léonie — démo",
+      "share": true,
+      "experiences": [
+        {
+          "skill": "automatisation",
+          "task": "Maintenance des commandes d’une cellule de conditionnement",
+          "level": "advanced"
+        },
+        {
+          "skill": "schemas",
+          "task": "Lecture des schémas d’armoires de commande",
+          "level": "autonomous"
+        },
+        {
+          "skill": "capteurs",
+          "task": "Diagnostic de capteurs de présence",
+          "level": "autonomous"
+        }
+      ]
+    },
+    {
+      "key": "hugo",
+      "name": "Hugo — démo",
+      "share": true,
+      "experiences": [
+        {
+          "skill": "metrologie",
+          "task": "Étalonnage sur banc d’instrumentation mécatronique",
+          "level": "advanced"
+        },
+        {
+          "skill": "capteurs",
+          "task": "Essais de répétabilité de capteurs",
+          "level": "autonomous"
+        },
+        {
+          "skill": "essais",
+          "task": "Préparation de protocoles de validation de banc",
+          "level": "assisted"
+        }
+      ]
+    },
+    {
+      "key": "fatima",
+      "name": "Fatima — démo",
+      "share": true,
+      "experiences": [
+        {
+          "skill": "schemas",
+          "task": "Analyse des schémas électriques de lignes de convoyage",
+          "level": "advanced"
+        },
+        {
+          "skill": "hydraulique",
+          "task": "Maintenance de groupes hydrauliques",
+          "level": "autonomous"
+        },
+        {
+          "skill": "pneumatique",
+          "task": "Installation de systèmes pneumatiques sur un banc de formation",
+          "level": "autonomous"
+        }
+      ]
+    },
+    {
+      "key": "mateo",
+      "name": "Mateo — démo",
+      "share": true,
+      "experiences": [
+        {
+          "skill": "essais",
+          "task": "Rédaction de procédures d’essai pour cellules mécatroniques",
+          "level": "advanced"
+        },
+        {
+          "skill": "automatisation",
+          "task": "Entretien des commandes d’une ligne pilote",
+          "level": "autonomous"
+        }
+      ]
+    },
+    {
+      "key": "elise",
+      "name": "Élise — démo",
+      "share": true,
+      "experiences": [
+        {
+          "skill": "metrologie",
+          "task": "Contrôle métrologique de systèmes de mesure en atelier",
+          "level": "autonomous"
+        },
+        {
+          "skill": "schemas",
+          "task": "Interprétation de plans de câblage pour diagnostic",
+          "level": "autonomous"
+        }
+      ]
+    },
+    {
+      "key": "samir",
+      "name": "Samir — démo",
+      "share": true,
+      "experiences": [
+        {
+          "skill": "automatisation",
+          "task": "Maintenance de commandes sur équipements automatisés",
+          "level": "autonomous"
+        },
+        {
+          "skill": "hydraulique",
+          "task": "Suivi d’entretien de systèmes hydrauliques",
+          "level": "advanced"
+        },
+        {
+          "skill": "pneumatique",
+          "task": "Intégration de composants pneumatiques sur une cellule de manutention",
+          "level": "autonomous"
+        }
+      ]
+    },
+    {
+      "key": "juliette",
+      "name": "Juliette — démo",
+      "share": true,
+      "experiences": [
+        {
+          "skill": "essais",
+          "task": "Préparation d’essais de validation après intervention",
+          "level": "autonomous"
+        },
+        {
+          "skill": "capteurs",
+          "task": "Qualification de capteurs en production",
+          "level": "advanced"
+        }
+      ]
+    },
+    {
+      "key": "nabil",
+      "name": "Nabil — démo",
+      "share": false,
+      "experiences": [
+        {
+          "skill": "metrologie",
+          "task": "Étalonnage d’instruments sur une cellule d’essai",
+          "level": "autonomous"
+        },
+        {
+          "skill": "automatisation",
+          "task": "Maintenance de systèmes de commande d’équipements automatisés",
+          "level": "autonomous"
+        }
+      ]
+    }
+  ],
+  "roles": [
+    [
+      "Automatisation",
+      "automatisation"
+    ],
+    [
+      "Électrotechnique",
+      "schemas"
+    ],
+    [
+      "Instrumentation",
+      "metrologie"
+    ],
+    [
+      "Validation technique",
+      "essais"
+    ]
+  ]
+}

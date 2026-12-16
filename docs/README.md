@@ -88,3 +88,7 @@ In this Konnaxion phrase, **Truth** means the uniquely owned source/civic state 
 ## Vérification des dépôts satellites
 
 - [Contrats, versions et limites de qualification (27 octobre 2026)](Integration-Verification-2026-10-27.md)
+
+
+<!-- ekoh-cloture-20261215 -->
+- [EkoH/FakePlant — état de qualification du 15 décembre 2026](Technical-Reference/EkoH%20Smart%20Vote/FAKEPLANT_CLOTURE_2026-12-15.md)

@@ -1,0 +1,46 @@
+{
+  "files": [
+    {
+      "path": "frontend/app/keenkonnect/KeenPageShell.tsx",
+      "before": "84d6c34f583136ff0fe3f7b2437f25720f382a525158f305d7271c436cbf86f4",
+      "after": "ab7c27599239a307dd95c2bba757432cdfc6c6b0ee8993d45e7b18b3237d7bd8",
+      "changed": true
+    },
+    {
+      "path": "frontend/app/keenkonnect/dashboard/page.tsx",
+      "before": "3da93df711f5f5df71fda586f08eca726d86e0b5fa0d9f7776191ffa8cb341f5",
+      "after": "86c7ae1de415e1003b2478114b895e191222df40407ca8dd36114e46bba6805b",
+      "changed": true
+    },
+    {
+      "path": "frontend/app/keenkonnect/projects/project-workspace/page.tsx",
+      "before": "5a710aa5590e4d67dfcec3d86d674d381684d5072cf553a9df543a43468be1bc",
+      "after": "74ff94bc5c428e7ff86b6083cec239b626adefb8e050a991d3d13157583aa2da",
+      "changed": true
+    },
+    {
+      "path": "frontend/app/keenkonnect/renderops-responsive.css",
+      "before": null,
+      "after": "75d820f5b1edf77b44c689890a543962b0a6e3af61669ac5738b075991f8f8f0",
+      "changed": true
+    },
+    {
+      "path": "frontend/app/konnected/dashboard/page.tsx",
+      "before": "016df7b16697be7ed2591a5d969512d6cae6bef5f26b49900d0ff5bb4b55f5de",
+      "after": "4727031a077d53cad08d81b3cef7ccd32f66a8eaef5e32f2646273343265895a",
+      "changed": true
+    },
+    {
+      "path": "frontend/app/ethikos/decide/public/page.tsx",
+      "before": "a695755fd67d78e6232c8d09e6ead2536c2c02690f8d27e3acc17a7430cd18db",
+      "after": "16c34d1df6927c8114b087d459c6d95cd77e6751d18e43d7b931d0091d530dbc",
+      "changed": true
+    },
+    {
+      "path": "frontend/app/kontrol/dashboard/page.tsx",
+      "before": "b8024df5ad7c0bac7b8ed217ad7eddfdc5165a3742df18055cf699e7159a349e",
+      "after": "b05324fc3b2e30d8250fc5e0507ba5c4b08100ccb4c515c96f3817f0dda477f6",
+      "changed": true
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "Konnaxion-RenderFix-20261214-v1",
+  "root": "C:\\mycode\\Konnaxion\\Konnaxion",
+  "entries": [
+    {
+      "path": "frontend/components/worlds/WorldSwitcher.tsx",
+      "source": "C:\\Users\\rejea\\AppData\\Local\\Temp\\Konnaxion_RenderFix_0819792de26f44929e25ff24d8bc4129\\overlay\\frontend\\components\\worlds\\WorldSwitcher.tsx",
+      "kind": "text",
+      "existed": true,
+      "before": "2e1fb2a863ce625fb76e982d7d36b300293526dc40ec61176d3ee0bb11a75db2",
+      "after": "6d094f73be7c96279c806164dc760ee4b4e48cac1c896c4196e80f5cfef8d7ec",
+      "originalRaw": "2e1fb2a863ce625fb76e982d7d36b300293526dc40ec61176d3ee0bb11a75db2"
+    },
+    {
+      "path": "frontend/components/layout-components/Header.tsx",
+      "source": "C:\\Users\\rejea\\AppData\\Local\\Temp\\Konnaxion_RenderFix_0819792de26f44929e25ff24d8bc4129\\overlay\\frontend\\components\\layout-components\\Header.tsx",
+      "kind": "text",
+      "existed": true,
+      "before": "42be9f6cd3ac8df600490489d031968882cdc1f7458e6527371ed29f261a5a85",
+      "after": "d9c481ecdf7922e4c8857440aed35c0e76a4c8525a07c0d04d9a6f2d1de3e351",
+      "originalRaw": "42be9f6cd3ac8df600490489d031968882cdc1f7458e6527371ed29f261a5a85"
+    },
+    {
+      "path": "frontend/components/layout-components/MainLayout.tsx",
+      "source": "C:\\Users\\rejea\\AppData\\Local\\Temp\\Konnaxion_RenderFix_0819792de26f44929e25ff24d8bc4129\\overlay\\frontend\\components\\layout-components\\MainLayout.tsx",
+      "kind": "text",
+      "existed": true,
+      "before": "9c9f28bbb2e41a4dc1aa3e519fcbd10c12655ed7436565fc3af10ed2037c646c",
+      "after": "bcfd6b736a521f35560140521a1c00bb1ca8af6954a57676bd399edd274f2391",
+      "originalRaw": "9c9f28bbb2e41a4dc1aa3e519fcbd10c12655ed7436565fc3af10ed2037c646c"
+    },
+    {
+      "path": "frontend/src/components/ThemeSwitcher.tsx",
+      "source": "C:\\Users\\rejea\\AppData\\Local\\Temp\\Konnaxion_RenderFix_0819792de26f44929e25ff24d8bc4129\\overlay\\frontend\\src\\components\\ThemeSwitcher.tsx",
+      "kind": "text",
+      "existed": true,
+      "before": "b83f6b7d3992d34f6d784fdbecbeca24e7ce6196c3de097551568be0f3f0b33d",
+      "after": "537a90c54a6f40468e4cfa2cb79a8258f20820d70b69c9e851924e0f54e27a14",
+      "originalRaw": "b83f6b7d3992d34f6d784fdbecbeca24e7ce6196c3de097551568be0f3f0b33d"
+    },
+    {
+      "path": "frontend/i18n/locales/fr.json",
+      "source": "C:\\Users\\rejea\\AppData\\Local\\Temp\\Konnaxion_RenderFix_0819792de26f44929e25ff24d8bc4129\\overlay\\frontend\\i18n\\locales\\fr.json",
+      "kind": "text",
+      "existed": true,
+      "before": "0043666234d9da51f5287a0d8837d57e3e0e80e4a0e9c55897a224b015910cac",
+      "after": "714a240332fb2b99cc844eb34d3fd0e2a0e4f40e175da88714794ce5a9f59c24",
+      "originalRaw": "0043666234d9da51f5287a0d8837d57e3e0e80e4a0e9c55897a224b015910cac"
+    },
+    {
+      "path": "frontend/i18n/locales/en.json",
+      "source": "C:\\Users\\rejea\\AppData\\Local\\Temp\\Konnaxion_RenderFix_0819792de26f44929e25ff24d8bc4129\\overlay\\frontend\\i18n\\locales\\en.json",
+      "kind": "text",
+      "existed": true,
+      "before": "76823bad1b3b46220b8e24cf84d274d40c34dfbbfff33226e73e78711ad4c118",
+      "after": "4e8072f78743ac481b8debf4f17fa5d8a44598e3a4030dac0ddcb1f87dbb9591",
+      "originalRaw": "76823bad1b3b46220b8e24cf84d274d40c34dfbbfff33226e73e78711ad4c118"
+    },
+    {
+      "path": "frontend/app/teambuilder/page.tsx",
+      "source": "C:\\Users\\rejea\\AppData\\Local\\Temp\\Konnaxion_RenderFix_0819792de26f44929e25ff24d8bc4129\\overlay\\frontend\\app\\teambuilder\\page.tsx",
+      "kind": "text",
+      "existed": true,
+      "before": "d1ee0ce3626b54754331075814cb53d032264aac8b01860834e25cd3ccb79ee8",
+      "after": "88b9f9acbe63a6d453739dc4823fcbb8bbf1a4c9c984b8d9025a27fd5112e2ec",
+      "originalRaw": "d064ea77dc9566d990b358d7e90d3caaf0e33b7c13bcd22167af7f0a2d7bf8cf"
+    },
+    {
+      "path": "frontend/scripts/audit-render.mjs",
+      "source": "C:\\Users\\rejea\\AppData\\Local\\Temp\\Konnaxion_RenderFix_0819792de26f44929e25ff24d8bc4129\\overlay\\frontend\\scripts\\audit-render.mjs",
+      "kind": "text",
+      "existed": false,
+      "before": null,
+      "after": "0d2d4add4bc761dcf178f6e53983eb2b6c668b473875e55910881a86645eae18",
+      "originalRaw": null
+    },
+    {
+      "path": "frontend/playwright.render-fix.config.ts",
+      "source": "C:\\Users\\rejea\\AppData\\Local\\Temp\\Konnaxion_RenderFix_0819792de26f44929e25ff24d8bc4129\\overlay\\frontend\\playwright.render-fix.config.ts",
+      "kind": "text",
+      "existed": false,
+      "before": null,
+      "after": "7523290d4e8fc79e9be9bab4e306303cdf7590928d93fd88d9929c735de103eb",
+      "originalRaw": null
+    },
+    {
+      "path": "frontend/tests/render-fix.spec.ts",
+      "source": "C:\\Users\\rejea\\AppData\\Local\\Temp\\Konnaxion_RenderFix_0819792de26f44929e25ff24d8bc4129\\overlay\\frontend\\tests\\render-fix.spec.ts",
+      "kind": "text",
+      "existed": false,
+      "before": null,
+      "after": "9d7691e242c3fe10043c2a63c07bb4da462aa30e2dea76c7d45c6d8b01867567",
+      "originalRaw": null
+    }
+  ]
+}

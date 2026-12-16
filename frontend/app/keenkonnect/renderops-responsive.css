@@ -1,0 +1,15 @@
+/* Opt-in only: Keen dashboard/workspace. No document-level overflow hiding. */
+.kx-keen-responsive { width: 100%; min-width: 0; container-type: inline-size; }
+.kx-keen-responsive :where(.ant-pro-card, .ant-pro-card-body, .ant-pro-card-col, .ant-pro-card-header, .ant-pro-card-header-title, .ant-pro-card-extra, .ant-list, .ant-list-item, .ant-list-item-meta, .ant-list-item-meta-content, .ant-space, .ant-space-item, .ant-tabs, .ant-tabs-content-holder) { min-width: 0; max-width: 100%; }
+.kx-keen-responsive :where(.ant-pro-card-header, .ant-pro-card-header-title, .ant-list-item, .ant-list-item-action, .ant-space-horizontal) { flex-wrap: wrap; }
+.kx-keen-responsive :where(.ant-pro-card-header-title, .ant-pro-card-extra, .ant-list-item-meta-title, .ant-list-item-meta-description, .ant-typography, .ant-tag, .ant-badge-status-text) { white-space: normal; overflow-wrap: anywhere; }
+.kx-keen-responsive .ant-list-item-action { margin-inline-start: 0; }
+.kx-keen-responsive :where(.ant-btn) { max-width: 100%; height: auto; min-height: 32px; white-space: normal; overflow-wrap: anywhere; }
+.kx-keen-responsive .ant-space-item > * { max-width: 100%; }
+.kx-keen-responsive .ant-pro-card-body { box-sizing: border-box; }
+@container (max-width: 850px) {
+  .kx-keen-responsive .ant-pro-card-split-vertical { flex-wrap: wrap; }
+  .kx-keen-responsive .ant-pro-card-split-vertical > .ant-pro-card-col,
+  .kx-keen-responsive .ant-pro-card-split-vertical > .ant-pro-card { flex: 0 0 100% !important; width: 100% !important; max-width: 100% !important; border-inline-end: 0; }
+  .kx-keen-responsive .ant-pro-card-body { padding-inline: clamp(8px, 2cqw, 20px); }
+}

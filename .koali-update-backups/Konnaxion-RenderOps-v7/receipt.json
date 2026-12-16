@@ -1,0 +1,12 @@
+[
+  {
+    "path": "frontend/app/keenkonnect/dashboard/page.tsx",
+    "before": "de7ed11d314dc3ab79ec927dd9cefd02806e35248d28cee10d770cd10925fa23",
+    "after": "f25b2db24a808557839fb127cda2cb8dfcb901641eee96d56c4ca90a5ca400c6"
+  },
+  {
+    "path": "frontend/app/renderops-v7.css",
+    "before": null,
+    "after": "00c1c9b07c5dfb00abda46aa4189f698c4fa77d0fe9025b7f245efef1f527926"
+  }
+]

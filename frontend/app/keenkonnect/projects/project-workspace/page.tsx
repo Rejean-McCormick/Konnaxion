@@ -23,6 +23,8 @@ import { useSearchParams } from 'next/navigation';
 import React, { Suspense, useEffect, useState } from 'react';
 
 import api from '@/api';
+import {useWorld} from '@/context/WorldContext';
+import CoordinationPanel, {type CoordinationSnapshot} from '@/modules/keenkonnect/projects/project-workspace/components/CoordinationPanel';
 import KeenPageShell from '@/app/keenkonnect/KeenPageShell';
 
 const { Title, Text, Paragraph } = Typography;
@@ -96,6 +98,7 @@ export default function ProjectWorkspacePage() {
   const { t: i18nT } = useLanguage();
   return (
     <KeenPageShell
+      responsive
       title={i18nT("ui.keenkonnect.projects.projectWorkspace.projectWorkspace")}
       description={i18nT("ui.keenkonnect.projects.projectWorkspace.centralHubForCoordinatingYourProjectTracking")}
     >
@@ -112,6 +115,12 @@ function Content(): JSX.Element {
   const projectIdParam =
     searchParams.get('projectId') || searchParams.get('id');
   const projectId = projectIdParam ? Number(projectIdParam) : null;
+  const {runtime,universeKey,worldKey}=useWorld();
+  const [coordination,setCoordination]=useState<CoordinationSnapshot|null>(null);
+  const coordinationActive=!!runtime && runtime.universe.key===universeKey && runtime.world.key===worldKey
+    && universeKey==='fakeplant' && worldKey==='fp-electromecanique-informatique' && runtime.release.id===132;
+  const currentCoordination=coordinationActive && coordination && coordination.scope.project_id===projectId
+    && coordination.scope.world_id===runtime?.world.id && coordination.scope.release_id===runtime?.release.id ? coordination : null;
 
   const [workspace, setWorkspace] = useState<WorkspaceViewModel | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
@@ -122,6 +131,8 @@ function Content(): JSX.Element {
 
   // Load workspace
   useEffect(() => {
+    let cancelled=false;
+    setCoordination(null);
     if (!projectId) {
       setError(
         i18nT("ui.keenkonnect.projects.projectWorkspace.noProjectSelectedOpenThisWorkspaceFrom"),
@@ -154,24 +165,25 @@ function Content(): JSX.Element {
           activity: [],
         };
 
-        setWorkspace(mapped);
+        if(!cancelled)setWorkspace(mapped);
       } catch (err) {
          
         console.error('Failed to load project workspace', err);
-        setError(
+        if(!cancelled)setError(
           i18nT("ui.keenkonnect.projects.projectWorkspace.errorLoadingWorkspaceSomeInformationMayBe"),
         );
       } finally {
-        setLoading(false);
+        if(!cancelled)setLoading(false);
       }
     };
 
     void fetchWorkspace();
-  }, [projectId, i18nT]);
+    return ()=>{cancelled=true;};
+  }, [projectId, i18nT, universeKey, worldKey, runtime?.release.id]);
 
   // Safely derive arrays from the workspace payload
-  const tasks = workspace?.tasks ?? [];
-  const members = workspace?.members ?? [];
+  const tasks: WorkspaceTask[] = currentCoordination ? currentCoordination.tasks.map(t=>({id:t.id,title:t.title,status:t.status,dueDate:t.due_date??undefined})) : (workspace?.tasks ?? []);
+  const members: WorkspaceMember[] = currentCoordination?.members ?? workspace?.members ?? [];
   const comments = workspace?.comments ?? [];
   const activity = workspace?.activity ?? workspace?.timeline ?? [];
 
@@ -199,10 +211,10 @@ function Content(): JSX.Element {
 
   const totalTasks = tasks.length;
   const completedTasks = tasks.filter(
-    (task) => task.status === 'Done' || task.status === 'Completed',
+    (task) => task.status === 'done' || task.status === 'Done' || task.status === 'Completed',
   ).length;
   const inProgressTasks = tasks.filter(
-    (task) => task.status === 'In Progress' || task.status === 'Doing',
+    (task) => task.status === 'doing' || task.status === 'In Progress' || task.status === 'Doing',
   ).length;
 
   const menuItems: MenuProps['items'] = [
@@ -479,10 +491,10 @@ function Content(): JSX.Element {
         </Paragraph>
       )}
 
-      <ProCard split="vertical" gutter={24} bordered>
+      {coordinationActive && workspace?.id===projectId && projectId!==null && <CoordinationPanel key={universeKey+'/'+worldKey+'/'+runtime?.release.id+'/'+projectId} projectId={projectId} onUpdate={setCoordination}/>}
+      <div className="kx-ro4-grid kx-ro4-grid-workspace">
         {/* Left column: context + menu + team */}
         <ProCard
-          colSpan={{ xs: 24, sm: 24, md: 8, lg: 7, xl: 6 }}
           title={i18nT("ui.keenkonnect.projects.projectWorkspace.workspaceOverview")}
           bordered={false}
         >
@@ -510,7 +522,7 @@ function Content(): JSX.Element {
               </div>
             )}
 
-            <Space size="large" style={{ marginTop: 4 }}>
+            <Space wrap size="large" style={{ marginTop: 4 }}>
               <Badge
                 color="blue"
                 text={
@@ -589,20 +601,20 @@ function Content(): JSX.Element {
         </ProCard>
 
         {/* Right column: main content with tabs */}
-        <ProCard colSpan="auto" bordered={false}>
+        <ProCard bordered={false}>
           <Tabs
             activeKey={activeKey}
             onChange={handleTabChange}
             items={tabsItems}
           />
         </ProCard>
-      </ProCard>
+      </div>
 
       {/* Drawer for task details */}
       <Drawer
         title={selectedTask?.title}
         placement="right"
-        width={400}
+        width="min(400px, 100vw)"
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
       >

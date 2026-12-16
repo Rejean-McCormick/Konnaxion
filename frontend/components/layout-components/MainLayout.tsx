@@ -49,6 +49,18 @@ export default function MainLayout({
 
   const [collapsed, setCollapsed] = useState<boolean>(initialCollapsed);
   const [drawerVisible, setDrawer] = useState<boolean>(false);
+  const [mobileNavigation, setMobileNavigation] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 575.98px)');
+    const sync = () => {
+      setMobileNavigation(query.matches);
+      if (!query.matches) setDrawer(false);
+    };
+    sync();
+    query.addEventListener('change', sync);
+    return () => query.removeEventListener('change', sync);
+  }, []);
   const [routes, setRoutes] = useState<RoutesConfig>(EMPTY_ROUTES);
   const [suite, setSuite] = useState<SuiteKey>(() =>
     detectSuite(appPath, sidebarParam),
@@ -153,6 +165,7 @@ export default function MainLayout({
       <Main collapsed={collapsed}>
         <HeaderComponent
           collapsed={collapsed}
+          navigationExpanded={mobileNavigation ? drawerVisible : !collapsed}
           handleToggle={toggle}
           routes={suiteRoutes}
           selectedSidebar={suite}

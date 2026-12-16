@@ -1,0 +1,33 @@
+/* Route-scoped layout. No root overflow masking or canvas stretching. */
+.kx-ro5-keen,.kx-ro5-insights { min-width:0; max-width:100%; container-type:inline-size; }
+.kx-ro5-insights :is(.ant-pro-card,.ant-pro-card-body,.ant-pro-card-col,.ant-pro-card-header,.ant-pro-card-title,.ant-pro-card-extra,.ant-space,.ant-space-item,.ant-statistic,.ant-statistic-content,.ant-pro-statistic-card,.ant-pro-statistic-card-chart,.ant-pro-page-container-children-container,.ant-table-wrapper,.ant-spin-nested-loading,.ant-spin-container,.ant-table,.ant-table-container) { min-width:0; max-width:100%; box-sizing:border-box; }
+.kx-ro5-insights :is(.ant-pro-card-header,.ant-pro-card-title,.ant-space-horizontal) { flex-wrap:wrap; }
+.kx-ro5-insights :is(.ant-btn,.ant-typography,.ant-pro-card-title,.ant-statistic-title) { white-space:normal; overflow-wrap:break-word; }
+.kx-ro5-insights .ant-btn { max-width:100%; height:auto; min-height:32px; }
+.kx-ro5-insights .ant-space-item > * { max-width:100%; }
+.kx-ro5-insights-grid > .ant-pro-card-body { display:grid !important; grid-template-columns:minmax(0,1fr); gap:12px; min-width:0; align-items:start; }
+.kx-ro5-insights-grid > .ant-pro-card-body > * { width:100% !important; max-width:100% !important; min-width:0; padding-inline:0 !important; box-sizing:border-box; }
+.kx-ro5-sparkline { width:100%; max-width:100%; min-width:0; height:44px; contain:inline-size; }
+.kx-ro5-insights .ant-pro-statistic-card-chart { width:100%; min-width:0; }
+@container (min-width:640px) { .kx-ro5-insights-grid > .ant-pro-card-body { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@container (min-width:960px) { .kx-ro5-three > .ant-pro-card-body { grid-template-columns:repeat(3,minmax(0,1fr)); } .kx-ro5-four > .ant-pro-card-body { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+@container (max-width:700px) {
+ .kx-ro5-keen .ant-list-item { display:flex; flex-direction:column; align-items:stretch; gap:8px; width:100%; min-width:0; box-sizing:border-box; }
+ .kx-ro5-keen .ant-list-item-meta { width:100%; flex:0 1 auto; min-width:0; }
+ .kx-ro5-keen .ant-list-item-meta-content { flex:1 1 0; min-width:0; width:auto; }
+ .kx-ro5-keen .ant-list-item-action { display:flex; flex-wrap:wrap; align-self:flex-start; margin:0; padding:0; max-width:100%; }
+ .kx-ro5-keen .ant-list-item-action > li { padding-inline:0 8px; }
+ .kx-ro5-keen .ant-list-item-action > li:last-child { padding-inline-end:0; }
+ .kx-ro5-keen :is(.ant-list-item-meta-title,.ant-list-item-meta-description) .ant-space-horizontal { display:flex; flex-wrap:wrap; width:100%; }
+ .kx-ro5-keen :is(.ant-list-item-meta-title,.ant-list-item-meta-description) .ant-space-item { flex:0 1 auto; min-width:0; max-width:100%; }
+ .kx-ro5-keen .ant-timeline-item-label { width:auto !important; max-width:100%; }
+ .kx-keen-responsive .kx-ro5-keen .ant-pro-card-body { padding-inline:8px; }
+ .kx-keen-responsive .kx-ro5-keen .ant-pro-card-header { padding-inline:8px; }
+ .kx-ro5-keen .ant-list-item-meta-avatar { margin-inline-end:8px; }
+ .kx-ro5-keen .ant-pro-card-col { min-width:0; }
+ .kx-ro5-keen .ant-pro-card-body > .ant-space-vertical { width:100%; }
+ .kx-ro5-insights .ant-pro-page-container-children-container { padding-inline:0; }
+ .kx-ro5-insights :is(.ant-pro-card-body,.ant-pro-card-header) { padding-inline:8px; }
+ .kx-ro5-insights .ant-picker { max-width:100%; min-width:0; }
+ .kx-ro5-insights .ant-pro-card-extra { flex:0 1 100%; }
+}

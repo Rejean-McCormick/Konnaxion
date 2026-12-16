@@ -70,6 +70,18 @@ class ProjectViewSet(viewsets.ModelViewSet):
         from .katalyse_ik import endpoint_action
         return endpoint_action(request, self)
 
+    @action(detail=True, methods=["get","post"], url_path="coordination",
+            permission_classes=[permissions.IsAuthenticated])
+    def coordination(self, request, pk=None):
+        from .project_coordination import endpoint_action
+        return endpoint_action(request,self)
+
+    @action(detail=True, methods=["get","post"], url_path="katalyse-flow",
+            permission_classes=[permissions.IsAuthenticated])
+    def katalyse_flow(self, request, pk=None):
+        from .katalyse_project_flow import action
+        return action(request,self)
+
     def perform_create(self, serializer):
         if str(serializer.validated_data.get("category", "")).casefold() == SCHOOL_CATEGORY and not is_staff_or_superuser(self.request.user):
             raise PermissionDenied("School project creation requires staff authorization.")
@@ -98,11 +110,13 @@ class ProjectResourceViewSet(viewsets.ModelViewSet):
     filterset_fields = ["project", "file_type"]
 
     def get_queryset(self):
-        return visible_project_children(super().get_queryset(), self.request.user)
+        from .coordination_logic import PREFIX
+        return visible_project_children(super().get_queryset(), self.request.user).exclude(title__startswith=PREFIX).exclude(description__startswith=PREFIX)
 
     def _reject_ik_record(self, title, description):
         from .katalyse_ik import reserved
-        if reserved(title) or reserved(description):
+        from .coordination_logic import reserved as coordination_reserved
+        if reserved(title) or reserved(description) or coordination_reserved(title) or coordination_reserved(description):
             raise PermissionDenied("IK development records are owner-adapter managed.")
 
     def perform_update(self, serializer):

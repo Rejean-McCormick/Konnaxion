@@ -58,8 +58,8 @@ function Planner({worldId,releaseId}:{worldId:number;releaseId:number}) {
             <fieldset disabled={busy} className="border-0 p-0 space-y-3">
                 {roles.map((role,i)=><RoleEditor key={generation+':'+i} role={role} index={i} busy={busy} onChange={r=>change(roles.map((old,j)=>i===j?r:old))} onRemove={roles.length>1?()=>{setGeneration(g=>g+1);change(roles.filter((_,j)=>i!==j));}:undefined}/>)}
                 <Space wrap>
-                    <Button disabled={busy||roles.length===6} onClick={()=>change([...roles,blank()])}>{l('Ajouter un rôle','Add role')}</Button>
-                    <Button type="primary" loading={busy} disabled={roles.some(r=>!r.label.trim()||!r.needs.length)} onClick={()=>void propose()}>{l('Proposer une équipe','Propose a team')}</Button>
+                    <Button data-testid="ekoh-add-role" disabled={busy||roles.length===6} onClick={()=>change([...roles,blank()])}>{l('Ajouter un rôle','Add role')}</Button>
+                    <Button data-testid="ekoh-propose-team" type="primary" loading={busy} disabled={roles.some(r=>!r.label.trim()||!r.needs.length)} onClick={()=>void propose()}>{l('Proposer une équipe','Propose a team')}</Button>
                 </Space>
             </fieldset>
             {error&&<Alert type="error" message={error}/>}
@@ -96,12 +96,12 @@ function RoleEditor({role,index,busy,onChange,onRemove}:{role:Role;index:number;
     }
     return <Card size="small" title={l('Rôle','Role')+' '+(index+1)}>
         <fieldset disabled={searching} className="space-y-2 border-0 p-0">
-            <label className="block">{l('Nom du rôle','Role name')}<input className={inputClass} value={role.label} maxLength={100} onChange={e=>onChange({...role,label:e.target.value})}/></label>
+            <label className="block">{l('Nom du rôle','Role name')}<input data-testid={'ekoh-role-name-'+index} className={inputClass} value={role.label} maxLength={100} onChange={e=>onChange({...role,label:e.target.value})}/></label>
             <label className="block">{l('Type de compétence','Skill type')}<select className={inputClass} value={kind} onChange={e=>{setKind(e.target.value as Kind);setRows([]);setNext(null);}}><option value="know-how">{l('Savoir-faire','Know-how')}</option><option value="knowledge">{l('Connaissance','Knowledge')}</option><option value="occupation">{l('Profession','Occupation')}</option></select></label>
-            <label className="block">{l('Rechercher dans ESCO','Search ESCO')}<input className={inputClass} value={query} onChange={e=>{setQuery(e.target.value);setRows([]);setNext(null);}}/></label>
-            <Button disabled={!query.trim()} loading={searching} onClick={()=>void search()}>{l('Rechercher','Search')}</Button>
+            <label className="block">{l('Rechercher dans ESCO','Search ESCO')}<input data-testid={'ekoh-role-search-'+index} className={inputClass} value={query} onChange={e=>{setQuery(e.target.value);setRows([]);setNext(null);}}/></label>
+            <Button data-testid={'ekoh-role-search-button-'+index} disabled={!query.trim()} loading={searching} onClick={()=>void search()}>{l('Rechercher','Search')}</Button>
             {error&&<Alert type="error" message={l('Catalogue indisponible','Catalogue unavailable')}/>}
-            <div className="flex flex-wrap gap-2">{rows.map(row=><Button key={row.uri} disabled={role.needs.length===16||role.needs.some(n=>n.kind===kind&&n.uri===row.uri)} onClick={()=>add(row)}>{row.label??row.uri}</Button>)}</div>
+            <div className="flex flex-wrap gap-2">{rows.map(row=><Button data-testid={'ekoh-role-skill-'+index+'-'+row.uri.split('/').pop()} key={row.uri} disabled={role.needs.length===16||role.needs.some(n=>n.kind===kind&&n.uri===row.uri)} onClick={()=>add(row)}>{row.label??row.uri}</Button>)}</div>
             {next!==null&&<Button onClick={()=>void search(next)}>{l('Résultats suivants','Next results')}</Button>}
             <div className="flex flex-wrap gap-2">{role.needs.map((n,i)=><Tag key={n.kind+n.uri} closable={!busy} onClose={e=>{e.preventDefault();onChange({...role,needs:role.needs.filter((_,j)=>i!==j)});}}>{n.label}</Tag>)}</div>
             {onRemove&&<Button danger onClick={onRemove}>{l('Retirer ce rôle','Remove role')}</Button>}

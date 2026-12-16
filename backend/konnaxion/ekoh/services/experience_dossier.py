@@ -94,12 +94,13 @@ def get_experience(request, experience_id, *, revision=None):
 
 
 
-def lock_experience(scope, experience_id):
-    lock_key = int.from_bytes(hashlib.sha256(
+def experience_lock_key(scope, experience_id):
+    return int.from_bytes(hashlib.sha256(
         f"ekoh-experience:{scope['owner_id']}:{scope['world_id']}:{scope['release_id']}:{experience_id}".encode()
     ).digest()[:8], 'big', signed=True)
+def lock_experience(scope, experience_id):
     with connection.cursor() as cursor:
-        cursor.execute('SELECT pg_advisory_xact_lock(%s::bigint)', [lock_key])
+        cursor.execute('SELECT pg_advisory_xact_lock(%s::bigint)', [experience_lock_key(scope, experience_id)])
 
 def write_experience(request, experience_id, command):
     revision, withdrawn, payload = validate_command(command)

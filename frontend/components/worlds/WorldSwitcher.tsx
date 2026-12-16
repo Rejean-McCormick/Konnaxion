@@ -26,6 +26,19 @@ const Wrapper = styled.div`
   align-items: center;
   gap: 6px;
   min-width: 0;
+  max-width: 100%;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+
+  > .anticon {
+    flex: 0 0 auto;
+  }
+
+  .k-universe-select,
+  .k-world-select {
+    min-width: 0;
+    max-width: 100%;
+  }
 
   .k-universe-select {
     width: clamp(150px, 15vw, 230px);
@@ -47,11 +60,18 @@ const Wrapper = styled.div`
   }
 
   @media (max-width: 760px) {
-    .k-universe-select {
-      display: none;
-    }
+    .k-universe-select,
     .k-world-select {
-      width: 132px;
+      flex: 1 1 100px;
+      width: 100px;
+    }
+  }
+
+  @container (max-width: 760px) {
+    .k-universe-select,
+    .k-world-select {
+      flex: 1 1 100px;
+      width: 100px;
     }
   }
 `;
@@ -135,7 +155,7 @@ export default function WorldSwitcher() {
     );
 
   return (
-    <Wrapper>
+    <Wrapper data-testid="world-switcher">
       <Tooltip title={title}>
         {runtimeError || catalogError || dataPlaneDisabled ? (
           <WarningOutlined />

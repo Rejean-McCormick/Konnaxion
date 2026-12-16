@@ -1,5 +1,6 @@
 """Recipient-specific discovery; no public/person-wide index, score writes or cache."""
 from collections import defaultdict
+from itertools import islice
 from django.contrib.auth import get_user_model
 from django.utils import timezone
 from django.utils.crypto import salted_hmac
@@ -11,7 +12,8 @@ from konnaxion.ekoh.models.taxonomy import ExpertiseCategory
 from konnaxion.ekoh.models.privacy import ConfidentialitySetting
 from konnaxion.ekoh.models.consent import ExperienceConsent
 from .experience_dossier import personal_scope, DossierDenied
-from .experience_consent import MODELS, authorized_projection, ConsentNotFound, _context_allowed
+from .experience_consent import MODELS, _context_allowed
+from .discovery_batch import batch_authorized_projections
 from .expertise_lens import read_profile, digest
 from .expertise_reading import catalogue_identity
 from .source_contracts import ContractError, RELEASE, FIELDS, inspect_orgo_annotation
@@ -64,39 +66,37 @@ def discover(request, command):
         calculation = defaultdict(list)
         calculation_keys = {}
 
-        def authorized(g):
-            try:
-                p = authorized_projection(request, g.grant_id, purpose=g.purpose)
-            except ConsentNotFound:
-                return None
-            if p['revision'] != g.resource_revision or p['resource_type'] != g.resource_type:
-                raise ContractError('discovery_selection_changed')
-            checked.append(p)
-            if len(checked) > MAX_VISIBLE_GRANTS:
-                # Explicit operational boundary on authorized input only, not
-                # a partial page or a count of private/denied rows.
-                raise ContractError('discovery_visible_selection_limit')
-            return p
+        def authorized_rows(rows, purpose):
+            # Chunk raw candidates without truncating or paginating them.
+            iterator = iter(rows)
+            while True:
+                part = list(islice(iterator,128))
+                if not part:break
+                projections = batch_authorized_projections(request,scope,[g.grant_id for g in part],purpose=purpose)
+                for g in part:
+                    p = projections.get(str(g.grant_id))
+                    if p is None:continue
+                    if p['revision'] != g.resource_revision or p['resource_type'] != g.resource_type:
+                        raise ContractError('discovery_selection_changed')
+                    checked.append(p)
+                    if len(checked) > MAX_VISIBLE_GRANTS:
+                        raise ContractError('discovery_visible_selection_limit')
+                    yield g,p
 
-        for g in grants.filter(purpose='discovery').order_by('grant_id').iterator(chunk_size=128):
-            p = authorized(g)
-            if p is not None:
-                discovery[g.owner_id].append(p)
-                discovery_sources[pair_key(g)].append(p['grant_id'])
+        for g,p in authorized_rows(grants.filter(purpose='discovery').order_by('grant_id').iterator(chunk_size=128),'discovery'):
+            discovery[g.owner_id].append(p)
+            discovery_sources[pair_key(g)].append(p['grant_id'])
         matches = {owner: m for owner, rows in discovery.items()
                    if (m := reference_matches(query, rows)) is not None}
         lens = query['lens']
         mappings = {}
         if lens and matches:
-            for g in grants.filter(purpose='calculation', resource_type='competence',
-                    owner_id__in=matches).order_by('grant_id').iterator(chunk_size=128):
-                key = pair_key(g)
-                if key not in discovery_sources:
-                    continue
-                p = authorized(g)
-                if p is not None and 'valuations' in p['content']:
+            relevant=(g for g in grants.filter(purpose='calculation',resource_type='competence',owner_id__in=matches).order_by('grant_id').iterator(chunk_size=128)
+                      if pair_key(g) in discovery_sources)
+            for g,p in authorized_rows(relevant,'calculation'):
+                if 'valuations' in p['content']:
                     calculation[g.owner_id].append(p)
-                    calculation_keys[p['grant_id']] = key
+                    calculation_keys[p['grant_id']] = pair_key(g)
             mode = {'published_direct': 'direct', 'published_expanded': 'expanded', 'enriched_single': 'enriched'}[lens['mapping']]
             try:
                 mappings = {uri: resolve_domains(uri=uri, version=RELEASE, mode=mode)
@@ -129,12 +129,10 @@ def discover(request, command):
         # Revalidate even off-page selected inputs so a revocation cannot
         # affect total/rank through a stale projection. Existing grant/resource
         # locks are held by the outer World transaction; no derived storage.
-        for p in checked:
-            try:
-                if authorized_projection(request, p['grant_id'], purpose=p['purpose']) != p:
-                    raise ContractError('discovery_selection_changed')
-            except ConsentNotFound as exc:
-                raise ContractError('discovery_selection_changed') from exc
+        for purpose in ('discovery','calculation'):
+            expected = {p['grant_id']:p for p in checked if p['purpose']==purpose}
+            if batch_authorized_projections(request,scope,list(expected),purpose=purpose) != expected:
+                raise ContractError('discovery_selection_changed')
         for owner, identity in identities.items():
             if _identity(scope, owner) != identity:
                 raise ContractError('discovery_selection_changed')

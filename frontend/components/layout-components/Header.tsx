@@ -63,6 +63,28 @@ const NavBar = styled.div`
   flex-wrap: wrap;
   gap: 12px;
   min-width: 0;
+
+  @container (max-width: 820px) {
+    padding: 8px;
+    gap: 8px;
+  }
+`;
+
+const NavigationToggle = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--koa-control-line);
+  border-radius: var(--koa-facet-control-radius);
+  background: var(--koa-surface);
+  color: var(--koa-text);
+  cursor: pointer;
+
+  &:hover { background: var(--koa-raised); }
+  &:focus-visible { outline: 2px solid var(--koa-focus); outline-offset: 2px; }
 `;
 
 const Crumb = styled(Breadcrumb)`
@@ -96,9 +118,13 @@ const WorldSlot = styled.div`
   display: flex;
   align-items: center;
   gap: 8px;
+
+  @container (max-width: 820px) {
+    flex: 1 1 200px;
+  }
 `;
 
-const HeaderBlock = styled.div`
+const HeaderBlock = styled.button`
   padding: 0 12px;
   height: 32px;
   display: flex;
@@ -117,6 +143,11 @@ const HeaderBlock = styled.div`
     background: var(--ant-color-fill-secondary);
     box-shadow: 0 0 0 1px var(--ant-color-border-secondary);
   }
+
+  gap: 6px;
+  min-width: 0;
+  flex: 0 0 auto;
+  &:focus-visible { outline: 2px solid var(--koa-focus); outline-offset: 2px; }
 
   .k-account-name {
     max-width: 20ch;
@@ -142,8 +173,7 @@ const CenterRegion = styled.div`
   gap: 12px;
 
   @container (max-width: 1180px) {
-    order: 1;
-    flex-basis: 100%;
+    flex: 1 1 200px;
   }
 `;
 
@@ -153,6 +183,19 @@ const SearchWrapper = styled.div`
   display: flex;
   justify-content: center;
 
+`;
+
+const HeaderActions = styled.div`
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-left: auto;
+  min-width: 0;
+  max-width: 100%;
+  flex: 0 1 auto;
+
+  .k-theme-switcher { min-width: 0; max-width: 100%; }
+  .k-theme-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 `;
 
 const WidgetSlot = styled.div`
@@ -232,6 +275,7 @@ function normalizeBreadcrumbPath(path?: string): string | undefined {
 
 interface Props {
   collapsed: boolean;
+  navigationExpanded?: boolean;
   handleToggle: () => void;
   routes?: Route[];
   selectedSidebar?: string;
@@ -239,6 +283,7 @@ interface Props {
 
 export default function HeaderBar({
   collapsed,
+  navigationExpanded = !collapsed,
   handleToggle,
   routes = [],
   selectedSidebar = '',
@@ -358,8 +403,14 @@ export default function HeaderBar({
   return (
     <ResponsiveHeader className="facet-workspace-topbar">
       <NavBar>
-        <div onClick={handleToggle} style={{ cursor: 'pointer', marginRight: 4 }}>
-          {collapsed ? (
+        <NavigationToggle
+          type="button"
+          data-testid="navigation-toggle"
+          aria-label={t('header.toggleNavigation')}
+          aria-expanded={navigationExpanded}
+          onClick={handleToggle}
+        >
+          {!navigationExpanded ? (
             <MenuUnfoldOutlined
               style={{ fontSize: 20, color: 'var(--ant-color-text)' }}
             />
@@ -368,7 +419,7 @@ export default function HeaderBar({
               style={{ fontSize: 20, color: 'var(--ant-color-text)' }}
             />
           )}
-        </div>
+        </NavigationToggle>
 
         <Crumb items={breadcrumbItems} />
 
@@ -386,22 +437,24 @@ export default function HeaderBar({
           </WidgetSlot>
         </CenterRegion>
 
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginLeft: 'auto', flexShrink: 0 }}>
+        <HeaderActions>
           <ThemeSwitcher />
           <Dropdown
             placement="bottomRight"
+            trigger={['click']}
             menu={{ items: accountMenuItems, onClick: handleAccountMenuClick }}
           >
-            <HeaderBlock>
+            <HeaderBlock type="button" aria-label={t('common.account')} aria-haspopup="menu">
               <UserOutlined
-                style={{ marginRight: 8, color: 'var(--ant-color-text)' }}
+                aria-hidden="true"
+                style={{ color: 'var(--ant-color-text)' }}
               />
               <span className="k-account-name">
                 {loadingUser ? t('common.loading') : displayName}
               </span>
             </HeaderBlock>
           </Dropdown>
-        </div>
+        </HeaderActions>
       </NavBar>
     </ResponsiveHeader>
   );

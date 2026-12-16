@@ -2,6 +2,7 @@
 'use client'
 
 import { useLanguage } from '@/context/LanguageContext';
+import '../../../renderops-v4.css';
 import {
   ArrowRightOutlined,
   BranchesOutlined,
@@ -640,7 +641,7 @@ export default function EliteAgora(): JSX.Element {
         </Link>
       }
     >
-      <div className={styles.pageContent}>
+      <div className={`${styles.pageContent} kx-ro4-contained`}>
         <ProCard
           title={
             <Space>

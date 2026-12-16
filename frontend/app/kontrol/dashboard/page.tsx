@@ -238,6 +238,7 @@ export default function KontrolDashboard(): JSX.Element {
                 loading={loading}
                 locale={{ emptyText: <Empty description={i18nT("ui.kontrol.dashboard.noPendingModerationTickets")} /> }}
                 toolBarRender={false}
+                scroll={{ x: "max-content" }}
               />
             </ProCard>
           </Col>
