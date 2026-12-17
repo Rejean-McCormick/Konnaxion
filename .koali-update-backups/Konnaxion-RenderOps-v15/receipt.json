@@ -1,0 +1,27 @@
+[
+  {
+    "path": "frontend/components/AccessibleSegmented.tsx",
+    "before": null,
+    "after": "da7f248d61f042ed86db58c1b00aeb4d835daaae5cba02c7dd554da15d0a03ef"
+  },
+  {
+    "path": "frontend/components/layout-components/Header.tsx",
+    "before": "9b8e57b892aaff8226adc49d4c622ef21996a9dbf44c05270256d1e3e8b695dc",
+    "after": "bc56abc1b322882607ef920f128547d1c88ae0212c893a2e0b441a9978d1ae89"
+  },
+  {
+    "path": "frontend/components/LanguageToggle.tsx",
+    "before": "39ec1b6fb12ae078983d79f159de97a7d81f2156770dd3ee1cbfe6bce07d3dcf",
+    "after": "27c19ee003590a4e166c12078b51463867fc5bcd00101268e36f8c5fda56361f"
+  },
+  {
+    "path": "frontend/app/reports/usage/page.tsx",
+    "before": "04d427da8b273cd3f1ee195398c7d85bcf6460fc9b2198fc64293a000701519b",
+    "after": "303dd04212e73ae993622d381d3746cdf2edf28ab00c13730bb537f6f380ca8b"
+  },
+  {
+    "path": "frontend/app/ethikos/insights/page.tsx",
+    "before": "4556b35dcd0a03e960f4336ff0aff6e4cb4512fd62af0a77973c7f2c1dd529aa",
+    "after": "c1e8388bd20ae85e41718b09e7be09a5c068a7e608040c388a52a7d15939ef88"
+  }
+]

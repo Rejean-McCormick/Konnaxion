@@ -27,6 +27,7 @@ import { useRouter } from 'next/navigation'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 
 import KontrolPageShell from '@/app/kontrol/KontrolPageShell'
+import ModerationScrollRegion from '@/components/ModerationScrollRegion'
 
 const { Text, Paragraph } = Typography
 
@@ -228,6 +229,7 @@ export default function KontrolDashboard(): JSX.Element {
               headerBordered
               extra={<Button type="link" onClick={() => router.push('/kontrol/moderation/queue')}>{i18nT("ui.kontrol.dashboard.viewAll")}</Button>}
             >
+              <ModerationScrollRegion label={i18nT("ui.kontrol.dashboard.moderationQueue")}>
               <ProTable<ModerationRecord>
                 columns={moderationColumns}
                 dataSource={pending.slice(0, 6)}
@@ -238,8 +240,8 @@ export default function KontrolDashboard(): JSX.Element {
                 loading={loading}
                 locale={{ emptyText: <Empty description={i18nT("ui.kontrol.dashboard.noPendingModerationTickets")} /> }}
                 toolBarRender={false}
-                scroll={{ x: "max-content" }}
               />
+              </ModerationScrollRegion>
             </ProCard>
           </Col>
 

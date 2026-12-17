@@ -1,0 +1,7 @@
+[
+  {
+    "path": "frontend/components/layout-components/Header.tsx",
+    "before": "bc56abc1b322882607ef920f128547d1c88ae0212c893a2e0b441a9978d1ae89",
+    "after": "b9e903a011b93f535abea91816e206ce1d4475e88123f2520da6cbd2b7cf2e06"
+  }
+]

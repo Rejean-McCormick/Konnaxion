@@ -3,7 +3,8 @@
 
 import { useLanguage } from '@/context/LanguageContext';
 import { ProCard } from '@ant-design/pro-components';
-import type { MenuProps, TabsProps } from 'antd';
+import type { MenuProps } from 'antd';
+import AccessibleWorkspaceTabs, { type WorkspaceTabItem } from '@/components/AccessibleWorkspaceTabs';
 import {
   Avatar,
   Badge,
@@ -14,7 +15,6 @@ import {
   Menu,
   Space,
   Spin,
-  Tabs,
   Tag,
   Timeline,
   Typography,
@@ -250,7 +250,7 @@ function Content(): JSX.Element {
   };
 
   // Tabs items (new API)
-  const tabsItems: TabsProps['items'] = [
+  const tabsItems: WorkspaceTabItem[] = [
     {
       key: 'overview',
       label: i18nT("ui.keenkonnect.projects.projectWorkspace.overview"),
@@ -602,7 +602,8 @@ function Content(): JSX.Element {
 
         {/* Right column: main content with tabs */}
         <ProCard bordered={false}>
-          <Tabs
+          <AccessibleWorkspaceTabs
+            label={i18nT("ui.keenkonnect.projects.projectWorkspace.sections")}
             activeKey={activeKey}
             onChange={handleTabChange}
             items={tabsItems}

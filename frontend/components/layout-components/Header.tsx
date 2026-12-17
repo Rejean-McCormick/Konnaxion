@@ -168,12 +168,13 @@ const HeaderBlock = styled.button`
 const CenterRegion = styled.div`
   display: flex;
   align-items: center;
-  flex: 1 1 160px;
-  min-width: 0;
+  flex: 1 1 300px;
+  min-width: min(100%, 300px);
   gap: 12px;
 
   @container (max-width: 1180px) {
     flex: 1 1 200px;
+    min-width: min(100%, 200px);
   }
 `;
 
@@ -444,12 +445,13 @@ export default function HeaderBar({
             trigger={['click']}
             menu={{ items: accountMenuItems, onClick: handleAccountMenuClick }}
           >
-            <HeaderBlock type="button" aria-label={`${t('common.account')}: ${loadingUser ? t('common.loading') : displayName}`} aria-haspopup="menu">
+            <HeaderBlock type="button" aria-labelledby="kx-account-caption kx-account-name" aria-haspopup="menu">
               <UserOutlined
                 aria-hidden="true"
                 style={{ color: 'var(--ant-color-text)' }}
               />
-              <span className="k-account-name">
+              <span id="kx-account-caption" className="sr-only">{t('common.account')}</span>
+              <span id="kx-account-name" className="k-account-name">
                 {loadingUser ? t('common.loading') : displayName}
               </span>
             </HeaderBlock>

@@ -1,0 +1,7 @@
+[
+  {
+    "path": "frontend/components/AccessibleWorkspaceTabs.tsx",
+    "before": "3748ea80cd5493b57a2bc242bb7dec24b55f861406f664e51020fc4c35c298d3",
+    "after": "ac18e32ed90ca879fc7a38a78d669a4673bd7c563b40d559bc4af81a861d2262"
+  }
+]

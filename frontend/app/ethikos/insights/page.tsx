@@ -662,6 +662,7 @@ export default function EthikosOverviewPage(): JSX.Element {
             <Space size="small">
               <Text type="secondary">{i18nT("ui.ethikos.insights.scope")}</Text>
               <Select<'all' | DecisionScope>
+                aria-label={i18nT("ui.ethikos.insights.scope")}
                 style={{ minWidth: 140 }}
                 value={scopeFilter}
                 onChange={(value) => setScopeFilter(value)}
@@ -675,6 +676,7 @@ export default function EthikosOverviewPage(): JSX.Element {
             <Space size="small">
               <Text type="secondary">{i18nT("ui.ethikos.insights.region")}</Text>
               <Select<string | 'all'>
+                aria-label={i18nT("ui.ethikos.insights.region")}
                 style={{ minWidth: 160 }}
                 value={regionFilter}
                 onChange={(value) => setRegionFilter(value)}

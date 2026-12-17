@@ -1,0 +1,22 @@
+[
+  {
+    "path": "frontend/components/AccessibleWorkspaceTabs.tsx",
+    "before": null,
+    "after": "3748ea80cd5493b57a2bc242bb7dec24b55f861406f664e51020fc4c35c298d3"
+  },
+  {
+    "path": "frontend/components/ModerationScrollRegion.tsx",
+    "before": null,
+    "after": "72c1db119dd5fef6f8d3aa34a1fe0b66e0b2cb5455eabbfc2d3eaecb159b9240"
+  },
+  {
+    "path": "frontend/app/keenkonnect/projects/project-workspace/page.tsx",
+    "before": "fd8a1b265abdf3ad8049ec0ecbad1b1fe2b35571d453c916830672129680c0b0",
+    "after": "245b0df7b14d54253ed741beb3f18fc2a0f184f6cb54beeb4f707207908a7d53"
+  },
+  {
+    "path": "frontend/app/kontrol/dashboard/page.tsx",
+    "before": "b05324fc3b2e30d8250fc5e0507ba5c4b08100ccb4c515c96f3817f0dda477f6",
+    "after": "e67d26516880f7cf6e6737b9b4ff89d94edd8c3fe29ee807d16b251152bf55f4"
+  }
+]

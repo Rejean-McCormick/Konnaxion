@@ -24,7 +24,6 @@ import {
   Divider,
   Empty,
   Progress,
-  Segmented,
   Skeleton,
   Space,
   Table,
@@ -32,6 +31,7 @@ import {
   Tooltip,
   Typography,
 } from 'antd';
+import AccessibleSegmented from '@/components/AccessibleSegmented';
 import type { ColumnsType } from 'antd/es/table';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
@@ -239,9 +239,11 @@ export default function ReportsUsagePage(): JSX.Element {
         </Tooltip>
       )}
 
-      <Segmented<TimeRangeKey>
+      <AccessibleSegmented<TimeRangeKey>
+        name="konnaxion-reports-period"
+        label={i18nT("ui.ethikos.insights.timeWindow")}
         value={range}
-        onChange={(val) => setRange(val as TimeRangeKey)}
+        onChange={setRange}
         options={[
           { label: i18nT("ui.reports.usage.text7Days"), value: '7d' },
           { label: i18nT("ui.reports.usage.text30Days"), value: '30d' },
