@@ -1,0 +1,27 @@
+[
+  {
+    "path": "frontend/app/layout.tsx",
+    "before": "0eb0d5f53d1f54f0a2dfec3a60521176f72c719d0b7b209bd04deff9df33c163",
+    "after": "1194f76fd163b5332128ffb65ee600fdefed4eb70a4968358437c6ab87ecb56d"
+  },
+  {
+    "path": "frontend/app/ethikos/insights/page.tsx",
+    "before": "30397e87f9beb1c7f8ba040e439729a179e3d801150bd464d70401476fe3ad04",
+    "after": "f88d95bed227300a677e18bc072ec6f35b46004c44cdd1e91101a989bed0d57e"
+  },
+  {
+    "path": "frontend/app/konsensus/dashboard/page.tsx",
+    "before": "a36e8ffa20369a186e62b2cb601c0ef27e58737fc7660fe126fe422ac9f426a6",
+    "after": "917ebd27d501ce335d2bd6b78b6216adf71d6dbe5806d55435f89c75d5f030e6"
+  },
+  {
+    "path": "frontend/app/keenkonnect/dashboard/page.tsx",
+    "before": "f25b2db24a808557839fb127cda2cb8dfcb901641eee96d56c4ca90a5ca400c6",
+    "after": "79411c5461406ac98d4414d3dfd9e2744cbdc8abb2ddbfc62a6887303226bfd7"
+  },
+  {
+    "path": "frontend/app/renderops-v11.css",
+    "before": null,
+    "after": "404a29e373ee4b30157474f5317bdf2e71c0b48a4eb975a765aad6e6f04764df"
+  }
+]

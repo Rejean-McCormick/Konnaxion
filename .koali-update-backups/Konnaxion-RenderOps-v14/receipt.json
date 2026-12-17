@@ -1,0 +1,32 @@
+[
+  {
+    "path": "frontend/components/layout-components/Header.tsx",
+    "before": "d9c481ecdf7922e4c8857440aed35c0e76a4c8525a07c0d04d9a6f2d1de3e351",
+    "after": "9b8e57b892aaff8226adc49d4c622ef21996a9dbf44c05270256d1e3e8b695dc"
+  },
+  {
+    "path": "frontend/app/keenkonnect/dashboard/page.tsx",
+    "before": "79411c5461406ac98d4414d3dfd9e2744cbdc8abb2ddbfc62a6887303226bfd7",
+    "after": "1b81a03f1e78df1f084fa913334856d347408fcec51d866c83afbe6af9a0e548"
+  },
+  {
+    "path": "frontend/app/konsensus/dashboard/page.tsx",
+    "before": "917ebd27d501ce335d2bd6b78b6216adf71d6dbe5806d55435f89c75d5f030e6",
+    "after": "4ef0d31ff133de729e4c1ee40b705f5ceba2626eee3d24f0359a53b8651d46bd"
+  },
+  {
+    "path": "frontend/app/ethikos/decide/public/page.tsx",
+    "before": "a3ef656925a04c9abcc46d41e2ea09a1d4bf8c710e37c3eceaa84ae00b99c526",
+    "after": "dd3795c393c33656b43178291c22117a89faf876959debe1d3456f1e20c15c7d"
+  },
+  {
+    "path": "frontend/app/reports/usage/page.tsx",
+    "before": "ab548714d9ab2b9e0c01d837248baba02ccc8bf349f4fba01e2f94289381cb46",
+    "after": "04d427da8b273cd3f1ee195398c7d85bcf6460fc9b2198fc64293a000701519b"
+  },
+  {
+    "path": "frontend/app/ethikos/insights/page.tsx",
+    "before": "f88d95bed227300a677e18bc072ec6f35b46004c44cdd1e91101a989bed0d57e",
+    "after": "4556b35dcd0a03e960f4336ff0aff6e4cb4512fd62af0a77973c7f2c1dd529aa"
+  }
+]

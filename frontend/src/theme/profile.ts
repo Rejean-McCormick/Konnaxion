@@ -7,10 +7,39 @@ import type { Theme } from './types';
 export const isFacetProfile = (profile: Theme) => profile.id === 'facetLight' || profile.id === 'facetDark';
 const focusColor = (profile: Theme) => profile.isDark ? profile.colors.accent1 ?? profile.colors.primary : profile.colors.primary;
 
+/** Host-only opaque text projection for normal text on Facet's solid surfaces.
+ * Keep the canonical palette intact; use a stronger derived role only when needed. */
+export function readableFacetMuted(muted: string, text: string, backgrounds: string[]): string {
+  type RGB = [number, number, number];
+  const parse = (value: string): RGB | null => /^#[0-9a-f]{6}$/i.test(value)
+    ? [parseInt(value.slice(1, 3), 16), parseInt(value.slice(3, 5), 16), parseInt(value.slice(5, 7), 16)] : null;
+  const linear = (channel: number) => {
+    const n = channel / 255;
+    return n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4;
+  };
+  const lum = ([r, g, b]: RGB) => 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+  const ratio = (a: RGB, b: RGB) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+  const main = parse(text), surfaces = backgrounds.map(parse);
+  if (!main || surfaces.some(s => s === null)) return text;
+  const solid = surfaces.filter((s): s is RGB => s !== null);
+  const base = parse(muted) ?? solid[0] ?? main;
+  const hex = (rgb: RGB) => '#' + rgb.map(n => n.toString(16).padStart(2, '0')).join('');
+  for (let i = 0; i <= 100; i++) {
+    const mix = (from: number, to: number) => Math.round(from + (to - from) * i / 100);
+    const candidate: RGB = [mix(base[0], main[0]), mix(base[1], main[1]), mix(base[2], main[2])];
+    if (solid.every(bg => ratio(candidate, bg) >= 4.7)) return hex(candidate);
+  }
+  return text;
+}
+
 export function konnaxionThemeConfig(antdTheme: typeof AntdTheme, profile: Theme): ThemeConfig {
   const mode = profile.isDark ? 'dark' : 'light';
   const shared = facetAntdConfig(antdTheme, mode);
-  if (isFacetProfile(profile)) return shared;
+  if (isFacetProfile(profile)) {
+    const c = profile.colors;
+    const muted = readableFacetMuted(c.textMuted, c.text, [c.background, c.surface, c.surfaceAlt, c.backgroundAlt]);
+    return { ...shared, token: { ...shared.token, colorTextSecondary: muted, colorTextTertiary: muted } };
+  }
   const c = profile.colors;
   const focus = focusColor(profile);
   const selected = c.menuSelectedBg ?? c.primarySubtle;

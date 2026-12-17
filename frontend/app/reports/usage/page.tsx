@@ -154,9 +154,10 @@ const moduleColumns = (i18nT: TranslateFunction): ColumnsType<ModuleRow> => ([
     dataIndex: 'retentionRate',
     key: 'retentionRate',
     sorter: (a, b) => a.retentionRate - b.retentionRate,
-    render: (value: number) => (
+    render: (value: number, row) => (
       <Space size="small">
         <Progress
+          aria-label={`${i18nT("ui.reports.usage.text30DayRetention")}: ${row.module}`}
           type="circle"
           size={40}
           percent={value}

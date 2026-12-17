@@ -8,6 +8,8 @@ import '@/design/facet/components/facet-workspace.css';
 import '@/design/facet/components/facet-shared.css';
 import '@/design/facet/adapters/react/facet-tailwind-compat.css';
 import '@/styles/theme-profiles.css';
+import './renderops-v11.css';
+import './renderops-v12.css';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { WorldProvider } from '@/context/WorldContext';

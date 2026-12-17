@@ -499,7 +499,7 @@ export default function EthikosOverviewPage(): JSX.Element {
                     typeof kpi.delta === 'number' ? (
                       <span
                         style={{
-                          color: kpi.delta >= 0 ? '#3f8600' : '#cf1322',
+                          color: kpi.delta >= 0 ? 'var(--kx-readable-success, #2d754f)' : 'var(--kx-readable-danger, #b43b46)',
                         }}
                       >
                         {kpi.delta >= 0 ? '▲' : '▼'} {Math.abs(kpi.delta)}%
@@ -646,8 +646,13 @@ export default function EthikosOverviewPage(): JSX.Element {
         >
           <Space wrap align="center" style={{ marginBottom: 16 }}>
             <Space size="small">
-              <Text type="secondary">{i18nT("ui.ethikos.insights.timeWindow")}</Text>
+              <Text type="secondary">
+                {i18nT("ui.ethikos.insights.timeWindow")}
+                <label className="sr-only" htmlFor="kx-insights-start-date">{i18nT("keenkonnect.startDate")}</label>
+                <label className="sr-only" htmlFor="kx-insights-end-date">{i18nT("keenkonnect.endDate")}</label>
+              </Text>
               <RangePicker
+                id={{ start: "kx-insights-start-date", end: "kx-insights-end-date" }}
                 allowEmpty={[true, true]}
                 value={timeRange ?? undefined}
                 onChange={(range) => setTimeRange(range as RangeValue)}

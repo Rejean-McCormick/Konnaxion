@@ -1,0 +1,29 @@
+/* Only the Konsensus module breakdown; no global layout overrides. */
+.kx-ro8-module-list .ant-list-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+.kx-ro8-module-list .ant-list-item .ant-list-item-meta {
+  flex: 2 1 200px;
+  min-width: 0;
+  max-width: 100%;
+  margin-bottom: 0;
+}
+.kx-ro8-module-list .ant-list-item-meta-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.kx-ro8-module-list .ant-tag {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  margin-inline-end: 0;
+}
+.kx-ro8-module-list .kx-ro8-module-progress {
+  flex: 1 1 160px;
+  min-width: 0;
+  max-width: 100%;
+}

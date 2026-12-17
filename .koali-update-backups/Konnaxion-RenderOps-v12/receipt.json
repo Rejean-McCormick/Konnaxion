@@ -1,0 +1,17 @@
+[
+  {
+    "path": "frontend/app/layout.tsx",
+    "before": "1194f76fd163b5332128ffb65ee600fdefed4eb70a4968358437c6ab87ecb56d",
+    "after": "93c532b6935672964ab3bbebc3b385dc53dd747a6f4b71eea94eec9102092e33"
+  },
+  {
+    "path": "frontend/app/keenkonnect/KeenPageShell.tsx",
+    "before": "78175b8300819a1b586a90a13b3cd3c6703833e8479ae6d2bb83555fcb3f2df5",
+    "after": "8a6d8e46bbecccb93ddfd5daf00f9b9a030fbaa3a4deca8f36ca039086a2c222"
+  },
+  {
+    "path": "frontend/app/renderops-v12.css",
+    "before": null,
+    "after": "f48999cb06f806077fb4ed328d0e8163764c5d74280a463dc8fe26afb748f97a"
+  }
+]

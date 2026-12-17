@@ -156,13 +156,13 @@ export default function WorldSwitcher() {
 
   return (
     <Wrapper data-testid="world-switcher">
-      <Tooltip title={title}>
+      <span title={title} role="img" aria-label={title} style={{ display: 'inline-flex', flex: '0 0 auto' }}>
         {runtimeError || catalogError || dataPlaneDisabled ? (
-          <WarningOutlined />
+          <WarningOutlined aria-hidden="true" />
         ) : (
-          <GlobalOutlined />
+          <GlobalOutlined aria-hidden="true" />
         )}
-      </Tooltip>
+      </span>
       <Select<string>
         className="k-universe-select"
         aria-label={t('worlds.activeUniverseAria')}

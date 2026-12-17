@@ -444,7 +444,7 @@ export default function HeaderBar({
             trigger={['click']}
             menu={{ items: accountMenuItems, onClick: handleAccountMenuClick }}
           >
-            <HeaderBlock type="button" aria-label={t('common.account')} aria-haspopup="menu">
+            <HeaderBlock type="button" aria-label={`${t('common.account')}: ${loadingUser ? t('common.loading') : displayName}`} aria-haspopup="menu">
               <UserOutlined
                 aria-hidden="true"
                 style={{ color: 'var(--ant-color-text)' }}

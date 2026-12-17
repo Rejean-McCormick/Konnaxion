@@ -1,0 +1,17 @@
+[
+  {
+    "path": "frontend/src/theme/profile.ts",
+    "before": "374ebcec88c05f5ba2770317c2156c6914e6667f3f20f5f3336c5a318e4813e6",
+    "after": "97116737e564494d1288184a3e24568635d1f6fe277678d5fa4a77f239f65130"
+  },
+  {
+    "path": "frontend/components/LanguageToggle.tsx",
+    "before": "fbb9132619f860650240c2670e38e8b028db53fd72eee194fafad9e0f0215eed",
+    "after": "39ec1b6fb12ae078983d79f159de97a7d81f2156770dd3ee1cbfe6bce07d3dcf"
+  },
+  {
+    "path": "frontend/components/worlds/WorldSwitcher.tsx",
+    "before": "6d094f73be7c96279c806164dc760ee4b4e48cac1c896c4196e80f5cfef8d7ec",
+    "after": "673bcf2ce5794a1f4732cd779b411372f605f70257e9fd3820a2fa9c4338f254"
+  }
+]

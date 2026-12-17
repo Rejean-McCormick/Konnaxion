@@ -183,6 +183,23 @@ class TopicViewSet(viewsets.ModelViewSet):
 
         return qs
 
+    @action(detail=True, methods=["get"], url_path="orgo-impacts", permission_classes=[permissions.IsAuthenticated])
+    def orgo_impacts(self, request, pk=None):
+        from konnaxion.worlds.runtime import get_world_runtime
+        from .models import OrgoImpactPublication
+        runtime = get_world_runtime()
+        if runtime is None or runtime.universe_key != "koali-scenario-mosaic":
+            return Response({"detail": "Not found."}, status=404)
+        topic = self.get_object()
+        rows = OrgoImpactPublication.objects.filter(
+            demo_id="koali-scenario-mosaic",
+            request_json__data__summary__topic_id=str(topic.pk),
+        ).order_by("-published_at")[:200]
+        return Response({"topic_id": topic.pk, "synthetic": True, "items": [
+            {"reference": x.external_reference, "checkpoint": x.checkpoint,
+             "summary": x.request_json["data"]["summary"], "published_at": x.published_at}
+            for x in rows]})
+
     def _normalized_topic_data(self, request):
         data = _copy_request_data(request)
 

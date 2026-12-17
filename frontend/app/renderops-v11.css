@@ -1,0 +1,50 @@
+/* Konnaxion host text roles. Keep Facet palettes, layout and chart series intact. */
+html[data-koa-theme="light"] {
+  --kx-readable-success: #2d754f;
+  --kx-readable-danger: #b43b46;
+}
+html[data-koa-theme="dark"] {
+  --kx-readable-success: #62c08d;
+  --kx-readable-danger: #e47c85;
+}
+
+/* Ant preset tags: explicitly paired text and fill, not changes to brand tokens. */
+html[data-koa-theme="light"] .ant-tag.ant-tag-green {
+  color: #28650a;
+  background-color: #f6ffed;
+}
+html[data-koa-theme="light"] .ant-tag.ant-tag-orange {
+  color: #914600;
+  background-color: #fff7e6;
+}
+html[data-koa-theme="light"] .ant-tag.ant-tag-gold {
+  color: #825400;
+  background-color: #fffbe6;
+}
+html[data-koa-theme="dark"] .ant-tag.ant-tag-geekblue {
+  color: #a5b8ff;
+  background-color: #131629;
+}
+
+/* Recharts sets legend text inline to the series color. Keep the colored markers. */
+html[data-koa-theme] .recharts-legend-item-text {
+  color: var(--text-main, var(--koa-text)) !important;
+}
+html[data-koa-theme] .kx-readable-muted {
+  color: var(--ant-color-text-secondary, var(--text-main, var(--koa-text)));
+}
+
+/* Facet placeholder and empty-state copy, not disabled controls. */
+html:is([data-theme="facetLight"], [data-theme="facetDark"]) .ant-select:not(.ant-select-disabled) .ant-select-selection-placeholder,
+html:is([data-theme="facetLight"], [data-theme="facetDark"]) .ant-list-empty-text {
+  color: var(--ant-color-text-secondary, var(--text-main, var(--koa-text)));
+}
+
+/* Scoped notification count: keep white numerals on a readable red fill. */
+html[data-koa-theme="dark"] .kx-notification-count .ant-badge-count {
+  background-color: #a32e40;
+  color: #ffffff;
+}
+html[data-koa-theme="dark"] .kx-notification-count .ant-badge-count .ant-scroll-number-only-unit {
+  color: #ffffff;
+}

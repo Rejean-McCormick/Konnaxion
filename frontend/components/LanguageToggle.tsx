@@ -1,6 +1,6 @@
 'use client';
 
-import { Segmented, Tooltip } from 'antd';
+import { Segmented } from 'antd';
 import styled from 'styled-components';
 
 import { useLanguage } from '@/context/LanguageContext';
@@ -33,14 +33,15 @@ export default function LanguageToggle() {
   const { language, setLanguage, t } = useLanguage();
 
   return (
-    <Tooltip title={t('language.tooltip')}>
+    <span title={t('language.tooltip')} style={{ display: 'inline-flex', flex: '0 0 auto' }}>
       <CompactSegmented
+        name="konnaxion-header-language"
         size="small"
         value={language}
         options={OPTIONS}
         aria-label={t('language.switchAria')}
         onChange={(value) => setLanguage(value as Language)}
       />
-    </Tooltip>
+    </span>
   );
 }

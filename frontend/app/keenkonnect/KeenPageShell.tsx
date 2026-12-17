@@ -58,7 +58,7 @@ export default function KeenPage({
           <div>
             <h1 className="text-2xl font-bold">{title}</h1>
             {description && (
-              <p className="mt-1 text-gray-500">{description}</p>
+              <p className="mt-1 text-gray-500 kx-keen-page-description">{description}</p>
             )}
           </div>
 

@@ -461,7 +461,7 @@ export default function KeenKonnectDashboard(): JSX.Element {
         {/* Today at a Glance */}
         <ProCard
           title={i18nT("ui.keenkonnect.dashboard.todayAtAGlance")}
-          extra={<Badge count={notifications.length} offset={[8, 0]} />}
+          extra={<Badge className="kx-notification-count" count={notifications.length} offset={[8, 0]} />}
         >
           <div className="kx-ro6-today-stack">
           {/* My Tasks */}
@@ -675,12 +675,13 @@ export default function KeenKonnectDashboard(): JSX.Element {
 
             <div>
               <Text type="secondary">{i18nT("ui.keenkonnect.dashboard.profileCompleteness")}</Text>
-              <Progress percent={68} size="small" />
+              <Progress aria-label={i18nT("ui.keenkonnect.dashboard.profileCompleteness")} percent={68} size="small" />
             </div>
 
             <div>
               <Text type="secondary">{i18nT("ui.keenkonnect.dashboard.impactCoverageAcrossSdgs")}</Text>
               <Progress
+                aria-label={i18nT("ui.keenkonnect.dashboard.impactCoverageAcrossSdgs")}
                 percent={72}
                 size="small"
                 success={{ percent: 40 }}

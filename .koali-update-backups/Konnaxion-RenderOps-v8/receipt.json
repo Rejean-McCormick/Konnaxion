@@ -1,0 +1,12 @@
+[
+  {
+    "path": "frontend/app/konsensus/dashboard/page.tsx",
+    "before": "3fbd9c911f7a3f75e28696220e2c92fc416bc5859476cf18b816f0dee33480ca",
+    "after": "a36e8ffa20369a186e62b2cb601c0ef27e58737fc7660fe126fe422ac9f426a6"
+  },
+  {
+    "path": "frontend/app/renderops-v8.css",
+    "before": null,
+    "after": "92fe1dec674b727eef0c4991c9316d290fbf0db6c6bf7ccfa7af8920b80994d9"
+  }
+]

@@ -318,6 +318,7 @@ export default function PublicVotingPage(): JSX.Element {
           return (
             <Space direction="vertical" size={4} style={{ width: '100%' }}>
               <Progress
+                aria-label={`${i18nT("ui.ethikos.decide.public.participation")}: ${row.title}`}
                 percent={percent}
                 size="small"
                 status={

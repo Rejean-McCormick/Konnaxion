@@ -32,6 +32,7 @@ import {
 } from 'recharts';
 
 import EkohPageShell from '@/app/ekoh/EkohPageShell';
+import '../../renderops-v8.css';
 
 /* ------------------------------------------------------------------ */
 /*  Mock data                                                          */
@@ -279,6 +280,7 @@ export default function KonsensusDashboardPage(): JSX.Element {
             <Card title={i18nT("ui.konsensus.dashboard.consensusByModule")} className="mb-6">
               <List
                 itemLayout="horizontal"
+                className="kx-ro8-module-list"
                 dataSource={moduleBreakdown}
                 renderItem={(item) => (
                   <List.Item key={item.module}>
@@ -291,8 +293,9 @@ export default function KonsensusDashboardPage(): JSX.Element {
                       }
                       description={i18nT("ui.konsensus.dashboard.consensusParticipation", { consensus: item.consensus, participation: item.participation })}
                     />
-                    <div style={{ minWidth: 160 }}>
+                    <div className="kx-ro8-module-progress">
                       <Progress
+                        aria-label={`${i18nT("ui.konsensus.dashboard.consensusByModule")}: ${item.module}`}
                         percent={item.consensus}
                         size="small"
                       />
@@ -323,7 +326,7 @@ export default function KonsensusDashboardPage(): JSX.Element {
                     children: (
                       <div key={event.id}>
                         <strong>{event.label}</strong>
-                        <div className="text-xs text-gray-500">
+                        <div className="text-xs kx-readable-muted">
                           {event.ts}
                         </div>
                       </div>

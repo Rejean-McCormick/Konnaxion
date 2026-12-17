@@ -38,12 +38,17 @@ def ik_interaction_ingress(request: HttpRequest) -> JsonResponse:
     envelope = None
     if not _authorized(request):
         return JsonResponse(error_receipt(None, status="rejected", code="IK_UNAUTHENTICATED", retryable=False, detail="invalid service token"), status=401)
+    return _receive_impact(request, expected_org=str(getattr(settings, "IK_ORGO_ALLOWED_ORGANIZATION", "") or "").strip())
+
+
+def _receive_impact(request: HttpRequest, *, expected_org: str, envelope=None) -> JsonResponse:
+    """Owner persistence shared by independently authenticated ingress routes."""
     try:
-        envelope = _json(request)
+        if envelope is None:
+            envelope = _json(request)
         if not isinstance(envelope, dict):
             raise IKContractError("IK_INVALID_ENVELOPE", "request body must be an object")
         mapped = impact_publish_to_publication(envelope)
-        expected_org = str(getattr(settings, "IK_ORGO_ALLOWED_ORGANIZATION", "") or "").strip()
         if not matches_expected_organization(expected_org, mapped["organization_id"]):
             raise IKContractError(
                 "IK_UNAUTHORIZED",

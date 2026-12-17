@@ -1,0 +1,48 @@
+/* Konnaxion host: contrast of text roles on the five measured dark profiles.
+   Preserve the canonical palette, chart series, layout, and solid/disabled controls. */
+html[data-koa-theme="dark"][data-theme="facetDark"],
+html[data-koa-theme="dark"][data-theme="blueCanvas"] {
+  --kx-readable-active-text: #80c6bf;
+  --kx-readable-page-description: #a9bcb9;
+}
+html[data-koa-theme="dark"][data-theme="deepCurrent"] {
+  --kx-readable-active-text: #80c4df;
+  --kx-readable-page-description: #a4b8c2;
+}
+html[data-koa-theme="dark"][data-theme="neonCircuit"] {
+  --kx-readable-active-text: #c3afea;
+  --kx-readable-page-description: #b8aec4;
+}
+html[data-koa-theme="dark"][data-theme="mauveAurora"] {
+  --kx-readable-active-text: #e0b0cf;
+  --kx-readable-page-description: #c7b2c4;
+}
+
+/* Only dark profiles: improve foreground contrast; no changes to sizes or layout. */
+html[data-koa-theme="dark"] .kx-keen-page-description {
+  color: var(--kx-readable-page-description, var(--koa-muted));
+}
+
+/* Active section title, not the filled selected leaf item. */
+html[data-koa-theme="dark"] .k-sidebar-section-submenu.ant-menu-submenu-selected:not(.ant-menu-submenu-disabled) > .ant-menu-submenu-title .k-sidebar-section-header-text {
+  color: var(--kx-readable-active-text, var(--koa-text));
+}
+
+/* Selected outline radio: never override solid or disabled buttons. */
+html[data-koa-theme="dark"] .ant-radio-group-outline .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled) .ant-radio-button-label {
+  color: var(--kx-readable-active-text, var(--koa-text));
+}
+html[data-koa-theme="dark"] .ant-radio-group-outline .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled) {
+  border-color: var(--kx-readable-active-text, var(--koa-text));
+}
+html[data-koa-theme="dark"] .ant-radio-group-outline .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled)::before {
+  background-color: var(--kx-readable-active-text, var(--koa-text));
+}
+
+/* Ant pagination active page, not disabled pagination. */
+html[data-koa-theme="dark"] .ant-pagination:not(.ant-pagination-disabled) .ant-pagination-item-active:not(.ant-pagination-disabled) > a {
+  color: var(--kx-readable-active-text, var(--koa-text));
+}
+html[data-koa-theme="dark"] .ant-pagination:not(.ant-pagination-disabled) .ant-pagination-item-active:not(.ant-pagination-disabled) {
+  border-color: var(--kx-readable-active-text, var(--koa-text));
+}
