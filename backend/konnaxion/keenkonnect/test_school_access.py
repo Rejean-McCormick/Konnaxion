@@ -1,6 +1,7 @@
 """Security regression tests for private school projects (run in Django CI)."""
 import pytest
 from django.contrib.auth import get_user_model
+from django.db import transaction
 from rest_framework.test import APIRequestFactory, force_authenticate
 
 from konnaxion.keenkonnect.api_views import (
@@ -31,8 +32,12 @@ def request(viewset, method, action, data=None, user=None, pk=None):
     req=getattr(factory,method)('/api/test/',data=data,format='json')
     if user is not None: force_authenticate(req,user=user)
     actions={method:action}
-    if pk is None:return viewset.as_view(actions)(req)
-    return viewset.as_view(actions)(req,pk=pk)
+    # APIRequestFactory bypasses Django's ATOMIC_REQUESTS handler.
+    # Roll back a handled 4xx inside its own request savepoint, not the test.
+    with transaction.atomic():
+        if pk is None:
+            return viewset.as_view(actions)(req)
+        return viewset.as_view(actions)(req, pk=pk)
 
 
 @pytest.mark.django_db
@@ -62,8 +67,13 @@ def test_school_children_hidden_across_all_endpoints(people):
 def test_school_project_creation_requires_staff(people):
     teacher,pupil,_,_,_=people
     data={'title':'Une classe', 'description':'privée','category':'EKOLE.SCHOOL'}
+    before = Project.objects.count()
     assert request(ProjectViewSet,'post','create',data=data,user=pupil).status_code==403
-    assert request(ProjectViewSet,'post','create',data=data,user=teacher).status_code==201
+    assert Project.objects.count() == before
+    response = request(ProjectViewSet,'post','create',data=data,user=teacher)
+    assert response.status_code == 201
+    assert Project.objects.count() == before + 1
+    assert Project.objects.filter(pk=response.data['id'], creator=teacher).exists()
 
 
 @pytest.mark.django_db
