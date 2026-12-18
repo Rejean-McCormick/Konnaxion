@@ -12,6 +12,11 @@ node_modules/
 .next/
 out/
 dist/
+# Vendored, manifest-pinned Facet runtime assets are not build output.
+!/src/design/facet/dist/
+/src/design/facet/dist/*
+!/src/design/facet/dist/tokens.json
+!/src/design/facet/dist/tokens.css
 build/
 *.tgz
 .next.tgz

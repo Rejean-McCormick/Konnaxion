@@ -26,7 +26,7 @@ env:
   PYTHON_VERSION: "3.12"
   NODE_VERSION: "20"
   PNPM_VERSION: "10.20.0"
-  KONNAXION_WORLDS_REF: "849fb65f6c23ec5fc77aebca77ab94a35729bab7"
+  KONNAXION_WORLDS_REF: "6c171ede2d70fa889217be9b12fa75ffd32e8a74"
   DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/konnaxion
   REDIS_URL: redis://127.0.0.1:6379/0
   DJANGO_SETTINGS_MODULE: config.settings.test
@@ -136,6 +136,10 @@ jobs:
       - name: Install frontend dependencies from lockfile
         working-directory: frontend
         run: pnpm install --frozen-lockfile
+
+      - name: Verify vendored Facet assets
+        working-directory: frontend
+        run: node scripts/check-facet-workspace.mjs
 
       - name: Typecheck
         working-directory: frontend

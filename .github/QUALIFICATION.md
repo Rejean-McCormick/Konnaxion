@@ -5,15 +5,15 @@ Konnaxion uses two deliberately different GitHub execution layers.
 ## 1. Automatic FAST CI
 
 `.github/workflows/ci.yml` runs on normal pushes and pull requests.
-It tests **Konnaxion itself**, without checking out KonnaxionDiag,
-Konnaxion_Worlds or Capsule Manager.
+It tests **Konnaxion itself**, with the pinned canonical Worlds dependency,
+without checking out KonnaxionDiag or Capsule Manager.
 
 It exposes two product-health checks:
 
 - `Backend fast`: Django system check + the Konnaxion backend pytest suite on
   clean PostgreSQL and Redis services.
-- `Frontend fast`: frozen pnpm install + TypeScript typecheck + Jest tests +
-  production Next.js build.
+- `Frontend fast`: frozen pnpm install + Facet workspace integrity check +
+  TypeScript typecheck + Jest tests + production Next.js build.
 
 The purpose is fast, trustworthy feedback. A normal development push should not
 fail because release metadata, an external companion repository, or a
@@ -34,12 +34,16 @@ small development commit.
 
 ### Pinned companion revisions
 
-- Konnaxion_Worlds: `849fb65f6c23ec5fc77aebca77ab94a35729bab7`
+- Konnaxion_Worlds: `6c171ede2d70fa889217be9b12fa75ffd32e8a74`
 - Konnaxion_Capsule_Manager: `790fb20ba041cf9ed7ed31f10be96ee2284c43a7`
 - KonnaxionDiag: `97510540c14d69f7aedbb7e9c18eff3ce083250a`
 
 When a companion repository is intentionally upgraded, update its SHA in the
-manual deep-qualification workflow in the same Konnaxion change.
+manual deep-qualification workflow in the same Konnaxion change. For Worlds,
+also update the fast workflow pin and the source digest in
+`WORLD_ENGINE.lock.json`; verify the exact pinned source tree with
+`scripts/check_worlds_dependency.py --qualification`. Updating the dependency
+identity is not a new qualification result.
 
 ## Release qualification
 
