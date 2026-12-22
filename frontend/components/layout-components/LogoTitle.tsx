@@ -1,9 +1,10 @@
 'use client';
 
-import { DownOutlined } from '@ant-design/icons';
+import { DownOutlined, HomeOutlined } from '@ant-design/icons';
 import { Dropdown } from 'antd';
 import type { MenuProps } from 'antd';
 import Link from 'next/link';
+import { useState } from 'react';
 import styled from 'styled-components';
 
 import { useLanguage } from '@/context/LanguageContext';
@@ -23,7 +24,12 @@ const TitleWrapper = styled.div<{ $variant: 'sider' | 'header' }>`
   height: 64px;
   padding-left: ${({ $variant }) => ($variant === 'sider' ? '24px' : '16px')};
   padding-right: 16px;
-  gap: 12px;
+  gap: 6px;
+  .ant-layout-sider-collapsed & {
+    justify-content: center;
+    padding: 0;
+  }
+  .ant-layout-sider-collapsed & > :not(:first-child) { display: none; }
   overflow: hidden;
   background: var(--ant-color-bg-container);
   transition: background 0.3s ease;
@@ -32,14 +38,16 @@ const TitleWrapper = styled.div<{ $variant: 'sider' | 'header' }>`
 const Logo = styled.img`
   display: block;
   height: 32px;
-  width: auto;
+  width: 42px;
+  object-fit: contain;
 `;
 
 const ModuleToggle = styled.button`
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-left: 4px;
+  min-width: 0;
+  span:first-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   padding: 4px 8px;
   border-radius: 6px;
   border: none;
@@ -88,8 +96,9 @@ export default function LogoTitle({
   variant = 'sider',
   className,
 }: LogoTitleProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { href } = useWorld();
+  const [logoUnavailable, setLogoUnavailable] = useState(false);
   const suite = normalizeSuite(selectedSidebar);
   const label = SUITE_LABELS[suite];
   const homeHref = href(DEFAULT_ENTRY[suite]);
@@ -103,6 +112,17 @@ export default function LogoTitle({
 
   return (
     <TitleWrapper $variant={variant} className={className}>
+      <a href="http://127.0.0.1:47653/" target="_blank" rel="noopener noreferrer" aria-label={language === 'fr' ? 'Ouvrir Wormhole' : 'Open Wormhole'} title={language === 'fr' ? 'Ouvrir Wormhole' : 'Open Wormhole'} style={{ display: 'inline-flex', flexShrink: 0 }}>
+        {logoUnavailable ? (
+          <strong>kOA</strong>
+        ) : (
+          <Logo
+            src="/LogoK.svg"
+            alt={t("ui.layoutComponents.logotitle.konnaxionLogo")}
+            onError={() => setLogoUnavailable(true)}
+          />
+        )}
+      </a>
       <Link
         href={{ pathname: homeHref, query: { sidebar: suite } }}
         aria-label={t('navigation.goToSuiteHome', { suite: label }, `Go to ${label} home`)}
@@ -110,9 +130,13 @@ export default function LogoTitle({
           display: 'inline-flex',
           alignItems: 'center',
           textDecoration: 'none',
+          justifyContent: 'center',
+          minWidth: 28,
+          minHeight: 32,
+          color: 'var(--ant-color-text)',
         }}
       >
-        <Logo src="/LogoK.svg" alt={t("ui.layoutComponents.logotitle.konnaxionLogo")} />
+        <HomeOutlined aria-hidden="true" />
       </Link>
 
       <Dropdown

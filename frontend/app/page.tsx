@@ -99,7 +99,7 @@ const BACKEND_SIGNUP_URL = BACKEND_ROOT
   : '/accounts/signup/';
 
 export default async function Page() {
-  const { t } = await getServerI18n();
+  const { t, language } = await getServerI18n();
   const store = await cookies();
   const rawPref = store.get(HOME_SUITE_COOKIE)?.value ?? null;
 
@@ -125,7 +125,7 @@ export default async function Page() {
   return (
     <main className="facet-workspace-landing">
       <header className="facet-workspace-welcome">
-        <Image src="/LogoK.svg" alt={t('ui.home.konnaxionLogo')} width={48} height={48} priority />
+        <a href="http://127.0.0.1:47653/" target="_blank" rel="noopener noreferrer" aria-label={language === 'fr' ? 'Ouvrir Wormhole' : 'Open Wormhole'} title={language === 'fr' ? 'Ouvrir Wormhole' : 'Open Wormhole'} style={{ display: 'inline-flex' }}><Image src="/LogoK.svg" alt={t('ui.home.konnaxionLogo')} width={48} height={48} priority /></a>
         <h1>{t('home.welcome')}</h1>
         <p>{t('home.tagline')}</p>
         <div className="facet-workspace-actions">

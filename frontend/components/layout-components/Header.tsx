@@ -10,6 +10,7 @@ import {
 import type { MenuProps } from 'antd';
 import { Breadcrumb, Dropdown, Layout } from 'antd';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import styled from 'styled-components';
@@ -67,6 +68,15 @@ const NavBar = styled.div`
   @container (max-width: 820px) {
     padding: 8px;
     gap: 8px;
+  }
+`;
+
+const MobileMark = styled.span`
+  display: none;
+  @media (max-width: 575.98px) {
+    display: inline-flex;
+    align-items: center;
+    line-height: normal;
   }
 `;
 
@@ -290,8 +300,9 @@ export default function HeaderBar({
   selectedSidebar = '',
 }: Props) {
   const router = useRouter();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { appPath, href } = useWorld();
+  const [logoUnavailable, setLogoUnavailable] = useState(false);
 
   const [currentUser, setCurrentUser] = useState<CurrentUser | null>(null);
   const [loadingUser, setLoadingUser] = useState(true);
@@ -404,6 +415,13 @@ export default function HeaderBar({
   return (
     <ResponsiveHeader className="facet-workspace-topbar">
       <NavBar>
+        <MobileMark>
+          <a href="http://127.0.0.1:47653/" target="_blank" rel="noopener noreferrer" aria-label={language === 'fr' ? 'Ouvrir Wormhole' : 'Open Wormhole'} title={language === 'fr' ? 'Ouvrir Wormhole' : 'Open Wormhole'}>
+            {logoUnavailable ? <strong>kOA</strong> : (
+              <Image src="/LogoK.svg" width={38} height={32} style={{ objectFit: 'contain' }} alt="kOA" onError={() => setLogoUnavailable(true)} />
+            )}
+          </a>
+        </MobileMark>
         <NavigationToggle
           type="button"
           data-testid="navigation-toggle"
