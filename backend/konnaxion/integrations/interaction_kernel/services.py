@@ -9,7 +9,7 @@ from django.utils import timezone
 from konnaxion.ethikos.models import DecisionRecord, InteractionEmission
 from konnaxion.worlds.runtime import get_world_runtime, require_world_runtime
 
-from .contracts import build_decision_execute_envelope
+from .contracts import build_decision_execute_envelope, legacy_decision_key
 from .fingerprint import request_fingerprint
 from .jcs import sha256_jcs
 
@@ -98,9 +98,21 @@ def enqueue_decision_execution(*, decision_id: int, target_organization: str, ta
         )
         fingerprint = request_fingerprint(envelope)
         key = envelope["idempotency_key"]
-        existing = InteractionEmission.objects.select_for_update().filter(idempotency_key=key).first()
-        if existing is not None:
-            if existing.request_fingerprint != fingerprint:
+        # The decision row lock serializes lookups across the two formats.
+        # Never rewrite an old envelope, even when still queued or in flight.
+        legacy = legacy_decision_key(str(record.pk), str(record.revision), target_organization,
+                                     envelope["target"].get("world") or "default")
+        matches = list(InteractionEmission.objects.select_for_update().filter(
+            idempotency_key__in=[key, legacy]
+        ))
+        if len(matches) > 1:
+            raise IKIdempotencyConflict("Both historical and scoped IK intents exist. Reconcile before retry.")
+        if matches:
+            existing = matches[0]
+            if (existing.request_fingerprint != fingerprint
+                    or request_fingerprint(existing.envelope_json) != fingerprint
+                    or existing.envelope_json.get("idempotency_key") != existing.idempotency_key
+                    or str(existing.interaction_id) != existing.envelope_json.get("id")):
                 raise IKIdempotencyConflict("Same IK idempotency key already exists with divergent semantic content.")
             return existing
         emission = InteractionEmission.objects.create(
@@ -119,7 +131,9 @@ def enqueue_decision_execution(*, decision_id: int, target_organization: str, ta
                 release_id=runtime.release_id,
             )
 
-        transaction.on_commit(_schedule)
+        # A broker outage must not turn a committed decision into an apparent
+        # submission failure. The pinned recovery command also scans queued rows.
+        transaction.on_commit(_schedule, robust=True)
         return emission
 
 

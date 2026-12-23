@@ -1,9 +1,13 @@
 from __future__ import annotations
 
 import json
+from contextlib import nullcontext
+from io import StringIO
+
 from unittest.mock import patch
 from uuid import uuid4
 
+from django.core.management import call_command
 from django.test import Client, TestCase, override_settings
 from django.utils import timezone
 
@@ -81,6 +85,40 @@ class DecisionInteractionRuntimeTests(TestCase):
                     target_organization=target,
                     execution_scope={"qualification": False},
                 )
+
+            # Simulate an emission written before deployment in this same release.
+            # No rewrite, no second schedule even if the old work is still queued.
+            envelope = dict(first.envelope_json)
+            old_key = f"decision:{decision.pk}:r{published.revision}:orgo:{target}:ik-test:execute:v1"
+            envelope["idempotency_key"] = old_key
+            envelope["correlation_id"] = f"decision:{decision.pk}"
+            InteractionEmission.objects.filter(pk=first.pk).update(
+                envelope_json=envelope, idempotency_key=old_key
+            )
+            with self.captureOnCommitCallbacks(execute=True):
+                old = enqueue_decision_execution(
+                    decision_id=decision.pk, target_organization=target,
+                    execution_scope={"qualification": True},
+                )
+            self.assertEqual(old.pk, first.pk)
+            self.assertEqual(old.envelope_json, envelope)
+            delay.assert_called_once()
+            with self.assertRaises(IKIdempotencyConflict):
+                enqueue_decision_execution(
+                    decision_id=decision.pk, target_organization=target,
+                    execution_scope={"qualification": False},
+                )
+            with patch("konnaxion.ethikos.management.commands.ik_recover_emissions.world_release_scope",
+                       return_value=nullcontext()), patch(
+                "konnaxion.ethikos.management.commands.ik_recover_emissions.process_emission",
+                return_value={"status": "accepted"},
+            ) as process:
+                flags = ["--world-id", "7", "--release-id", "12", "--min-age", "0"]
+                call_command("ik_recover_emissions", *flags, "--mode", "deliver", stdout=StringIO())
+                call_command("ik_recover_emissions", *flags, "--mode", "receipts", "--apply", stdout=StringIO())
+                process.assert_not_called()
+                call_command("ik_recover_emissions", *flags, "--mode", "deliver", "--apply", stdout=StringIO())
+                process.assert_called_once_with(first.pk, world_id=7, release_id=12, reconcile=False)
         finally:
             reset_world_runtime(token)
 

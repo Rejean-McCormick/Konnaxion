@@ -47,7 +47,7 @@ if (-not (Test-Path $worldsPyproject)) {
     throw "Konnaxion_Worlds sibling repository missing: $worldsPyproject"
 }
 Write-Host '[Konnaxion/Koali] Verifying pinned Konnaxion_Worlds identity...'
-& $venvPython $worldsChecker $worldsRepo
+& $venvPython $worldsChecker $worldsRepo --qualification
 if ($LASTEXITCODE -ne 0) { throw 'Konnaxion_Worlds version/digest does not match WORLD_ENGINE.lock.json.' }
 
 $worldsInstalled = $false
@@ -75,6 +75,9 @@ if (-not (Test-Path $universeManifest)) {
     throw "Konvergence Koali Universe Pack missing: $universeManifest"
 }
 
+# Validate inherited selectors before replacing the Django settings module.
+& $venvPython -I -B (Join-Path $PSScriptRoot 'check-launch-profile.py')
+if ($LASTEXITCODE -ne 0) { throw 'Konnaxion launch profile rejected before migrations.' }
 $env:DJANGO_SETTINGS_MODULE = 'config.settings.local'
 $env:KONNAXION_WORLDS_DATA_PLANE_ENABLED = 'true'
 $env:KONNAXION_WORLDS_ENFORCE_SCOPED_API = 'true'
@@ -89,11 +92,8 @@ if ($env:KOALI_KX_TEST_PROFILE -ceq '1') {
 
 Write-Host "[Konnaxion/Koali] World seeds: $worldSeedRoot"
 Write-Host "[Konnaxion/Koali] Universe seeds: $universeSeedRoot"
-Write-Host '[Konnaxion/Koali] Applying migrations...'
-
-& $venvPython manage.py migrate --noinput
-if ($LASTEXITCODE -ne 0) { throw 'Konnaxion migrations failed.' }
-
+# Opening the API never prepares a database or promotes a Universe.
+# See KOALI_PREPARATION.md for the separate, explicit owner command.
 Write-Host "[Konnaxion/Koali] Starting API on http://127.0.0.1:$Port"
 & $venvPython -m uvicorn config.asgi:application --host 127.0.0.1 --port $Port --reload
 exit $LASTEXITCODE

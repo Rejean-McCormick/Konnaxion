@@ -4,6 +4,8 @@ from datetime import datetime, timezone
 from typing import Any, Mapping
 from uuid import NAMESPACE_URL, uuid4, uuid5
 
+from .jcs import sha256_jcs
+
 IK_SPEC_VERSION = "ik/1.1"
 GOVERNANCE_DECISION_EXECUTE = ("governance.decision.execute", "1.0.0")
 ACCOUNTABILITY_IMPACT_PUBLISH = ("accountability.impact.publish", "1.0.0")
@@ -29,6 +31,10 @@ def _participant(system: str, *, organization: str | None = None, world: str | N
     if release not in (None, ""):
         value["release"] = str(release)
     return value
+
+
+def legacy_decision_key(subject: str, revision: str, organization: str, route: str) -> str:
+    return f"decision:{subject}:r{revision}:orgo:{organization}:{route}:execute:v1"
 
 
 def build_decision_execute_envelope(
@@ -57,7 +63,15 @@ def build_decision_execute_envelope(
     subject_id = str(decision_id)
     target_world_value = target_world or source_world
     route_identity = target_world_value or "default"
-    identity = f"decision:{subject_id}:r{revision}:orgo:{target_organization}:{route_identity}:execute:v1"
+    identity = legacy_decision_key(subject_id, str(revision), target_organization, route_identity)
+    correlation = f"decision:{subject_id}"
+    if source_world and source_release not in (None, ""):
+        # This tuple identifies an intent. Content belongs to the separate
+        # semantic fingerprint so an altered payload is still a conflict.
+        scope = [source_world, str(source_release), subject_id, str(revision),
+                 target_organization, route_identity]
+        identity = "decision:v2:" + sha256_jcs(scope)
+        correlation = identity.replace(":", ".")
     data: dict[str, Any] = {"decision_revision": str(revision), "effective_at": effective_at}
     if execution_scope is not None:
         data["execution_scope"] = dict(execution_scope)
@@ -73,7 +87,7 @@ def build_decision_execute_envelope(
         "source": source,
         "target": target,
         "subject": {"type": "decision", "id": subject_id},
-        "correlation_id": f"decision:{subject_id}",
+        "correlation_id": correlation,
         "idempotency_key": identity,
         "authority": {"kind": "governance-mandate", "claims": [f"authority://konnaxion/decision/{subject_id}"]},
         "data": data,

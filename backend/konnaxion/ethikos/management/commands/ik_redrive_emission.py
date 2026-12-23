@@ -45,6 +45,8 @@ class Command(BaseCommand):
                         emission.status == InteractionEmission.STATUS_FAILED
                         and emission.last_retryable is True
                     )
+                    if emission.acceptance_receipt_json:
+                        raise CommandError("Acceptance already recorded. Reconcile, do not resend.")
                     if not redrivable:
                         raise CommandError(
                             "Only dead/retrying or explicitly retryable failed emissions "
