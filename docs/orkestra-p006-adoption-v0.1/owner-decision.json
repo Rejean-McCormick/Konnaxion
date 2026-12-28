@@ -1,0 +1,25 @@
+{
+  "authority_basis": "Direct operator declaration of authority for this party; not a verified identity, signature, independent attestation or runtime grant.",
+  "contract_sha256": "f967e875e660a83d5bc21ac1d0699b8b2e96f1f9d2b13d5e49f65fd5cf2d7723",
+  "decision": "adopt_exact_documentary_test_contract_conditionally",
+  "expires_at_utc": "2027-03-28T02:29:29.487705+00:00",
+  "format": "orkestra.i004-p006-owner-maintainer-declaration/0.1",
+  "independent_qualification_receipt": null,
+  "local_maintainer_decision_sha256": "72eca3969dd98eb42a2d453bc36485310dad7f4b5ad8f9a0106f0bfcfbe38605",
+  "native_effect": false,
+  "native_handoff": "blocked",
+  "operator_statement": "ADOPT_P006_HOST_DOCUMENTARY_ONLY",
+  "party": "Host",
+  "party_label": "Konnaxion / ethiKos",
+  "profile_proposal_sha256": "90b2920715d8376a4a596eb78e8a8f6c66303b7bf6b9830078bc892fbf65a2c6",
+  "recorded_at_utc": "2026-12-28T02:29:29.487705+00:00",
+  "release_admission": "blocked",
+  "reviewed_source_sha256": {
+    "AGENTS.md": "b32131edbe236d41cff2bd018d2af90f6ae504944e7ce4d2aa15a6d2f7151889",
+    "backend/config/settings/base.py": "c6cc186d973ef5bf71624ac3a467b02f9195e47a45d65fcbcb8fb1d8e504b002",
+    "backend/config/world_adapters.py": "aedd5c8be9c498fda7cb92a04ab069aea2f31589240bf663062c0674b27d7147"
+  },
+  "role": "owner",
+  "scope": "exact pinned fictional documentary reference and preview; disposable test conditional on separate authorization and qualification",
+  "separate_effect_authorization_required": true
+}
