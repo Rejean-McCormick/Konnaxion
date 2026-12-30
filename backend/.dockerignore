@@ -17,6 +17,7 @@ build
 .gitignore
 .env
 .env.*
+.envs/
 !.env.example
 *.sqlite3
 media

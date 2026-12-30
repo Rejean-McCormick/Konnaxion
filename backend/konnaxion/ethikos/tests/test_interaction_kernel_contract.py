@@ -1,6 +1,9 @@
 from __future__ import annotations
 
 import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
+
 from konnaxion.integrations.interaction_kernel.contracts import (
     IKContractError,
     build_decision_execute_envelope,
@@ -8,9 +11,29 @@ from konnaxion.integrations.interaction_kernel.contracts import (
     receipt_phase,
 )
 from konnaxion.integrations.interaction_kernel.fingerprint import request_fingerprint
+from konnaxion.integrations.interaction_kernel import transport
 
 
 class InteractionKernelContractTests(unittest.TestCase):
+    def test_docker_e2e_binding_allows_dedicated_local_orgo_port(self):
+        alternate = "http://host.docker.internal:21117/api/v3/ik/interactions"
+        legacy = "http://host.docker.internal:21111/api/v3/ik/interactions"
+        unassigned = "http://host.docker.internal:21118/api/v3/ik/interactions"
+        database = {"HOST": "kx-e2e-postgres", "NAME": "konnaxion_e2e"}
+        settings = SimpleNamespace(DEBUG=True, DATABASES={"default": database})
+        with patch.object(transport, "settings", settings):
+            with patch.dict("os.environ", {"KX_IK_DOCKER_E2E": "0"}):
+                self.assertEqual(transport._validated_target_url(alternate), "")
+            with patch.dict("os.environ", {"KX_IK_DOCKER_E2E": "1"}):
+                self.assertEqual(transport._validated_target_url(legacy), legacy)
+                self.assertEqual(transport._validated_target_url(alternate), alternate)
+                self.assertEqual(transport._validated_target_url(unassigned), "")
+                settings.DEBUG = False
+                self.assertEqual(transport._validated_target_url(alternate), "")
+                settings.DEBUG = True
+                settings.DATABASES = {"default": {**database, "NAME": "konnaxion"}}
+                self.assertEqual(transport._validated_target_url(alternate), "")
+
     def test_decision_execute_does_not_require_worlds_package(self):
         envelope = build_decision_execute_envelope(
             decision_id="5201", revision="1", artifact_digest="a" * 64,

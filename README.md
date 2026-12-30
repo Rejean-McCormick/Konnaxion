@@ -30,6 +30,8 @@ Alongside its technical architecture, Konnaxion includes a fictional origin myth
 
 The real signed capsule has been built, strictly verified and imported, but managed runtime activation is not yet qualified. See the [dated qualification ledger](docs/Technical-Reference/QUALIFICATION_STATUS.md). Existing CI descriptions and historical results are not a fresh local deployment attestation.
 
+The 30 December 2026 [isolated Fakeplant checkpoint](docs/ai/INDEX.md#3-interaction-kernel-and-ecosystem-interoperability) records a passing Konnaxion ↔ Orgo transaction on the dedicated test ports. It applies to the executed test scenario.
+
 ## Public verification
 
 Konnaxion is continuously exercised on clean **GitHub-hosted runners** against explicit ecosystem revisions.

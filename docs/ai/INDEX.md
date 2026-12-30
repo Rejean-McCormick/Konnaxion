@@ -125,6 +125,8 @@ Do not create `backend/konnaxion/worlds/` or `docs/Technical-Reference/Worlds/` 
 
 `docs/Technical-Reference/INTERACTION_KERNEL_INTEGRATION.md`
 
+For the guarded Fakeplant transaction, use the [Orgo owner procedure](https://github.com/Rejean-McCormick/Orgo/blob/HEAD/validation/konnaxion-orgo-ik/README.md) with an authorized synthetic World and isolated data targets. On 30 December 2026 the kit returned `PASS` on Konnaxion `21131` and Orgo test `21117`, while principal Orgo remained on `21111`. The run summary records the detailed observation lines as absent.
+
 Then use:
 
 - `docs/Technical-Reference/BOUNDARIES_AND_OWNERSHIP.md`
