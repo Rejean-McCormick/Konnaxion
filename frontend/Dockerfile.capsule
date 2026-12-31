@@ -1,17 +1,32 @@
-FROM node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 AS builder
+FROM node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 AS dependencies
 WORKDIR /app
 
+ENV CI=1 NEXT_TELEMETRY_DISABLED=1
 RUN corepack enable
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm fetch --frozen-lockfile --ignore-scripts
 
-COPY package.json pnpm-lock.yaml* ./
-RUN pnpm install --frozen-lockfile
+# Install a separate production tree so build tools never enter the runner.
+FROM dependencies AS production
+WORKDIR /runtime
+COPY package.json pnpm-lock.yaml ./
+RUN --network=none pnpm install --offline --prod --ignore-scripts --frozen-lockfile
 
+FROM dependencies AS builder
 COPY . .
+RUN --network=none pnpm install --offline --frozen-lockfile
 
 ENV NODE_ENV=production
 ENV NODE_OPTIONS=--max-old-space-size=4096
 
-RUN pnpm build
+RUN --network=none pnpm build
+
+# Next loads the configuration at startup. Compile it here so the runtime
+# never needs to install TypeScript or reach a package registry.
+RUN --network=none node -e 'const fs = require("node:fs"); const ts = require("typescript"); \
+  const source = fs.readFileSync("next.config.ts", "utf8"); \
+  const options = { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 }; \
+  fs.writeFileSync("next.config.mjs", ts.transpileModule(source, { compilerOptions: options }).outputText)'
 
 FROM node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 AS runner
 WORKDIR /app
@@ -19,19 +34,21 @@ WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
+ENV NEXT_TELEMETRY_DISABLED=1
 
 COPY --from=builder /app/package.json ./package.json
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/.next ./.next
+COPY --from=production /runtime/node_modules ./node_modules
+COPY --from=builder --chown=node:node /app/.next ./.next
 
 # Remove build cache so stale dev/prod strings from webpack cache
 # are not shipped in the runtime image.
 RUN rm -rf ./.next/cache
 
 COPY --from=builder /app/public ./public
-COPY --from=builder /app/next.config.* ./
+COPY --from=builder /app/next.config.mjs ./next.config.mjs
 COPY --from=builder /app/env.mjs ./env.mjs
 
 EXPOSE 3000
 
+USER node
 CMD ["node", "node_modules/next/dist/bin/next", "start", "-H", "0.0.0.0", "-p", "3000"]
