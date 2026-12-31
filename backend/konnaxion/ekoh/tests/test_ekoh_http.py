@@ -355,21 +355,28 @@ class EkoHHTTPTests(TransactionTestCase):
             EthikosArgument.objects.create(topic=topic,user=user,content='Recovery argument')
             for kind in ('user','ekoh_ethics_score'):
                 DemoScenarioImport.objects.create(scenario_key='recovery-fixture',object_type=kind,object_id=user.pk,source_key='recovery-actor')
-        tables = frozenset({'ekoh_competence_revision','ekoh_experience_consent','ekoh_experience_revision'})
-        leaf = frozenset({'ekoh.0006_experience_consent'})
+        tables = frozenset({
+            'ekoh_competence_revision', 'ekoh_experience_consent',
+            'ekoh_experience_revision', 'ekoh_native_dossier_revision',
+        })
+        leaf = frozenset({'ekoh.0007_native_dossier_revision'})
         self.schemas += release_schema_names(source.world.key, 2)
         q = connection.ops.quote_name
         with connection.cursor() as cursor:
             for table in sorted(tables):
                 cursor.execute(f'DROP TABLE {q(source.ekoh_schema)}.{q(table)}')
             cursor.execute(f'DELETE FROM {q(source.ekoh_schema)}.django_migrations WHERE app=%s AND name=ANY(%s)',
-                           ['ekoh',['0004_experience_revision','0005_competence_revision','0006_experience_consent']])
+                           ['ekoh', ['0004_experience_revision', '0005_competence_revision',
+                                     '0006_experience_consent', '0007_native_dossier_revision']])
         source.ekoh_migration_fingerprint = migration_fingerprint(schema=source.ekoh_schema, app_labels=AUXILIARY_MIGRATION_APPS)
         source.save(update_fields=['ekoh_migration_fingerprint'])
         write_canary(schema=source.ekoh_schema,world_id=source.world_id,release_id=source.id,
                      schema_kind='auxiliary',seed_checksum=source.seed_checksum,
                      migration_fingerprint=source.ekoh_migration_fingerprint)
-        self.assertFalse(validate_release_schemas(source)['ok'])
+        gap = validate_release_schemas(source)
+        self.assertFalse(gap['ok'])
+        self.assertEqual(frozenset(gap['auxiliary_missing_tables']), tables)
+        self.assertEqual(frozenset(gap['auxiliary_missing_migrations']), leaf)
         with self.assertRaises(WorldBuildError):
             clone_release_state(source=source,target_world=source.world)
         with self.assertRaises(WorldBuildError):
