@@ -27,13 +27,13 @@ services:
   # Local PostgreSQL intentionally omitted: development uses Neon.
 
   mailpit:
-    image: docker.io/axllent/mailpit:v1.31.0
+    image: docker.io/axllent/mailpit:v1.31.0@sha256:c96991d9bef73594c246d89ca81411d4e916f03e76a7d2d72fa2ab5dd3c9ce24
     container_name: konnaxion_local_mailpit
     ports:
       - "127.0.0.1:8025:8025"
 
   redis:
-    image: docker.io/redis:6
+    image: docker.io/redis:6@sha256:c1198c5ef10fbd0fefe26662bf27eec3fec17dbae77b025e1a45aeb6b9a4f231
     container_name: konnaxion_local_redis
     volumes:
       - konnaxion_local_redis_data:/data

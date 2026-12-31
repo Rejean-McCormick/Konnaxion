@@ -26,9 +26,9 @@ Alongside its technical architecture, Konnaxion includes a fictional origin myth
 
 ---
 
-## Local managed capsule status — 2026-12-02
+## Local managed capsule status — 2026-12-03
 
-The real signed capsule has been built, strictly verified and imported, but managed runtime activation is not yet qualified. See the [dated qualification ledger](docs/Technical-Reference/QUALIFICATION_STATUS.md). Existing CI descriptions and historical results are not a fresh local deployment attestation.
+The `demo-001` local recovery verified guarded activation, authenticated SQL and an isolated PostgreSQL restore. Browser DNS and TLS, full application restore and production admission remain open. See the [dated qualification ledger](docs/Technical-Reference/QUALIFICATION_STATUS.md).
 
 The 30 December 2026 [isolated Fakeplant checkpoint](docs/ai/INDEX.md#3-interaction-kernel-and-ecosystem-interoperability) records a passing Konnaxion ↔ Orgo transaction on the dedicated test ports. It applies to the executed test scenario.
 
@@ -36,39 +36,15 @@ The 30 December 2026 [isolated Fakeplant checkpoint](docs/ai/INDEX.md#3-interact
 
 Konnaxion is continuously exercised on clean **GitHub-hosted runners** against explicit ecosystem revisions.
 
-The hosted workflow does not merely run a generic test command. It first tests the diagnostic engine itself and then applies **KonnaxionDiag** to the checked-out Konnaxion revision.
+The push and pull-request workflow runs backend tests against disposable PostgreSQL and Redis with a pinned `Konnaxion_Worlds` revision. The frontend job installs the locked dependencies, checks the Facet assets, and runs type checks, unit tests and the production build.
 
-Current automated verification includes:
-
-- **KonnaxionDiag self-test** before the diagnostic engine is trusted;
-- **precommit qualification** covering repository integrity, automation, security, supply-chain, and related checks;
-- **backend qualification** against disposable PostgreSQL and Redis services;
-- **Konnaxion Worlds boundary verification** against the declared `WORLD_ENGINE.lock.json`;
-- installation of frontend dependencies using the committed pnpm lockfile with `--frozen-lockfile`;
-- explicitly pinned revisions of `Konnaxion_Worlds`, `Konnaxion_Capsule_Manager`, and `KonnaxionDiag`;
-- evidence artifacts containing diagnostic output and the exact component revisions used by the runner.
-
-The broader manually triggered qualification workflow additionally prepares a clean database, seeds the declared Ethikos test workflow, installs Chromium, and executes the KonnaxionDiag `full-local` campaign.
+The manually triggered deep qualification workflow also pins `Konnaxion_Capsule_Manager` and `KonnaxionDiag`, tests the diagnostic engine, seeds the declared Ethikos test workflow, installs Chromium and runs the `full-local` campaign.
 
 ### Current hosted qualification checkpoint
 
-As of the latest public hosted run:
+[CI #73](https://github.com/Rejean-McCormick/Konnaxion/actions/runs/52851744928) passed both fast jobs on 30 December 2026 at `b95155c`. The older KonnaxionDiag checkpoint recorded 37 passing and one failing Worlds test. The fast workflow verifies the pinned Worlds source and runs the Konnaxion backend suite. The separate Worlds suite and the S03 supply-chain check require their own results.
 
-```text
-KonnaxionDiag self-test        PASS
-
-Backend qualification:
-  Konnaxion Worlds tests       37 PASS / 1 FAIL
-  resulting KDiag status       non-green
-
-Precommit qualification:
-  S03 Supply Chain             FAIL
-  reason                       mutable or unresolved release image reference
-```
-
-The CI badge above is the live source of truth. A red badge means a reproducible gate currently remains unresolved; it does **not** mean the verification system itself is absent.
-
-A green hosted result means the corresponding checks were reproduced on an independent runner against explicit source revisions. It is not, by itself, a production-release authorization.
+The earlier S03 result identified mutable or unresolved image references. The static S03 check passed locally after pinning the Docker image declarations to registry digests. Release admission still requires evidence for the deployed images and recovery controls.
 
 ---
 
@@ -636,13 +612,7 @@ Its design is centered on several principles:
 
 ## Current engineering priorities
 
-The immediate hosted-CI closure path is narrow and measurable:
-
-1. close the remaining failing `Konnaxion_Worlds` backend test;
-2. resolve the S03 immutable-container-image requirement;
-3. obtain a fully green normal hosted Konnaxion CI run;
-4. execute and stabilize the broader `full-local` qualification;
-5. continue reducing remaining integration and release-level evidence debt.
+The remaining qualification work includes a separate `Konnaxion_Worlds` result, the hosted `full-local` campaign, and current integration and release evidence.
 
 Longer-term work includes:
 

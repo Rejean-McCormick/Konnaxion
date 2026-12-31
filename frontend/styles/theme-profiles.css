@@ -1,4 +1,28 @@
 /* Konnaxion host projection; no duplicated palette values or shared-file edits. */
+.konnaxion-brand-link {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-width: var(--koa-target-size);
+  min-height: var(--koa-target-size);
+  padding: 0 var(--koa-space1);
+  border-radius: var(--koa-facet-control-radius);
+  color: var(--koa-brand-primary);
+}
+.konnaxion-brand-link img {
+  display: block;
+  width: 40px;
+  height: auto;
+  padding: 3px 4px;
+  box-sizing: content-box;
+  background: var(--koa-brand-on-primary);
+  border-radius: var(--koa-radius-small);
+}
+.konnaxion-brand-link:focus-visible {
+  outline: 2px solid var(--koa-focus);
+  outline-offset: 2px;
+}
+.facet-workspace-welcome .konnaxion-brand-link img { width: 52px; }
 .koa-facet-workspace .facet-workspace-action[data-primary] {
   background: var(--konnaxion-action, var(--koa-brand-primary));
   border-color: var(--konnaxion-action, var(--koa-brand-primary));

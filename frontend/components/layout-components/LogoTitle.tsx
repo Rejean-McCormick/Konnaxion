@@ -3,6 +3,7 @@
 import { DownOutlined, HomeOutlined } from '@ant-design/icons';
 import { Dropdown } from 'antd';
 import type { MenuProps } from 'antd';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import styled from 'styled-components';
@@ -33,13 +34,6 @@ const TitleWrapper = styled.div<{ $variant: 'sider' | 'header' }>`
   overflow: hidden;
   background: var(--ant-color-bg-container);
   transition: background 0.3s ease;
-`;
-
-const Logo = styled.img`
-  display: block;
-  height: 32px;
-  width: 42px;
-  object-fit: contain;
 `;
 
 const ModuleToggle = styled.button`
@@ -112,13 +106,15 @@ export default function LogoTitle({
 
   return (
     <TitleWrapper $variant={variant} className={className}>
-      <a href="http://127.0.0.1:47653/" target="_blank" rel="noopener noreferrer" aria-label={language === 'fr' ? 'Ouvrir Wormhole' : 'Open Wormhole'} title={language === 'fr' ? 'Ouvrir Wormhole' : 'Open Wormhole'} style={{ display: 'inline-flex', flexShrink: 0 }}>
+      <a href="http://127.0.0.1:47653/" target="_blank" rel="noopener noreferrer" aria-label={language === 'fr' ? 'Ouvrir Wormhole' : 'Open Wormhole'} title={language === 'fr' ? 'Ouvrir Wormhole' : 'Open Wormhole'} className="konnaxion-brand-link">
         {logoUnavailable ? (
           <strong>kOA</strong>
         ) : (
-          <Logo
+          <Image
             src="/LogoK.svg"
-            alt={t("ui.layoutComponents.logotitle.konnaxionLogo")}
+            alt=""
+            width={209}
+            height={92}
             onError={() => setLogoUnavailable(true)}
           />
         )}

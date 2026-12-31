@@ -8,9 +8,13 @@
   {{ block.super }}
   <link rel="icon" href="{% static 'images/LogoK.svg' %}" type="image/svg+xml">
   <link rel="shortcut icon" href="{% static 'images/LogoK.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/facet-tokens.css' %}">
   <link rel="stylesheet" href="{% static 'css/konnaxion-auth.css' %}">
 {% endblock css %}
 
+
+{% block bodyclass %}kx-auth{% endblock bodyclass %}
+{% block bodyattributes %}data-koa-theme="dark"{% endblock bodyattributes %}
 
 {% block content %}
   <div class="kx-auth-card card">
@@ -18,8 +22,10 @@
 <div class="d-flex align-items-center mb-4">
   <a href="http://127.0.0.1:47653/" target="_blank" rel="noopener noreferrer" aria-label="{% trans 'Open Wormhole' %}" title="{% trans 'Open Wormhole' %}" class="kx-auth-logo-circle me-3">
     <img
-      src="http://localhost:3000/LogoK.svg"
-      alt="kOA"
+      src="{% static 'images/LogoK.svg' %}"
+      alt=""
+      width="209"
+      height="92"
       class="kx-auth-logo-img"
     />
   </a>

@@ -8,7 +8,7 @@ x-e2e-environment: &e2e-environment
 
 services:
   kx-e2e-postgres:
-    image: postgres:16
+    image: postgres:16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
     environment:
       POSTGRES_DB: konnaxion_e2e
       POSTGRES_USER: konnaxion_e2e
@@ -22,7 +22,7 @@ services:
       retries: 30
 
   kx-e2e-redis:
-    image: redis:6
+    image: redis:6@sha256:c1198c5ef10fbd0fefe26662bf27eec3fec17dbae77b025e1a45aeb6b9a4f231
 
   django:
     environment: *e2e-environment

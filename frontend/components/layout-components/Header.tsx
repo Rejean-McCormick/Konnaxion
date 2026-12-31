@@ -416,9 +416,9 @@ export default function HeaderBar({
     <ResponsiveHeader className="facet-workspace-topbar">
       <NavBar>
         <MobileMark>
-          <a href="http://127.0.0.1:47653/" target="_blank" rel="noopener noreferrer" aria-label={language === 'fr' ? 'Ouvrir Wormhole' : 'Open Wormhole'} title={language === 'fr' ? 'Ouvrir Wormhole' : 'Open Wormhole'}>
+          <a href="http://127.0.0.1:47653/" target="_blank" rel="noopener noreferrer" aria-label={language === 'fr' ? 'Ouvrir Wormhole' : 'Open Wormhole'} title={language === 'fr' ? 'Ouvrir Wormhole' : 'Open Wormhole'} className="konnaxion-brand-link">
             {logoUnavailable ? <strong>kOA</strong> : (
-              <Image src="/LogoK.svg" width={38} height={32} style={{ objectFit: 'contain' }} alt="kOA" onError={() => setLogoUnavailable(true)} />
+              <Image src="/LogoK.svg" width={209} height={92} alt="" onError={() => setLogoUnavailable(true)} />
             )}
           </a>
         </MobileMark>
