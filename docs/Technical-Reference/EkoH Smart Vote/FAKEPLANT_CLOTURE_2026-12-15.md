@@ -48,7 +48,7 @@ affirmations d'état courant ni une admission en production.
 - 14 décembre : deux projets 7/8, 3/2 membres, 5 liens Orgo vérifiés,
   six recherches 6/4/4/7/5/3, profil non partagé exclu, accès anonyme refusé.
   Katalyse ressource 35 historique, décision changes_requested.
-  KoaDiag native-konnaxion-fakeplant-ekoh-readback PASS (intermédiaire).
+  kOA-Diag native-konnaxion-fakeplant-ekoh-readback PASS (intermédiaire).
 - 14 décembre : projet 9 industriel, 8 comptes dédiés, sept recherches
   3/3/2/3/3/2/2, équipe de 4, 4 liens Orgo, exclusion du non-partagé,
   rejeu idempotent. Katalyse n'a pas exécuté ce projet ; pas de résolution
@@ -59,7 +59,7 @@ affirmations d'état courant ni une admission en production.
 
 ## Clôture
 Le lot final requalifie le registre, les capsules, les ponts de personas,
-les releases et l'espace PostgreSQL, puis les tests propriétaires KoaDiag
+les releases et l'espace PostgreSQL, puis les tests propriétaires kOA-Diag
 dont la lecture du projet industriel. Une expiration ou un changement légitime
 peut faire échouer le rejeu de preuve. Aucun nettoyage PostgreSQL destructif,
 aucune promotion de release, automatisation de consentement ou admission
