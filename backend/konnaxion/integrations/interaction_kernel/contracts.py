@@ -9,6 +9,7 @@ from .jcs import sha256_jcs
 IK_SPEC_VERSION = "ik/1.1"
 GOVERNANCE_DECISION_EXECUTE = ("governance.decision.execute", "1.0.0")
 ACCOUNTABILITY_IMPACT_PUBLISH = ("accountability.impact.publish", "1.0.0")
+OPERATIONAL_RECONSIDERATION = ("operational.reconsideration.recommended", "1.0.0")
 
 
 class IKContractError(ValueError):
@@ -100,6 +101,57 @@ def build_decision_execute_envelope(
         }],
         "response": {"acceptance_receipt": True, "final_receipt": True},
     }
+
+
+def validate_reconsideration(envelope: Mapping[str, Any]) -> None:
+    """Check the adopted event and the narrower decision-feedback ingress."""
+    def require(condition: bool, detail: str) -> None:
+        if not condition:
+            raise IKContractError("IK_INVALID_ENVELOPE", detail)
+
+    def text(value: Any, limit: int) -> bool:
+        return isinstance(value, str) and 0 < len(value) <= limit and bool(value.strip()) and "\x00" not in value
+
+    require(envelope.get("specversion") == IK_SPEC_VERSION and envelope.get("class") == "event", "expected IK event")
+    name, version = OPERATIONAL_RECONSIDERATION
+    require(envelope.get("profile") == {"id": name, "version": version}, "unsupported profile")
+    require(set(envelope) <= {
+        "specversion", "id", "class", "time", "profile", "source", "target", "subject", "causation_id",
+        "correlation_id", "idempotency_key", "operation", "data", "artifact_refs", "response",
+    }, "unexpected envelope field")
+    require(text(envelope.get("id"), 200) and len(envelope["id"]) >= 8, "invalid event id")
+    for field in ("correlation_id", "causation_id", "idempotency_key"):
+        if field != "idempotency_key" or field in envelope:
+            require(text(envelope.get(field), 500), f"invalid {field}")
+    if "operation" in envelope:
+        require(text(envelope["operation"], 160), "invalid operation")
+    try:
+        timestamp = datetime.fromisoformat(envelope["time"])
+        require(timestamp.utcoffset() is not None and "T" in envelope["time"], "timestamp requires timezone")
+    except (ValueError, TypeError, KeyError) as exc:
+        raise IKContractError("IK_INVALID_ENVELOPE", "invalid event timestamp") from exc
+    for field, system in (("source", "orgo"), ("target", "konnaxion")):
+        participant = envelope.get(field)
+        require(isinstance(participant, dict) and participant.get("system") == system, f"invalid {field}")
+        require(set(participant) <= {"system", "organization", "world", "release"}, f"unsupported {field} field")
+        require(all(text(value, 200) for value in participant.values()), f"invalid {field} value")
+        require("organization" in participant, f"missing {field} organization")
+    subject = envelope.get("subject")
+    require(isinstance(subject, dict) and set(subject) == {"type", "id"} and subject["type"] == "decision"
+            and text(subject["id"], 500), "expected a decision reference")
+    data = envelope.get("data")
+    require(isinstance(data, dict) and set(data) <= {"reason_codes", "summary", "authority_effect"}
+            and data.get("authority_effect") == "none", "reconsideration has no authority effect")
+    codes = data.get("reason_codes")
+    require(isinstance(codes, list) and 1 <= len(codes) <= 100 and all(text(code, 160) for code in codes),
+            "invalid reason codes")
+    if "summary" in data:
+        require(text(data["summary"], 5000), "invalid summary")
+    response = envelope.get("response", {})
+    require(isinstance(response, dict) and set(response) <= {"acceptance_receipt", "final_receipt"}
+            and type(response.get("acceptance_receipt", True)) is bool
+            and response.get("final_receipt", False) is False, "final receipt forbidden")
+    require(envelope.get("artifact_refs", []) == [], "unexpected artifacts")
 
 
 def validate_impact_publish_envelope(envelope: Mapping[str, Any]) -> None:

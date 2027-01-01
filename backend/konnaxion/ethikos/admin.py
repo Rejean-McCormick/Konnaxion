@@ -23,6 +23,7 @@ from .models import (
     EthikosStance,
     EthikosTopic,
     InteractionEmission,
+    OrgoReconsideration,
 )
 
 
@@ -598,6 +599,22 @@ class InteractionEmissionAdmin(admin.ModelAdmin):
         return False
 
     def has_delete_permission(self, request: HttpRequest, obj=None) -> bool:
+        return False
+
+
+@admin.register(OrgoReconsideration)
+class OrgoReconsiderationAdmin(admin.ModelAdmin):
+    list_display = ("interaction_id", "emission", "received_at")
+    readonly_fields = ("interaction_id", "emission", "received_at", "request_json", "receipt_json")
+    fields = readonly_fields
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
         return False
 
 

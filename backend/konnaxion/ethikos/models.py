@@ -663,6 +663,21 @@ class InteractionEmission(models.Model):
         return f"{self.profile_id}:{self.subject_type}:{self.subject_id} [{self.status}]"
 
 
+class OrgoReconsideration(models.Model):
+    """Durable advisory inbox. Only the original mandate is referenced."""
+
+    emission = models.ForeignKey(InteractionEmission, on_delete=models.PROTECT)
+    interaction_id = models.CharField(max_length=200, unique=True)
+    idempotency_key = models.CharField(max_length=500, unique=True)
+    request_fingerprint = models.CharField(max_length=80)
+    request_json = models.JSONField()
+    receipt_json = models.JSONField()
+    received_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ("received_at", "pk")
+
+
 class OrgoImpactPublication(models.Model):
     """Konnaxion-owned publication receipt created from the Orgo bridge.
 

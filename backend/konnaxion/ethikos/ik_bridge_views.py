@@ -11,11 +11,12 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
 from konnaxion.integrations.interaction_kernel.contracts import (
-    IKContractError, error_receipt, impact_publish_to_publication, success_receipt,
+    IKContractError, OPERATIONAL_RECONSIDERATION, error_receipt, impact_publish_to_publication, success_receipt,
 )
 from konnaxion.integrations.interaction_kernel.fingerprint import request_fingerprint
 from konnaxion.integrations.interaction_kernel.organization_scope import matches_expected_organization
 from .models import OrgoImpactPublication
+from .reconsideration import receive_reconsideration
 
 
 def _authorized(request: HttpRequest) -> bool:
@@ -24,21 +25,53 @@ def _authorized(request: HttpRequest) -> bool:
         return False
     value = request.headers.get("Authorization", "")
     supplied = value[7:] if value.startswith("Bearer ") else ""
-    return bool(supplied) and hmac.compare_digest(supplied, expected)
+    return bool(supplied) and hmac.compare_digest(supplied.encode("utf-8"), expected.encode("utf-8"))
+
 
 def _json(request: HttpRequest):
+    def unique_fields(pairs):
+        obj = dict(pairs)
+        if len(obj) != len(pairs):
+            raise IKContractError("IK_INVALID_ENVELOPE", "duplicate JSON field")
+        return obj
+
     try:
-        return json.loads(request.body.decode("utf-8"))
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        return json.loads(request.body.decode("utf-8"), object_pairs_hook=unique_fields)
+    except (ValueError, RecursionError) as exc:
         raise IKContractError("IK_INVALID_ENVELOPE", "request body must be valid JSON") from exc
+
 
 @csrf_exempt
 @require_POST
 def ik_interaction_ingress(request: HttpRequest) -> JsonResponse:
-    envelope = None
     if not _authorized(request):
         return JsonResponse(error_receipt(None, status="rejected", code="IK_UNAUTHENTICATED", retryable=False, detail="invalid service token"), status=401)
-    return _receive_impact(request, expected_org=str(getattr(settings, "IK_ORGO_ALLOWED_ORGANIZATION", "") or "").strip())
+    expected_org = str(getattr(settings, "IK_ORGO_ALLOWED_ORGANIZATION", "") or "").strip()
+    if len(request.body) > 65536:
+        return JsonResponse(error_receipt(None, status="rejected", code="IK_INVALID_ENVELOPE",
+                                          retryable=False, detail="request too large"), status=413)
+    try:
+        envelope = _json(request)
+    except IKContractError as exc:
+        return JsonResponse(error_receipt(None, status="rejected", code=exc.code, retryable=False, detail=exc.detail), status=400)
+    profile = envelope.get("profile") if isinstance(envelope, dict) else None
+    if isinstance(profile, dict) and profile.get("id") == OPERATIONAL_RECONSIDERATION[0]:
+        return _receive_reconsideration(request, envelope, expected_org)
+    return _receive_impact(request, expected_org=expected_org, envelope=envelope)
+
+
+def _receive_reconsideration(request, envelope, expected_org):
+    try:
+        receipt = receive_reconsideration(envelope, expected_org, request.headers.get("Idempotency-Key"))
+        return JsonResponse(receipt, status=202)
+    except IntegrityError:
+        code, detail = "IK_IDEMPOTENCY_CONFLICT", "conflicting recommendation identity"
+    except IKContractError as exc:
+        code, detail = exc.code, exc.detail
+    status = {"IK_TARGET_NOT_READY": 503, "IK_UNAUTHORIZED": 403, "IK_IDEMPOTENCY_CONFLICT": 409}.get(code, 400)
+    # Do not reflect untrusted participant metadata on a failed admission.
+    return JsonResponse(error_receipt(None, status="blocked" if status == 503 else "rejected",
+                                      code=code, retryable=status == 503, detail=detail), status=status)
 
 
 def _receive_impact(request: HttpRequest, *, expected_org: str, envelope=None) -> JsonResponse:
