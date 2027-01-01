@@ -86,6 +86,7 @@ function buildSectionLabel(
 function toMenuItems(
   routes: Route[],
   selectedSidebar: string,
+  selectedKey: string | undefined,
   closeDrawer: () => void,
   href: (path: string) => string,
   t: TranslateFunction,
@@ -109,6 +110,7 @@ function toMenuItems(
                   pathname: href(child.path),
                   query: { sidebar: selectedSidebar },
                 }}
+                aria-current={child.path === selectedKey ? 'page' : undefined}
                 onClick={closeDrawer}
               >
                 {child.labelKey ? t(child.labelKey, undefined, child.name) : child.name}
@@ -143,6 +145,7 @@ function toMenuItems(
               pathname: href(route.path),
               query: { sidebar: selectedSidebar },
             }}
+            aria-current={route.path === selectedKey ? 'page' : undefined}
             onClick={closeDrawer}
           >
             {route.labelKey ? t(route.labelKey, undefined, route.name) : route.name}
@@ -191,8 +194,8 @@ const MenuComponent: React.FC<MenuComponentProps> = ({
   }, [activeSection]);
 
   const items = useMemo(
-    () => toMenuItems(routes, selectedSidebar, closeDrawer, href, t),
-    [routes, selectedSidebar, closeDrawer, href, t],
+    () => toMenuItems(routes, selectedSidebar, selectedKey, closeDrawer, href, t),
+    [routes, selectedSidebar, selectedKey, closeDrawer, href, t],
   );
 
   const handleOpenChange: MenuProps['onOpenChange'] = (keys) => {
@@ -203,6 +206,7 @@ const MenuComponent: React.FC<MenuComponentProps> = ({
 
   return (
     <Menu
+      aria-label={selectedSidebar}
       mode="inline"
       selectedKeys={selectedKey ? [selectedKey] : []}
       openKeys={openKeys}

@@ -15,6 +15,7 @@ import { ThemeProvider } from '@/context/ThemeContext';
 import { WorldProvider } from '@/context/WorldContext';
 import { LANGUAGE_LOCALES } from '@/i18n/config';
 import { getServerLanguage } from '@/i18n/server';
+import Accessibility from '@/shared/Accessibility';
 import AppFreshnessProvider from '@/shared/AppFreshnessProvider';
 import QueryProvider from '@/shared/QueryProvider';
 
@@ -42,6 +43,7 @@ export default async function RootLayout({
       <body className="min-h-screen antialiased">
         <AppFreshnessProvider>
           <LanguageProvider initialLanguage={language}>
+            <Accessibility />
             <ThemeProvider>
               <WorldProvider>
                 <QueryProvider>{children}</QueryProvider>

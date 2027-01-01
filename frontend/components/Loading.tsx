@@ -28,8 +28,8 @@ export default function Loading({
     };
 
   return (
-    <div style={style} aria-busy="true" aria-live="polite">
-      <Spin size={fullscreen ? 'large' : 'default'} />
+    <div style={style} role="status">
+      <Spin aria-hidden={Boolean(message)} size={fullscreen ? 'large' : 'default'} />
       {message ? <div style={{ marginTop: 8 }}>{message}</div> : null}
     </div>
   );

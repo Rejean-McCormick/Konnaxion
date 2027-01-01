@@ -33,6 +33,14 @@ Two route families deliberately differ from their sidebar label/owner:
 
 Shared navigation/search/auth may cross product surfaces, but domain mutations remain owned by their backend domain.
 
+## Keyboard navigation
+
+Use **Explore page** to find a heading, link, action or field in the current Konnaxion view. On a narrow screen, the navigation drawer announces its open state. Escape returns focus to its trigger.
+
+From the start of the page, press Tab to reach **Aller au contenu principal** (**Skip to main content** in English). Press Tab again for **Explorer la page** (**Explore page** in English). Press Enter, type a name or choose a category, then select a result. Focus moves to the original control. Press Enter again to activate it. Escape closes the explorer and restores focus to its opener.
+
+**Local check on 31 December 2026.** The home page passed all four checks in the local development profile. Signed-in deliberation and voting remain outside this test. The check covered the explorer, search field, focus restoration and main content shortcut. Screen reader and braille use remain to be tested.
+
 ## 3. ethiKos — deliberate
 
 ```text

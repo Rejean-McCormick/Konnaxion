@@ -6,6 +6,8 @@ import { Drawer } from 'antd'
 import React from 'react'
 import styled from 'styled-components'
 
+import { useLanguage } from '@/context/LanguageContext'
+
 /* ------------------------------------------------------------------ */
 /*  Themed layout drawer: respects CSS vars and prevents body scroll  */
 /* ------------------------------------------------------------------ */
@@ -37,8 +39,10 @@ export default function LayoutDrawer({
   placement = 'left',
   width,
 }: Props) {
+  const { t } = useLanguage()
   return (
     <StyledDrawer
+      aria-label={t('header.toggleNavigation')}
       placement={placement}
       closable={false}
       onClose={closeDrawer}

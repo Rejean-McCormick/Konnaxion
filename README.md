@@ -4,6 +4,8 @@
 
 # Konnaxion
 
+Use Tab twice and press Enter to open **Explorer la page** (**Explore page** in English). The [navigation guide](docs/Konnaxion_User_Workflows.md#keyboard-navigation) covers the home screen and keyboard controls.
+
 > Modular civic-tech infrastructure for coordinating people, knowledge, deliberation, collaboration, and collective decision-making.
 
 [![Konnaxion CI](https://github.com/Rejean-McCormick/Konnaxion/actions/workflows/ci.yml/badge.svg)](https://github.com/Rejean-McCormick/Konnaxion/actions/workflows/ci.yml)
