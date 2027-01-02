@@ -12,14 +12,18 @@ from django.utils import timezone
 from konnaxion.ekoh.db import ekoh_smartvote_db_scope
 from konnaxion.ekoh.models.scores import UserEthicsScore, UserExpertiseScore
 from konnaxion.ekoh.services.rating_access import resolve_rating_access
+from konnaxion.ekoh.services.contextual_ethics import contextual_factor, owner_weight
+from konnaxion.smart_vote.services.publication import group_reading, releasable
 from konnaxion.ethikos.models import EthikosStance
 from konnaxion.smart_vote.models import (
     ConsultationRelevance,
     SourceConsultationBinding,
 )
 from konnaxion.smart_vote.services.weight_calculator import (
+    expertise_bonus_cap,
     get_expertise_alignment,
     get_weight,
+    weight_from_alignment,
 )
 
 READING_KEY = "ekoh_weighted_v1"
@@ -125,7 +129,7 @@ def build_ethikos_topic_reading(topic_id: int, *, viewer=None) -> dict[str, Any]
         return _build_ethikos_topic_reading(topic_id, viewer=viewer)
 
 
-def _build_ethikos_topic_reading(topic_id: int, *, viewer=None) -> dict[str, Any] | None:
+def _build_ethikos_topic_reading(topic_id: int, *, viewer=None, materialize=False):
     """Compute baseline + one declared EkoH advisory reading for a topic.
 
     Source stances remain canonical and are always included in the baseline.
@@ -142,6 +146,17 @@ def _build_ethikos_topic_reading(topic_id: int, *, viewer=None) -> dict[str, Any
         return None
 
     consultation = binding.consultation
+    policy = (binding.metadata_json or {}).get("reading_policy")
+    if policy and policy.get("public_aggregates") and not materialize:
+        history = binding.metadata_json.get("public_reports", [])
+        if not history:
+            return None
+        report = history[-1]["public"]
+        summary = {k: v for k, v in report.items() if k != "results"}
+        summary["history"] = [{"id": item["public"]["id"], "issued_at": item["public"]["issued_at"]}
+                              for item in history]
+        return {**report["results"], "report": summary}
+    evaluated_at = timezone.now()
     relevance_rows = list(
         ConsultationRelevance.objects.select_related("category")
         .filter(consultation=consultation)
@@ -176,6 +191,9 @@ def _build_ethikos_topic_reading(topic_id: int, *, viewer=None) -> dict[str, Any
         "domains": relevance_payload,
         "advisory_exclusions": advisory_exclusions,
     }
+    if policy is not None:
+        lens_payload["policy"] = policy
+        lens_payload["formula"] = "contextual ethics; optional enterprise adjustment"
     lens_hash = _hash_payload(lens_payload)
 
     values = [_decimal(stance.value) for stance in stances]
@@ -195,10 +213,12 @@ def _build_ethikos_topic_reading(topic_id: int, *, viewer=None) -> dict[str, Any
             _decimal(score)
         )
 
-    ethics_rows = UserEthicsScore.objects.filter(
-        user_id__in=[stance.user_id for stance in stances]
-    ).values_list("user_id", "ethical_score")
-    ethics_by_user = {user_id: _decimal(score) for user_id, score in ethics_rows}
+    ethics_by_user = {}
+    if policy is None:
+        ethics_rows = UserEthicsScore.objects.filter(
+            user_id__in=[stance.user_id for stance in stances]
+        ).values_list("user_id", "ethical_score")
+        ethics_by_user = {user_id: _decimal(score) for user_id, score in ethics_rows}
 
     snapshot_payload = []
     participant_payload = []
@@ -213,14 +233,37 @@ def _build_ethikos_topic_reading(topic_id: int, *, viewer=None) -> dict[str, Any
         "oppose": Decimal("0"),
     }
 
+    effective_weights = {}
+    domains = {r.category.code for r in relevance_rows if r.weight > 0}
+    # Publishing uses the fresh, bulk-loaded scores, not a stale per-user cache.
+    cap = expertise_bonus_cap() if materialize else None
+    relevance = {row.category_id: min(Decimal(1), max(Decimal(0), row.weight))
+                 for row in relevance_rows}
     for stance in stances:
-        alignment = get_expertise_alignment(stance.user_id, consultation.pk)
+        if materialize:
+            vector = expertise_by_user.get(stance.user_id, {})
+            alignment = sum((weight * vector.get(category, Decimal(0))
+                             for category, weight in relevance.items()), Decimal(0))
+            alignment = alignment.quantize(Decimal("0.0001"))
+        else:
+            alignment = get_expertise_alignment(stance.user_id, consultation.pk)
         excluded = stance.user_id in exclusion_by_user_id
-        source_weight = get_weight(stance.user_id, consultation.pk)
+        if policy is None:
+            ethics = ethics_by_user.get(stance.user_id, Decimal("1.0"))
+            source_weight = get_weight(stance.user_id, consultation.pk)
+        else:
+            ethics = contextual_factor(policy, stance.user_id, domains, evaluated_at)
+            source_weight = (weight_from_alignment(alignment, cap, ethics) if materialize
+                             else get_weight(stance.user_id, consultation.pk, ethics_factor=ethics))
+            override = owner_weight(policy, stance.user_id)
+            if override is not None:
+                source_weight = override
         reading_weight = Decimal("0") if excluded else source_weight
+        effective_weights[stance.user_id] = reading_weight
         stance_value = _decimal(stance.value)
-        ethics = ethics_by_user.get(stance.user_id, Decimal("1.0"))
 
+        if materialize:
+            continue
         if not excluded:
             weighted_sum += stance_value * reading_weight
             total_weight += reading_weight
@@ -261,6 +304,8 @@ def _build_ethikos_topic_reading(topic_id: int, *, viewer=None) -> dict[str, Any
             {
                 "user_id": stance.user_id,
                 "ethics": str(ethics),
+                "weight": str(reading_weight),
+                "stance": str(stance_value),
                 "expertise": {
                     str(category_id): str(domain_scores.get(category_id, Decimal("0")))
                     for category_id in relevant_category_ids
@@ -270,9 +315,9 @@ def _build_ethikos_topic_reading(topic_id: int, *, viewer=None) -> dict[str, Any
             }
         )
 
-    reading_score = (
-        weighted_sum / total_weight if total_weight > 0 else baseline_score
-    )
+    if policy is not None and policy.get("public_aggregates"):
+        return public_readings(binding, stances, effective_weights, policy)
+    reading_score = weighted_sum / total_weight if total_weight > 0 else None
     average_alignment = (
         alignment_sum / Decimal(advisory_participant_count)
         if advisory_participant_count
@@ -311,7 +356,7 @@ def _build_ethikos_topic_reading(topic_id: int, *, viewer=None) -> dict[str, Any
                 "snapshot_ref": snapshot_ref,
                 "computed_at": computed_at,
                 "results_payload": {
-                    "score": float(reading_score),
+                    "score": float(reading_score) if reading_score is not None else None,
                     "participant_count": len(stances),
                     "advisory_participant_count": advisory_participant_count,
                     "excluded_participant_count": len(stances)
@@ -327,3 +372,30 @@ def _build_ethikos_topic_reading(topic_id: int, *, viewer=None) -> dict[str, Any
             }
         ],
     }
+
+
+def public_readings(binding, stances, weights, policy):
+    """Project a fixed, authorized lens set without user-level disclosure."""
+    values = {s.user_id: _decimal(s.value) for s in stances}
+    candidates = [group_reading("baseline", values, values),
+                  group_reading(READING_KEY, values, values, weights)]
+    for spec in policy.get("cohorts", ()):
+        if not isinstance(spec["key"], str) or not spec["key"].strip():
+            raise ValueError("A named lens is required.")
+        if not all(type(i) is int for i in spec["members"]):
+            raise ValueError("Invalid member list.")
+        candidates.append(group_reading(
+            spec["key"], values, spec["members"], weights if spec.get("weighted") else None
+        ))
+    if len({r.key for r in candidates}) != len(candidates):
+        raise ValueError("Duplicate lens key.")
+    previous = [frozenset(group) for group in policy.get("published_groups", ())]
+    allowed = releasable(previous, candidates, minimum=policy.get("minimum", 10))
+    def project(r):
+        return {"reading_key": r.key, "method": "aggregate", "version": "v1",
+                "results_payload": r.result}
+    return {"target_type": SOURCE_TYPE_ETHIKOS_TOPIC, "target_id": binding.source_id,
+            "smart_vote_consultation_id": str(binding.consultation_id),
+            "baseline": next((project(r) for r in allowed if r.key == "baseline"), None),
+            "readings": [project(r) for r in allowed if r.key != "baseline"],
+            "publication": "aggregate_only"}, [sorted(r.participants) for r in allowed]

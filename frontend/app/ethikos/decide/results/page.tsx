@@ -110,8 +110,8 @@ export default function ResultsArchive(): JSX.Element {
     () =>
       items.filter((item) => {
         if (scopeFilter !== 'all' && item.scope !== scopeFilter) return false;
-        if (resultFilter === 'passed' && !item.passed) return false;
-        if (resultFilter === 'rejected' && item.passed) return false;
+        if (resultFilter === 'passed' && item.passed !== true) return false;
+        if (resultFilter === 'rejected' && item.passed !== false) return false;
         if (regionFilter !== 'all' && item.region !== regionFilter) return false;
 
         if (range?.[0] && range?.[1]) {
@@ -130,7 +130,7 @@ export default function ResultsArchive(): JSX.Element {
   );
 
   const availableReadings = items.filter(
-    (item) => typeof item.readingScore === 'number',
+    (item) => item.publishedReport || typeof item.readingScore === 'number',
   ).length;
   const passedCount = items.filter((item) => item.passed).length;
 
@@ -143,7 +143,8 @@ export default function ResultsArchive(): JSX.Element {
         <Space direction="vertical" size={0}>
           <Text strong>{row.title}</Text>
           <Text type="secondary">
-            {row.region ?? i18nT("ui.ethikos.decide.results.noCategory")} · {row.participationCount} {i18nT("ui.ethikos.decide.results.stances")}
+            {row.region ?? i18nT("ui.ethikos.decide.results.noCategory")}
+            {row.participationCount !== undefined && <> · {row.participationCount} {i18nT("ui.ethikos.decide.results.stances")}</>}
           </Text>
         </Space>
       ),
@@ -154,8 +155,10 @@ export default function ResultsArchive(): JSX.Element {
       width: 190,
       render: (_dom, row) => (
         <Space direction="vertical" size={0}>
-          <ResultTag passed={row.passed} />
-          <Text type="secondary">{formatStanceScore(row.baselineScore)}</Text>
+          {row.passed !== undefined && <ResultTag passed={row.passed} />}
+          <Text type="secondary">{row.baselineScore !== undefined
+            ? formatStanceScore(row.baselineScore)
+            : i18nT("ui.ethikos.decide.results.noScore")}</Text>
         </Space>
       ),
     },
@@ -164,7 +167,13 @@ export default function ResultsArchive(): JSX.Element {
       key: 'reading',
       width: 210,
       render: (_dom, row) =>
-        typeof row.readingScore === 'number' ? (
+        row.publishedReport ? (
+          <Link href={route(`/ethikos/deliberate/${encodeURIComponent(row.id)}`)} prefetch={false}>
+            {i18nT(row.advisoryReport
+              ? "ui.ethikos.decide.results.openAdvisoryReport"
+              : "ui.ethikos.decide.results.openReport")}
+          </Link>
+        ) : typeof row.readingScore === 'number' ? (
           <Space direction="vertical" size={0}>
             <Tag color="blue">{i18nT("ui.ethikos.decide.results.advisory")}</Tag>
             <Text>{formatStanceScore(row.readingScore)}</Text>
@@ -195,7 +204,7 @@ export default function ResultsArchive(): JSX.Element {
       title: i18nT("ui.ethikos.decide.results.next"),
       key: 'next',
       width: 150,
-      render: () => (
+      render: (_, row) => row.publishedReport ? null : (
         <Link href={route('/ethikos/impact/tracker')} prefetch={false}>
           <Button size="small" icon={<ArrowRightOutlined />}>
             {i18nT("ui.ethikos.decide.results.followImpact")}

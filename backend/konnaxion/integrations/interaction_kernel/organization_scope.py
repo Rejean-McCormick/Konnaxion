@@ -22,3 +22,14 @@ def matches_expected_organization(expected: str, claimed: object) -> bool:
     except (ValueError, TypeError, AttributeError):
         return False
     return expected_id == claimed_id
+
+
+def delegated_organization(requested: object, configured: str) -> str:
+    """Bind a new delegation to a single organization, never to a wildcard."""
+    try:
+        destination = str(UUID(str(requested or configured)))
+    except (ValueError, TypeError, AttributeError) as exc:
+        raise ValueError("A delegated decision must name its target organization.") from exc
+    if not matches_expected_organization(configured, destination):
+        raise ValueError("The target is outside the configured organization.")
+    return destination

@@ -34,6 +34,7 @@ import type { StanceStats, UserMeApi } from '../_lib/topicThreadUtils'
 
 export interface TopicThreadController {
   topicId?: string
+  viewerId?: string
   pageData?: TopicDetailResponse
   pageError?: Error
   loading: boolean
@@ -228,6 +229,7 @@ export function useTopicThreadController(): TopicThreadController {
   }
 
   return {
+    viewerId: me?.id !== undefined ? String(me.id) : undefined,
     topicId,
     pageData,
     pageError: pageError instanceof Error ? pageError : undefined,

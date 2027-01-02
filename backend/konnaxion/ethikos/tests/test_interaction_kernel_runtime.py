@@ -37,7 +37,7 @@ class DecisionInteractionRuntimeTests(TestCase):
             description="Runtime qualification fixture",
             status=DecisionRecord.STATUS_CLOSED,
             closed_at=timezone.now(),
-            baseline_result_json={"result": "approved"},
+            baseline_result_json={"result": "approved", "authority": "delegated"},
         )
         runtime = WorldRuntime(
             universe_id=2,

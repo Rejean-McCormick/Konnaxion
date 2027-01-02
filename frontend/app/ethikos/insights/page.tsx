@@ -323,7 +323,9 @@ export default function EthikosOverviewPage(): JSX.Element {
       dataIndex: 'passed',
       key: 'passed',
       width: 110,
-      render: (_passed: boolean, row) => (
+      render: (_, row) => row.passed === undefined ? (
+        <Tag>{i18nT(row.advisoryReport ? "ui.ethikos.decide.results.advisory" : "ui.ethikos.decide.results.noDecision")}</Tag>
+      ) : (
         <Tag color={row.passed ? 'green' : 'red'}>
           {row.passed ? i18nT("ui.ethikos.insights.passed") : i18nT("ui.ethikos.insights.rejected")}
         </Tag>

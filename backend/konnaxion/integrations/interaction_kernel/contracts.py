@@ -56,6 +56,10 @@ def build_decision_execute_envelope(
     World/release metadata is optional. Konnaxion owns the decision regardless
     of whether a deployment also uses the standalone Konnaxion_Worlds router.
     """
+    if execution_scope is not None:
+        mode = execution_scope.get("mode")
+        if mode is not None and mode not in ("delegated", "execution"):
+            raise IKContractError("IK_NON_EXECUTABLE", "The scope does not authorize execution.")
     if not target_organization:
         raise IKContractError("IK_TARGET_NOT_CONFIGURED", "target organization is required")
     if len(artifact_digest) != 64 or any(c not in "0123456789abcdef" for c in artifact_digest):

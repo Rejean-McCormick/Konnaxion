@@ -217,6 +217,7 @@ export default function TopicThreadPage(): JSX.Element {
           <EmergentQuestionCard currentTitle={topic.title} />
 
           <SmartVoteReadingsPanel
+            viewerId={controller.viewerId}
             topicId={controller.topicId as EthikosId}
             onOpenParticipant={setParticipantContext}
           />

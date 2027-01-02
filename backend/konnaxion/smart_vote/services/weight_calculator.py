@@ -139,7 +139,11 @@ def get_expertise_alignment(user_id: int, consultation_id) -> Decimal:
         return _get_expertise_alignment_core(user_id, consultation_id)
 
 
-def get_weight(user_id: int, consultation_id) -> Decimal:
+def weight_from_alignment(alignment: Decimal, cap: Decimal, ethics: Decimal) -> Decimal:
+    return (ONE + min(alignment, cap) * ethics).quantize(Decimal("0.0001"))
+
+
+def get_weight(user_id: int, consultation_id, *, ethics_factor: Decimal | None = None) -> Decimal:
     """Return the declared Smart Vote advisory reading weight.
 
     This function never mutates the source ballot.  The result should be stored
@@ -147,9 +151,10 @@ def get_weight(user_id: int, consultation_id) -> Decimal:
     """
     with ekoh_smartvote_db_scope():
         alignment = _get_expertise_alignment_core(user_id, consultation_id)
-        bonus = min(alignment, expertise_bonus_cap())
-        ethics = _ethics_multiplier(user_id)
-        weight = (ONE + bonus * ethics).quantize(Decimal("0.0001"))
+        cap = expertise_bonus_cap()
+        bonus = min(alignment, cap)
+        ethics = _ethics_multiplier(user_id) if ethics_factor is None else ethics_factor
+        weight = weight_from_alignment(alignment, cap, ethics)
 
     LOGGER.debug(
         "Smart Vote advisory weight u=%s c=%s alignment=%s bonus=%s ethics=%s => %s",

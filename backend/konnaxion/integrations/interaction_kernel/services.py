@@ -12,6 +12,7 @@ from konnaxion.worlds.runtime import get_world_runtime, require_world_runtime
 from .contracts import build_decision_execute_envelope, legacy_decision_key
 from .fingerprint import request_fingerprint
 from .jcs import sha256_jcs
+from .organization_scope import delegated_organization
 
 
 class DecisionLifecycleError(ValueError):
@@ -62,7 +63,7 @@ def decision_artifact_payload(record: DecisionRecord) -> dict[str, Any]:
     }
 
 
-def publish_decision_record(*, decision_id: int) -> DecisionRecord:
+def publish_decision_record(*, decision_id: int, actor=None) -> DecisionRecord:
     # Trust boundary: source state is World-owned.
     require_world_runtime()
     with transaction.atomic():
@@ -73,6 +74,15 @@ def publish_decision_record(*, decision_id: int) -> DecisionRecord:
             raise DecisionLifecycleError("Only a closed decision can be published.")
         if record.closed_at is None:
             raise DecisionLifecycleError("A closed decision requires closed_at before publication.")
+        baseline = record.baseline_result_json
+        if actor is not None and isinstance(baseline, dict) and baseline.get("authority") == "delegated":
+            from konnaxion.ethikos.permissions import is_ethikos_admin
+            if not is_ethikos_admin(actor) or not baseline.get("target_organization"):
+                raise DecisionLifecycleError("A delegated publication requires approval and a bound target.")
+            try:
+                delegated_organization(baseline["target_organization"], getattr(settings, "IK_ORGO_TARGET_ORGANIZATION", ""))
+            except ValueError as exc:
+                raise DecisionLifecycleError(str(exc)) from exc
         record.published_at = timezone.now()
         record.status = DecisionRecord.STATUS_PUBLISHED
         payload = decision_artifact_payload(record)
@@ -91,6 +101,22 @@ def enqueue_decision_execution(*, decision_id: int, target_organization: str, ta
             raise DecisionLifecycleError("Decision must be published before execution is requested.")
         if not record.artifact_digest or not record.published_payload:
             raise DecisionLifecycleError("Published decision artifact is incomplete.")
+        if sha256_jcs(record.published_payload) != record.artifact_digest:
+            raise DecisionLifecycleError("The published artifact no longer matches its digest.")
+        frozen = record.published_payload.get("decision", {})
+        baseline = frozen.get("baseline_result", {})
+        if not isinstance(baseline, dict) or baseline.get("authority") not in (None, "delegated"):
+            raise DecisionLifecycleError("An advisory report cannot create mandatory work.")
+        destination = baseline.get("target_organization")
+        if destination:
+            try:
+                resolved = delegated_organization(destination, getattr(settings, "IK_ORGO_TARGET_ORGANIZATION", ""))
+            except ValueError as exc:
+                raise DecisionLifecycleError(str(exc)) from exc
+            if resolved != str(target_organization).lower():
+                raise DecisionLifecycleError("This delegation is bound to another organization.")
+        if execution_scope is not None and execution_scope.get("mode") not in (None, "delegated", "execution"):
+            raise DecisionLifecycleError("The requested scope does not authorize execution.")
         envelope = build_decision_execute_envelope(
             decision_id=str(record.pk), revision=str(record.revision), artifact_digest=record.artifact_digest,
             source_world=source_world, source_release=source_release, target_organization=target_organization,
@@ -115,6 +141,8 @@ def enqueue_decision_execution(*, decision_id: int, target_organization: str, ta
                     or str(existing.interaction_id) != existing.envelope_json.get("id")):
                 raise IKIdempotencyConflict("Same IK idempotency key already exists with divergent semantic content.")
             return existing
+        if baseline.get("authority") != "delegated":
+            raise DecisionLifecycleError("An explicit delegation is required for new execution.")
         emission = InteractionEmission.objects.create(
             interaction_id=envelope["id"], profile_id=envelope["profile"]["id"], profile_version=envelope["profile"]["version"],
             target_system=envelope["target"]["system"], target_organization=envelope["target"].get("organization") or "",

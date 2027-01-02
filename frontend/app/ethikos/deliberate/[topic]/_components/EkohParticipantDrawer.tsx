@@ -50,7 +50,7 @@ export default function EkohParticipantDrawer({
     )
     const relevantRows = domains.map((domain) => ({
       ...domain,
-      expertise: scoresByDomain.get(domain.domain_code)?.weightedScore ?? 0,
+      expertise: scoresByDomain.get(domain.domain_code)?.weightedScore,
     }))
 
     return (
@@ -76,7 +76,9 @@ export default function EkohParticipantDrawer({
                   : i18nT("ui.ethikos.deliberate.topic.ekohparticipantdrawer.notAvailable")}
               </Descriptions.Item>
               <Descriptions.Item label={i18nT("ui.ethikos.deliberate.topic.ekohparticipantdrawer.advisoryStatus")}>
-                {participantReading?.included_in_advisory === false ? (
+                {!participantReading ? (
+                  i18nT("ui.ethikos.deliberate.topic.ekohparticipantdrawer.notAvailable")
+                ) : !participantReading.included_in_advisory ? (
                   <Tag color="orange">{i18nT("ui.ethikos.deliberate.topic.ekohparticipantdrawer.recusedExcludedFromAdvisoryReading")}</Tag>
                 ) : (
                   <Tag color="green">{i18nT("ui.ethikos.deliberate.topic.ekohparticipantdrawer.includedWhenThisLensIsUsed")}</Tag>
@@ -106,9 +108,9 @@ export default function EkohParticipantDrawer({
                         <Tag>{item.domain_code}</Tag>
                         <Tag>{i18nT("ui.ethikos.deliberate.topic.ekohparticipantdrawer.question")} {pct(item.weight)}%</Tag>
                       </Space>
-                      <Text type="secondary">{i18nT("ui.ethikos.deliberate.topic.ekohparticipantdrawer.profile")} {pct(item.expertise)}%</Text>
+                      <Text type="secondary">{i18nT("ui.ethikos.deliberate.topic.ekohparticipantdrawer.profile")} {typeof item.expertise === 'number' ? pct(item.expertise) + '%' : i18nT("ui.ethikos.deliberate.topic.ekohparticipantdrawer.notAvailable")}</Text>
                     </Space>
-                    <Progress percent={pct(item.expertise)} showInfo={false} />
+                    {typeof item.expertise === 'number' && <Progress percent={pct(item.expertise)} showInfo={false} />}
                   </div>
                 </List.Item>
               )}

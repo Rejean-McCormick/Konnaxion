@@ -39,6 +39,7 @@ from .models import (
 )
 from .permissions import (
     EthikosAdminOnly,
+    is_ethikos_admin,
     OwnerOrEthikosAdminOrReadOnly,
     OwnerOrEthikosModeratorOrReadOnly,
 )
@@ -1019,7 +1020,7 @@ class DecisionRecordViewSet(viewsets.ModelViewSet):
         decision = self.get_object()
         self.check_object_permissions(request, decision)
         try:
-            decision = publish_decision_record(decision_id=decision.pk)
+            decision = publish_decision_record(decision_id=decision.pk, actor=request.user)
         except DecisionLifecycleError as exc:
             raise ValidationError({"status": str(exc)}) from exc
         return Response(self.get_serializer(decision).data, status=status.HTTP_200_OK)
@@ -1028,8 +1029,12 @@ class DecisionRecordViewSet(viewsets.ModelViewSet):
     def execute(self, request, pk=None):
         decision = self.get_object()
         self.check_object_permissions(request, decision)
+        if not is_ethikos_admin(request.user):
+            from rest_framework.exceptions import PermissionDenied
+            raise PermissionDenied("Delegated execution requires an administrator.")
         target_organization = str(
             request.data.get("target_organization")
+            or (decision.published_payload or {}).get("decision", {}).get("baseline_result", {}).get("target_organization")
             or getattr(settings, "IK_ORGO_TARGET_ORGANIZATION", "")
             or ""
         ).strip()

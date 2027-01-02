@@ -1,5 +1,5 @@
 // FILE: frontend/services/readings.ts
-import { get } from './_request'
+import { get, post } from './_request'
 
 export interface SmartVoteReadingDomain {
   domain_code: string
@@ -25,7 +25,7 @@ export interface SmartVoteReadingParticipant {
 }
 
 export interface SmartVoteBaselinePayload {
-  score: number
+  score?: number | null
   participant_count: number
   support_count?: number
   neutral_count?: number
@@ -36,7 +36,8 @@ export interface SmartVoteBaselinePayload {
 }
 
 export interface SmartVoteAdvisoryPayload {
-  score: number
+  score?: number | null
+  weighted?: boolean
   participant_count: number
   advisory_participant_count?: number
   excluded_participant_count?: number
@@ -53,17 +54,37 @@ export interface SmartVoteAdvisoryPayload {
 
 export interface SmartVoteReadingEnvelope<TPayload> {
   reading_key: string
-  lens_hash: string | null
-  snapshot_ref: string | null
-  computed_at: string
+  method?: string
+  lens_hash?: string | null
+  snapshot_ref?: string | null
+  computed_at?: string
   results_payload: TPayload
 }
 
+type ReportField = 'conclusions' | 'recommendations'
+
+export interface PublishedReport {
+  id: string
+  issued_at: string
+  authority: 'advisory' | 'informational'
+  conclusions: string[]
+  recommendations: string[]
+  history?: { id: string; issued_at: string }[]
+  revision?: {
+    supersedes: string
+    changed_fields: ReportField[]
+    before: Partial<Record<ReportField, string[]>>
+    after: Partial<Record<ReportField, string[]>>
+  }
+}
+
 export interface EthikosTopicReading {
+  publication?: 'aggregate_only'
+  report?: PublishedReport
   target_type: 'ethikos_topic' | string
   target_id: string
   smart_vote_consultation_id: string
-  baseline: SmartVoteReadingEnvelope<SmartVoteBaselinePayload>
+  baseline: SmartVoteReadingEnvelope<SmartVoteBaselinePayload> | null
   readings: SmartVoteReadingEnvelope<SmartVoteAdvisoryPayload>[]
 }
 
@@ -82,8 +103,33 @@ export async function fetchEthikosTopicReading(
   }
 }
 
+export interface ReportNotice {
+  id: string
+  issued_at: string
+  supersedes: string
+  acknowledged_at: string | null
+}
+
+function noticePath(topicId: string): string {
+  return `v1/smart-vote/readings/ethikos-topic/${encodeURIComponent(topicId)}/notices/`
+}
+
+export async function fetchReportNotices(topicId: string): Promise<ReportNotice[]> {
+  const response = await get<{ notices: ReportNotice[] }>(noticePath(topicId))
+  return response.notices
+}
+
+export async function acknowledgeReportNotice(topicId: string, reportId: string) {
+  return post<{ id: string; acknowledged_at: string }>(
+    `${noticePath(topicId)}${encodeURIComponent(reportId)}/acknowledge/`,
+    {},
+  )
+}
+
 export function primaryAdvisoryReading(
   payload: EthikosTopicReading | null | undefined,
 ): SmartVoteReadingEnvelope<SmartVoteAdvisoryPayload> | null {
-  return payload?.readings?.[0] ?? null
+  return payload?.readings?.find(
+    (reading) => reading.reading_key === 'ekoh_weighted_v1',
+  ) ?? null
 }

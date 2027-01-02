@@ -73,6 +73,7 @@ export default function Outcomes(): JSX.Element {
   >();
 
   for (const d of decisionRows) {
+    if (d.passed === undefined) continue;
     const region = d.region ?? 'Unspecified';
     const bucket = decisionRegionMap.get(region) ?? {
       region,
@@ -123,7 +124,9 @@ export default function Outcomes(): JSX.Element {
       dataIndex: 'passed',
       key: 'passed',
       width: 120,
-      render: (_, row) => (
+      render: (_, row) => row.passed === undefined ? (
+        <Tag>{i18nT(row.advisoryReport ? "ui.ethikos.decide.results.advisory" : "ui.ethikos.decide.results.noDecision")}</Tag>
+      ) : (
         <Tag color={row.passed ? 'green' : 'red'}>
           {row.passed ? i18nT("ui.ethikos.impact.outcomes.passed") : i18nT("ui.ethikos.impact.outcomes.rejected")}
         </Tag>

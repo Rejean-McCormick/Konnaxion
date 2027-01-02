@@ -688,6 +688,26 @@ class DecisionRecordSerializer(serializers.ModelSerializer):
             "updated_at",
         )
 
+    def validate_baseline_result_json(self, value):
+        if not isinstance(value, dict) or value.get("authority") not in (None, "advisory", "delegated"):
+            raise serializers.ValidationError("Use advisory or delegated authority.")
+        if value.get("authority") == "delegated":
+            from .permissions import is_ethikos_admin
+            from django.conf import settings
+            from konnaxion.integrations.interaction_kernel.organization_scope import delegated_organization
+
+            request = self.context.get("request")
+            if not is_ethikos_admin(getattr(request, "user", None)):
+                raise serializers.ValidationError("Only an authorized administrator can delegate execution.")
+            try:
+                reference = delegated_organization(
+                    value.get("target_organization"), getattr(settings, "IK_ORGO_TARGET_ORGANIZATION", "")
+                )
+            except ValueError as exc:
+                raise serializers.ValidationError(str(exc)) from exc
+            return {**value, "target_organization": reference}
+        return value
+
     def validate_reading_result_refs(self, value):
         if not isinstance(value, list):
             raise serializers.ValidationError("reading_result_refs must be a list.")

@@ -4,6 +4,7 @@ import dayjs from 'dayjs'
 import type { Ballot } from '@/types'
 
 import { get } from './_request'
+import { fetchEthikosTopicReading, primaryAdvisoryReading } from './readings'
 import {
   ETHIKOS_PATHS,
   fetchEthikosTopics,
@@ -43,11 +44,13 @@ export interface DecisionResult {
   id: string
   title: string
   scope: DecisionScope
-  passed: boolean
+  passed?: boolean
+  publishedReport?: boolean
+  advisoryReport?: boolean
   closesAt: string
   region?: string
-  baselineScore: number
-  participationCount: number
+  baselineScore?: number
+  participationCount?: number
   /**
    * Declared Smart Vote reading. Undefined until a real reading endpoint
    * publishes one; never copy the baseline into this field.
@@ -60,27 +63,6 @@ export interface DecisionResult {
 export interface DecisionResultsResponse {
   items: DecisionResult[]
 }
-
-interface SmartVoteReadingItem {
-  reading_key: string
-  lens_hash?: string | null
-  snapshot_ref?: string | null
-  computed_at?: string
-  results_payload?: {
-    score?: number
-    participant_count?: number
-    total_advisory_weight?: number
-    average_expertise_alignment?: number
-  }
-}
-
-interface SmartVoteTopicReadingResponse {
-  target_type: string
-  target_id: string
-  baseline?: SmartVoteReadingItem
-  readings?: SmartVoteReadingItem[]
-}
-
 
 export type DecisionStatus = 'draft' | 'open' | 'closed' | 'published'
 
@@ -196,41 +178,13 @@ function statusToDecisionStatus(status: EthikosTopicApi['status']): DecisionStat
   return 'published'
 }
 
-export async function fetchTopicAdvisoryReading(
-  topicId: EthikosId,
-): Promise<SmartVoteReadingItem | undefined> {
-  try {
-    const payload = await get<SmartVoteTopicReadingResponse>(
-      `v1/smart-vote/readings/ethikos-topic/${toId(topicId)}/`,
-    )
-    return payload.readings?.find(
-      (reading) => reading.reading_key === 'ekoh_weighted_v1',
-    ) ?? payload.readings?.[0]
-  } catch {
-    // No binding/reading yet is a valid state. Never fabricate it from baseline.
-    return undefined
-  }
+export async function fetchTopicAdvisoryReading(topicId: EthikosId) {
+  return primaryAdvisoryReading(await fetchEthikosTopicReading(topicId)) ?? undefined
 }
 
 async function fetchAllStances(): Promise<EthikosStanceApi[]> {
   const payload = await get<ApiMaybeList<EthikosStanceApi>>(ETHIKOS_PATHS.stances)
   return normalizeList(payload)
-}
-
-function buildStanceStatsByTopic(
-  stances: EthikosStanceApi[],
-): Map<string, { sum: number; count: number }> {
-  const byTopic = new Map<string, { sum: number; count: number }>()
-
-  for (const stance of stances) {
-    const topicId = toId(stance.topic)
-    const bucket = byTopic.get(topicId) ?? { sum: 0, count: 0 }
-    bucket.sum += Number(stance.value)
-    bucket.count += 1
-    byTopic.set(topicId, bucket)
-  }
-
-  return byTopic
 }
 
 function byClosesAtAsc<T extends { closesAt: string }>(items: T[]): T[] {
@@ -266,18 +220,9 @@ export async function submitPublicVote(
   return { ok: true }
 }
 
-/**
- * Current backend state exposes canonical Ethikos topics/stances but no
- * published Smart Vote reading endpoint. Return the baseline truthfully and
- * leave readingScore undefined until such a reading is actually published.
- */
+/** Respect the published aggregate, including a withheld baseline. */
 export async function fetchDecisionResults(): Promise<DecisionResultsResponse> {
-  const [topics, stances] = await Promise.all([
-    fetchEthikosTopics(),
-    fetchAllStances(),
-  ])
-
-  const stanceStatsByTopic = buildStanceStatsByTopic(stances)
+  const topics = await fetchEthikosTopics()
   const resultTopics = topics.filter(
     (topic) => topic.status === 'closed' || topic.status === 'archived',
   )
@@ -285,23 +230,28 @@ export async function fetchDecisionResults(): Promise<DecisionResultsResponse> {
   const items: DecisionResult[] = await Promise.all(
     resultTopics.map(async (topic) => {
       const topicId = toId(topic.id)
-      const stats = stanceStatsByTopic.get(topicId)
-      const average = stats && stats.count > 0 ? stats.sum / stats.count : 0
-      const reading = await fetchTopicAdvisoryReading(topic.id)
-      const readingScore = reading?.results_payload?.score
+      const payload = await fetchEthikosTopicReading(topicId)
+      const baseline = payload?.baseline?.results_payload
+      const publishedReport = payload?.publication === 'aggregate_only'
+      const reading = primaryAdvisoryReading(payload)
+      const readingScore = reading?.results_payload.score
+      const average = baseline?.participant_count && typeof baseline.score === 'number'
+        ? baseline.score : undefined
 
       return {
         id: topicId,
         title: topic.title,
         scope: topicScope(topic),
-        passed: average >= 0,
+        publishedReport,
+        advisoryReport: payload?.report?.authority === 'advisory',
+        passed: !publishedReport && average !== undefined ? average >= 0 : undefined,
         closesAt: computeClosesAt(topic),
         region: categoryName(topic),
         baselineScore: average,
-        participationCount: stats?.count ?? 0,
+        participationCount: baseline?.participant_count,
         readingScore:
           typeof readingScore === 'number' ? readingScore : undefined,
-        readingKey: reading?.reading_key,
+        readingKey: typeof readingScore === 'number' ? reading?.reading_key : undefined,
         readingComputedAt: reading?.computed_at,
       }
     }),

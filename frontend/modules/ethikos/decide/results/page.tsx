@@ -15,7 +15,8 @@ type ResultRow = {
   id: string
   title: string
   scope: 'Elite' | 'Public'
-  passed: boolean
+  passed?: boolean
+  advisoryReport?: boolean
   closesAt: string
   region: string
 }
@@ -49,7 +50,9 @@ export default function ResultsArchive() {
       title: i18nT("ui.ethikos.decide.results.result"),
       dataIndex: 'passed',
       width: 120,
-      render: (_, row) => (
+      render: (_, row) => row.passed === undefined ? (
+        <Tag>{i18nT(row.advisoryReport ? "ui.ethikos.decide.results.advisory" : "ui.ethikos.decide.results.noDecision")}</Tag>
+      ) : (
         <Tag color={row.passed ? 'green' : 'red'}>{row.passed ? i18nT("ui.ethikos.decide.results.passed") : i18nT("ui.ethikos.decide.results.rejected")}</Tag>
       ),
       // replace invalid `filters: true` with proper options
